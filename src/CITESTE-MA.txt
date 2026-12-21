@@ -1,0 +1,34 @@
+ExcelCalc - pornire rapida
+==========================
+
+1. Dezarhiveaza ExcelCalc.zip (click dreapta -> Extrage tot).
+2. Dublu-click pe ExcelCalc.html. Se deschide in browser (Chrome, Edge, Firefox).
+   Nu trebuie instalat nimic si merge si fara internet.
+3. Apasa "Incarca Excel" sau trage fisierele pe pagina.
+   Poti incarca mai multe fisiere deodata (Ctrl + click).
+
+Ce gasesti in pachet
+--------------------
+ExcelCalc.html            aplicatia (un singur fisier)
+Tutorial ExcelCalc.pdf    ghidul complet, cu pictograme si capturi de ecran
+Exemple/
+  factura-exemplu.xlsx    Excel cu formule: schimbi cifre, adaugi formule
+  jurnal-noiembrie.xlsx   date pentru rapoarte
+  jurnal-decembrie.xlsx   a doua luna, pentru combinarea fisierelor
+  reguli-exemplu.xlsx     logica de calcul scrisa in Excel (vezi foaia Ajutor)
+
+Unde gasesti fiecare lucru in aplicatie
+---------------------------------------
+Calcul        schimbi cifrele, vezi rezultatele, adaugi sau modifici formule
+Rapoarte      reguli pe randuri, filtre, grupari, totaluri, rapoarte pe 1 sau mai multe fisiere
+Fisiere       istoric cu etichete, descarcari, convertor (XLSX, XLS, ODS, CSV, TXT, HTML, JSON)
+Asistent AI   modele si reguli create din descriere (cere internet si cheie API proprie)
+Ghid          acelasi tutorial, cu butoane "Incearca acum" care deschid exemplele
+Tema          schimbi culorile aplicatiei
+
+Bine de stiut
+-------------
+- Fisierele tale nu pleaca de pe calculator. Istoricul, etichetele si seturile de reguli
+  se pastreaza in browserul de pe acel calculator.
+- Fara internet merge tot, in afara de Asistentul AI.
+- Daca dai sau vinzi aplicatia clientilor, motorul de calcul (HyperFormula) cere licenta comerciala.

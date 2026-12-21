@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelCalc</title>
+<meta name="x-search" content="Aplicație de calcul pentru fișiere Excel: le încarci, găsește singură formulele, intrările și rezultatele și recalculează pe loc. Are reguli și rapoarte cu grupări și totaluri, istoric de fișiere cu convertor între formate și asistent AI pentru modele de calcul. Arată ca un panou de lucru cu meniu, carduri și tabele.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--bg:light-dark(color-mix(in srgb,var(--sea) 5%,#fff),color-mix(in srgb,var(--sea) 70%,#000));--card:light-dark(#fff,color-mix(in srgb,var(--sea) 88%,#fff));--ink:light-dark(var(--sea),#eef5fb);--mute:light-dark(color-mix(in srgb,var(--sea) 70%,#fff),color-mix(in srgb,var(--sky) 55%,#fff));--line:light-dark(color-mix(in srgb,var(--sea) 14%,#fff),color-mix(in srgb,var(--sea) 70%,#fff))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .12s ease,box-shadow .2s ease,filter .2s ease;position:relative}
+button:hover:not(:disabled),.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px color-mix(in srgb,var(--sea) 60%,transparent);filter:brightness(1.06)}
+button:active:not(:disabled),.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+button:disabled{opacity:.55;cursor:wait}
+.ic{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+button:hover .ic,.btn:hover .ic{transform:scale(1.15) rotate(-6deg)}
+.b-pink,.go{background:linear-gradient(135deg,var(--pink),color-mix(in srgb,var(--pink) 65%,#ffb347))!important;color:#fff!important}
+button:focus-visible,input:focus-visible,a:focus-visible,label.btn:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;min-height:72px;padding-block:10px}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:6px;background:var(--sky);display:grid;place-items:center;color:var(--sea);font-style:normal;font-size:15px}
+nav{display:flex;gap:4px;flex:1}
+nav a{color:#cfe6f7;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:rgba(143,211,255,.16);color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.b-sky{background:var(--sky);color:var(--sea)}
+.b-pink{background:var(--pink);color:#fff}
+.b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.fname{color:var(--sky);font-size:14px;padding-bottom:12px}
+.ftabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.ft{flex:none;display:inline-flex;align-items:center;border-radius:10px;background:rgba(255,255,255,.08);color:#dbe9f5;max-width:260px}
+.ft.on{background:var(--sky);color:var(--sea)}
+.ft button{background:transparent;color:inherit;min-height:38px;font-size:14px;padding:0 4px 0 12px;border-radius:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:220px}
+.ft button.x{padding:0 10px;font-size:16px;max-width:none}
+.ft button:hover{transform:none;box-shadow:none}
+.tema{position:relative}
+.tema summary{list-style:none}.tema summary::-webkit-details-marker{display:none}
+.panou{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(300px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 50px -15px rgba(0,0,0,.45)}
+.panou h3{font-size:15px;margin-bottom:10px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw button{flex-direction:column;gap:6px;min-height:72px;padding:8px 4px;background:var(--bg);color:var(--ink);font-size:13px;border:2px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--pink)}
+.sw i{display:flex;width:44px;height:22px;border-radius:999px;overflow:hidden}
+.sw i b{flex:1}
+.propriu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px;font-weight:600}
+.propriu input{width:52px;height:40px;border:0;background:none;padding:0;cursor:pointer}
+@media(max-width:640px){.tema{position:static}.panou{position:fixed;left:16px;right:16px;top:132px;width:auto}}
+.tema summary.b-ghost{box-shadow:inset 0 0 0 1.5px currentColor}
+@media(max-width:640px){.bar{gap:8px 12px}nav{order:3;flex-basis:100%;overflow-x:auto;margin-inline:-8px}nav a{white-space:nowrap;padding:10px 12px;flex:none}.acts{margin-inline-start:auto}.acts .btn,.acts button{padding:0 14px}}
+</style>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><i>ƒ</i>ExcelCalc</div>
+    <nav aria-label="Meniu">
+      <a href="#calcul" data-v="calcul">Calcul</a>
+      <a href="#rapoarte" data-v="rapoarte">Rapoarte</a>
+      <a href="#fisiere" data-v="fisiere">Fișiere</a>
+      <a href="#ai" data-v="ai">Asistent AI</a>
+      <a href="#ghid" data-v="ghid">Ghid</a>
+      <a href="#despre" data-v="despre">Despre</a>
+    </nav>
+    <div class="acts">
+            <details class="tema" id="tema">
+        <summary class="btn b-ghost" aria-label="Schimbă culorile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Temă</summary>
+        <div class="panou">
+          <h3>Culorile aplicației</h3>
+          <div class="sw" id="palete"></div>
+          <label class="propriu">Culoarea ta<input type="color" id="culoare" value="#0a2540" aria-label="Alege culoarea principală"></label>
+        </div>
+      </details>
+      <label class="btn b-sky" for="fisier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Încarcă Excel<input id="fisier" type="file" accept=".xlsx,.xlsm,.xls,.ods,.csv" multiple hidden></label>
+    </div>
+  </div>
+  <div class="wrap ftabs" id="tabs" hidden></div>
+  <div class="wrap fname" id="numeFisier"></div>
+</header>
+
+<style>
+.hero{background:var(--sea);color:#fff;padding:48px 0 72px}
+.hero h1{font-weight:300;font-size:clamp(34px,5.5vw,56px);max-width:16ch}
+.hero p{color:#cfe6f7;max-width:58ch;font-size:17px;margin:18px 0 28px}
+.drop{border:2px dashed rgba(143,211,255,.55);border-radius:18px;padding:40px 24px;text-align:center;display:grid;gap:14px;justify-items:center;transition:background .15s}
+.drop.peste{background:rgba(143,211,255,.12)}
+.drop strong{font-size:20px}
+.flux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
+.flux div{border-top:3px solid var(--sky);padding-top:10px;color:#cfe6f7;font-size:15px}
+.flux b{color:#fff;display:block}
+</style>
+<section class="hero" id="gol">
+  <div class="wrap">
+    <h1>Formulele tale din Excel, calculate automat</h1>
+    <p>Încarci un fișier. Aplicația găsește singură formulele, valorile de intrare și rezultatele, apoi recalculează pe loc când schimbi o cifră. Fișierul nu pleacă nicăieri: totul rulează în browser.</p>
+    <div class="drop" id="drop">
+      <strong>Trage aici unul sau mai multe fișiere</strong>
+      <span>sau</span>
+      <div class="acts" style="justify-content:center">
+        <label class="btn b-sky" for="fisier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Alege fișierul</label>
+        <button class="b-pink" id="exemplu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Încearcă cu o factură exemplu</button>
+        <a class="btn b-ghost" href="#ghid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg>Cum se folosește</a>
+        <a class="btn b-ghost" href="#ai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Creează un model cu AI</a>
+      </div>
+    </div>
+    <div class="flux">
+      <div><b>1. Citește</b>toate foile, formulele și numele definite</div>
+      <div><b>2. Detectează</b>intrările (cifre folosite de formule) și rezultatele</div>
+      <div><b>3. Recalculează</b>cu un motor compatibil Excel, la fiecare tastă</div>
+      <div><b>4. Exportă</b>fișierul Excel cu valorile noi, formulele rămân</div>
+    </div>
+  </div>
+</section>
+
+<style>
+main.wrap{padding-block:32px 56px}
+.view[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h2{font-size:22px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.foaie{font-size:13px;color:var(--mute);margin:18px 0 6px;font-weight:600}
+.in{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.in label{font-size:15px}
+.in small{display:block;color:var(--mute);font-size:13px}
+.in input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.in input.mod{border-color:var(--pink)}
+.out{display:grid;gap:2px}
+.rez{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.rez .val{font-size:clamp(26px,4vw,38px);font-weight:300;font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
+.rez .dif{grid-column:2;text-align:right;font-size:14px;color:var(--pink);font-weight:600;min-height:1em}
+.rez .lbl{font-weight:600}
+.rez small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.rez.err .val{color:var(--pink);font-size:20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools button{background:var(--sea);color:#fff}
+:root[data-theme=dark] .tools button{background:var(--sky);color:var(--sea)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tools button{background:var(--sky);color:var(--sea)}}
+.msg{font-size:14px;color:var(--mute);min-height:1.5em;margin-top:10px}
+.toate{margin-top:28px;padding:0}
+.toate summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;min-height:44px}
+.toate summary::-webkit-details-marker{display:none}
+.toate summary b{font-size:20px;font-weight:600;display:block}
+.toate summary small{color:var(--mute);font-size:14px}
+.toate[open] summary .ic{transform:rotate(180deg)}
+.toate>:not(summary){margin-inline:22px}
+.toate table{margin-bottom:22px;width:calc(100% - 44px)}
+.fx{background:var(--bg);border-radius:14px;padding:4px 16px 14px;margin-bottom:16px}
+.fx h3{font-size:17px;margin:12px 0 4px}
+.fxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px) minmax(0,2.4fr) auto;gap:4px 12px;align-items:end}
+.fxg select,.fxg input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.fxg #fxFormula{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+.fxg label.t{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}
+.fxb .go{margin:0}
+@media(max-width:760px){.fxg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fxg .lat,.fxg .fxb{grid-column:1/-1}}
+.alerta{background:color-mix(in srgb,var(--pink) 14%,transparent);border-left:4px solid var(--pink);padding:12px 16px;border-radius:8px;margin-bottom:18px}
+</style>
+<main class="wrap">
+  <section class="view" id="v-calcul" hidden>
+    <div id="alerte"></div>
+    <div class="grid">
+      <div class="card">
+        <h2>Intrări</h2>
+        <p class="sub">Cifrele pe care le folosesc formulele. Schimbă-le și rezultatele se actualizează imediat.</p>
+        <div id="intrari"></div>
+      </div>
+      <div class="card">
+        <h2>Rezultate</h2>
+        <p class="sub">Formulele finale și cele cu nume definit în Excel.</p>
+        <div class="out" id="iesiri"></div>
+        <div class="tools">
+          <button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Resetează valorile</button>
+          <button id="copiaza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copiază rezultatele</button>
+          <button id="descarca"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Descarcă Excel recalculat</button>
+        </div>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+    </div>
+    <details class="card toate" id="detFormule">
+      <summary><span><b id="nrFormule">Formule</b><small>Toate formulele din fișier, cu valoarea calculată și celulele de care depind</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="fx" id="fx">
+        <h3>Adaugă sau modifică o formulă</h3>
+        <p class="sub">Alege foaia și celula, apoi scrie formula (cu =) sau o valoare. Dacă celula are deja ceva, se înlocuiește. Totul se recalculează imediat, iar fișierul descărcat conține formula nouă.</p>
+        <div class="fxg">
+          <div><label class="t" for="fxFoaie">Foaia</label><select id="fxFoaie"></select></div>
+          <div><label class="t" for="fxCelula">Celula</label><input id="fxCelula" placeholder="ex. D10" autocomplete="off" spellcheck="false"></div>
+          <div class="lat"><label class="t" for="fxFormula">Formula sau valoarea</label><input id="fxFormula" placeholder="=ROUND(D6*CotaTVA,2)" autocomplete="off" spellcheck="false"></div>
+          <div class="fxb"><button class="go" id="fxAplica"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Aplică</button></div>
+        </div>
+        <div class="stare" id="fxStare" role="status"></div>
+      </div>
+      <p class="sub">Rândurile roz sunt formule pe care motorul nu le poate calcula. Cu „Editează” încarci formula în formularul de mai sus.</p>
+      <input class="cauta" id="cauta" type="search" placeholder="Caută celulă, nume sau funcție" aria-label="Caută formule">
+      <table class="stack"><thead><tr><th>Celulă</th><th>Etichetă</th><th>Formulă</th><th>Valoare</th><th>Depinde de</th><th></th></tr></thead><tbody id="tFormule"></tbody></table>
+    </details>
+  </section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td code{font-size:14px;color:light-dark(#0b5f99,var(--sky))}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
+.cauta{font:inherit;width:min(100%,340px);min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 16px}
+.dep{color:var(--mute);font-size:13px}
+</style>
+
+<style>
+.despre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.despre h3{font-size:18px;margin-bottom:8px}
+.despre p,.despre li{color:var(--mute);font-size:15px}
+.despre ul{padding-left:18px;margin:0}
+</style>
+  <section class="view" id="v-despre" hidden>
+    <div class="despre">
+      <div class="card"><h3>Cum decide ce e intrare</h3><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div>
+      <div class="card"><h3>Cum decide ce e rezultat</h3><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div>
+      <div class="card"><h3>Limite</h3><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div>
+      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">__VERSIUNE__</b>. Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Fișierul descărcat (ExcelCalc.html) nu se actualizează singur: descarcă din nou versiunea offline.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
+      <div class="card"><h3>Licență</h3><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div>
+    </div>
+  </section>
+
+<style>
+.ai{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.ai{grid-template-columns:minmax(0,1fr)}}
+.ai textarea,.ai select,.ai input[type=password],.ai input[type=text]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.ai textarea{min-height:110px;resize:vertical}
+.ai label.t{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips button{min-height:36px;padding:0 12px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.ai .go{background:var(--pink);color:#fff;margin-top:12px}
+.ai .sec{background:var(--sea);color:#fff}
+:root[data-theme=dark] .ai .sec{background:var(--sky);color:var(--sea)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ai .sec{background:var(--sky);color:var(--sea)}}
+.raspuns{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:14px;margin-top:12px;font-size:15px}
+.raspuns:empty{display:none}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row select{flex:1}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.check input{width:20px;height:20px}
+.stare{font-size:14px;color:var(--mute);min-height:1.5em;margin-top:8px}
+.ai .card+.card{margin-top:20px}
+</style>
+  <section class="view" id="v-ai" hidden>
+    <div class="ai">
+      <div>
+        <div class="card">
+          <h2>Creează un model de calcul</h2>
+          <p class="sub">Descrie ce vrei să calculezi. AI-ul construiește foile cu formule, iar ExcelCalc le încarcă și le calculează. Verifică întotdeauna cotele și regulile fiscale cu contabilul.</p>
+          <div class="chips" id="sugestii"></div>
+          <textarea id="cerere" placeholder="Ex.: balanță de verificare pentru 8 conturi, cu solduri inițiale, rulaje debit și credit și solduri finale, cu verificarea egalității totalurilor"></textarea>
+          <button class="go" id="genereaza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Generează modelul</button>
+          <div class="stare" id="stareGen" role="status"></div>
+          <div class="raspuns" id="notaModel"></div>
+        </div>
+        <div class="card">
+          <h2>Întreabă despre modelul încărcat</h2>
+          <p class="sub">AI-ul primește formulele, intrările și rezultatele curente ale modelului deschis, nu fișierul tău întreg.</p>
+          <textarea id="intrebare" placeholder="Ex.: de ce iese soldul final negativ la contul 5121? Ce se întâmplă dacă cota de TVA scade la 19%?"></textarea>
+          <button class="go" id="intreaba"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg>Întreabă</button>
+          <div class="stare" id="stareQ" role="status"></div>
+          <div class="raspuns" id="raspuns"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Setări AI</h2>
+        <p class="sub">Fiecare utilizator folosește cheia lui. Cererile pleacă direct din acest fișier către furnizorul ales.</p>
+        <label class="t" for="furnizor">Furnizor</label>
+        <select id="furnizor"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI (GPT)</option></select>
+        <label class="t" for="cheie">Cheie API</label>
+        <input id="cheie" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+        <label class="t" for="modelAI">Model</label>
+        <div class="row"><select id="modelAI"></select><button class="sec" id="listaModele"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Încarcă lista</button></div>
+        <label class="check"><input type="checkbox" id="tineMinte"> Ține minte cheia pe acest calculator</label>
+        <div class="stare" id="stareSet" role="status"></div>
+        <p class="sub" style="margin-top:16px">Cheia se ia din <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> sau <a href="https://platform.openai.com/api-keys">platform.openai.com</a>. Dacă bifezi „Ține minte”, cheia rămâne salvată în acest browser. Nu bifa pe un calculator pe care îl folosesc și alții.</p>
+      </div>
+    </div>
+  </section>
+
+<style>
+.fis{display:grid;gap:24px}
+.convf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 18px;align-items:end}
+.convf .go{margin-top:0}
+.fis select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fis label.t{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.alege{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.alege span{font-size:14px;color:var(--mute)}
+.fis .go{margin-top:16px}
+.cap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cap select{width:auto;min-width:190px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 16px;padding:12px;border-radius:12px;background:var(--bg)}
+.legenda .lt{font-size:12px;font-weight:700;color:var(--mute);margin-inline:4px 2px}
+.legenda .lt:not(:first-child){margin-inline-start:12px}
+.fmt,.act{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.fmt{color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.act{color:#fff;background:var(--c)}
+.act::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85}
+.ia{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.conv{display:inline-flex;gap:4px;align-items:center}
+.conv select{width:auto;max-width:170px;min-height:36px;font-size:13px;padding:0 6px}
+.conv{flex-wrap:wrap}
+@media(max-width:600px){.stack td.num{text-align:start}}
+button.mic{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+button.mic.del{background:transparent;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
+td.gol{text-align:center;color:var(--mute);padding:28px 10px}
+.filtre{display:flex;flex-wrap:wrap;gap:8px;flex:1;justify-content:flex-end}
+.filtre input,.filtre select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:auto;min-width:0;flex:1 1 170px;max-width:240px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:7px;padding:2px 4px 2px 8px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);white-space:nowrap}
+.tag-x{min-height:22px;width:22px;padding:0;justify-content:center;border-radius:5px;background:transparent;color:inherit;font-size:15px;line-height:1}
+.tag-x:hover{background:color-mix(in srgb,var(--c) 22%,transparent)!important;transform:none!important;box-shadow:none!important}
+button.tag-f{min-height:30px;padding:0 10px;cursor:pointer}
+button.tag-f small{opacity:.7}
+button.tag-f.on{background:var(--c);color:#fff}
+.tag-add{min-height:28px;padding:0 9px;font-size:12px;border-radius:7px;background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tag-in{font:inherit;font-size:16px;min-height:34px;padding:0 8px;border-radius:7px;border:1.5px solid var(--pink);background:var(--bg);color:var(--ink);width:200px;max-width:100%}
+.unde{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+  <section class="view" id="v-fisiere" hidden>
+    <div class="fis">
+      <div class="card">
+        <h2>Convertor</h2>
+        <p class="sub">Transformă un fișier dintr-un format în altul. Formulele se calculează înainte de conversie, ca valorile să fie la zi.</p>
+        <div class="convf">
+        <div><label class="t" for="convSursa">Ce convertești</label>
+        <select id="convSursa"><option value="alt">Alt fișier</option><option value="deschis">Modelul deschis acum</option></select></div>
+        <div id="convAlt">
+          <label class="t">Fișierul</label>
+          <div class="alege"><label class="btn b-sky" for="convFisier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Alege<input id="convFisier" type="file" accept=".xlsx,.xlsm,.xls,.ods,.csv,.json" hidden></label><span id="convNume">Niciun fișier ales</span></div>
+        </div>
+        <div><label class="t" for="convFormat">Format nou</label>
+        <select id="convFormat"></select></div>
+        <button class="go" id="convBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Convertește și descarcă</button>
+        </div>
+        <p class="unde">XLSX păstrează tot: foile, formulele și numele definite. ODS păstrează formulele, dar pierde numele definite. XLS, CSV, TXT și HTML conțin doar valori, iar CSV, TXT și HTML doar prima foaie. JSON conține valorile tuturor foilor.</p>
+      </div>
+      <div class="card">
+        <div class="cap"><h2>Istoric <span class="dep" id="nrIst"></span></h2>
+          <div class="filtre"><input type="search" id="cautaIst" placeholder="Caută fișier sau etichetă" aria-label="Caută în istoric"><select id="filtruEt" aria-label="Filtrează după etichetă"></select><select id="filtruAct" aria-label="Filtrează după acțiune"></select></div></div>
+        <datalist id="sugEt"></datalist>
+        <p class="sub" id="undeIst">Pregătesc istoricul…</p>
+        <div class="legenda" id="legenda" aria-label="Legendă"></div>
+        <table class="stack"><thead><tr><th>Data</th><th>Fișier</th><th>Format</th><th>Acțiune</th><th>Mărime</th><th></th></tr></thead><tbody id="tIst"></tbody></table>
+        <div class="msg" id="stareIst" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.pas{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pas i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--sea);color:#fff;font-size:14px}
+.rap{display:grid;gap:22px}
+.rap .card{min-width:0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 16px;align-items:end}
+.rap select,.rap input,.rap textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.rap textarea{padding:10px 12px;min-height:80px;resize:vertical}
+.rap label.t{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.col{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--sky) 35%,transparent);margin:2px 0}
+.regula{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:center;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:8px;border-left:4px solid var(--sky)}
+.regula.f{border-left-color:var(--pink)}
+.regula .formula{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.mut{display:flex;gap:4px}
+@media(max-width:760px){.regula{grid-template-columns:minmax(0,1fr) auto}.regula .formula,.regula input[data-k=nume]{grid-column:1/-1}.regula select{grid-column:1}.mut{grid-row:1;grid-column:2}}
+.combo{display:grid;gap:8px;margin:12px 0}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--bg)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;overflow:hidden}
+.chk b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rap .chk input{width:20px;height:20px;min-height:0;flex:none}
+@media(max-width:600px){.cf{grid-template-columns:minmax(0,1fr) auto}.cf select{grid-column:1/-1;grid-row:2}}
+.ag{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.bara{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bara button.sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.ajutor{margin-top:12px;font-size:14px;color:var(--mute)}
+.ajutor summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;display:flex;align-items:center}
+.ajutor code{background:var(--bg);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.ajutor li{margin:4px 0}
+.aibox{margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--pink) 8%,var(--bg))}
+.gen{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.gen .sec2{min-height:56px;padding:0 20px;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.gen button{min-height:56px;font-size:18px;padding:0 28px}
+.rp-t{font-size:clamp(26px,4vw,36px);font-weight:600}
+.rp-m{color:var(--mute);font-size:14px;margin:6px 0}
+.rp h3{font-size:17px;margin:24px 0 10px}
+.rp-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.rp-tab td{white-space:nowrap}
+.rp-k div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.rp-k span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.rp-k b{font-size:24px;font-weight:400;font-variant-numeric:tabular-nums}
+.rp-c{background:color-mix(in srgb,var(--pink) 8%,var(--bg));border-radius:12px;padding:4px 16px 12px;margin:14px 0;white-space:pre-wrap}
+.rp-g{display:grid;gap:6px}
+.rb{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.be{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{height:16px;border-radius:6px;background:var(--bg)}
+.bt i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sea),var(--pink))}
+.bv{font-variant-numeric:tabular-nums;font-weight:600}
+.rp-tab td.n,.rp-tab th.n{text-align:right;font-variant-numeric:tabular-nums}
+.rp-tab tr.subtotal td{font-weight:600;background:color-mix(in srgb,var(--sky) 14%,transparent)}
+.rp-tab tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.rp-p{color:var(--mute);font-size:14px}
+</style>
+  <section class="view" id="v-rapoarte" hidden>
+    <div class="rap">
+      <div class="card">
+        <div class="pas"><i>1</i><h2>Datele</h2></div>
+        <div id="rFara"><p class="sub">Încarcă un fișier cu date (o foaie cu antete pe un rând și o linie pe fiecare înregistrare), sau încearcă un jurnal exemplu.</p>
+          <div class="bara"><label class="btn b-sky" for="fisier">Încarcă fișierul</label><button class="b-pink" id="rExemplu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Jurnal exemplu cu reguli</button></div></div>
+        <div id="rCu" hidden>
+          <div id="rModRand" hidden><label class="t" for="rMod">Sursa datelor</label><select id="rMod"></select></div>
+          <div id="rCombo" class="combo" hidden></div>
+          <div class="rgrid" id="rUnul">
+            <div><label class="t" for="rFoaie">Foaia</label><select id="rFoaie"></select></div>
+            <div><label class="t" for="rAntet">Rândul cu antete</label><input id="rAntet" type="number" min="1" inputmode="numeric"></div>
+          </div>
+          <p class="sub" style="margin-top:12px" id="rInfo"></p>
+          <div class="bara"><button class="mic" id="rMai">+ Încarcă mai multe fișiere</button><button class="mic" id="rExemplu2">Folosește jurnalul exemplu</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pas"><i>2</i><h2>Reguli</h2></div>
+        <p class="sub">Se aplică în ordine pe fiecare rând. O coloană calculată adaugă un câmp nou. Un filtru păstrează doar rândurile unde formula e adevărată.</p>
+        <div id="rReguli"></div>
+        <div class="bara"><button class="sec2" id="rAddCalc">+ Coloană calculată</button><button class="sec2" id="rAddFiltru">+ Filtru</button></div>
+        <details class="ajutor"><summary>Cum scriu o formulă</summary>
+          <ul>
+            <li><code>[Valoare]</code> înseamnă valoarea de pe rândul curent. <code>{Valoare}</code> înseamnă toată coloana.</li>
+            <li>Funcțiile sunt cele din Excel, cu nume în engleză: <code>ROUND([Valoare]*0.21,2)</code>, <code>IF([Cont]="707","Venit","Altele")</code>, <code>LEFT([Data],7)</code>.</li>
+            <li>Procent din total: <code>[Valoare]/SUM({Valoare})</code>.</li>
+            <li>Filtru: <code>[Valoare]&gt;1000</code>, <code>LEFT([Cont],1)="6"</code>, <code>AND([Tip]="Venit",[Valoare]&gt;0)</code>.</li>
+            <li>O regulă poate folosi coloanele calculate mai sus în listă.</li>
+          </ul>
+        </details>
+        <div class="aibox">
+          <label class="t" for="rAIcerere" style="margin-top:0">Descrie regulile, AI-ul le scrie</label>
+          <textarea id="rAIcerere" placeholder="Ex.: calculează TVA 21% și totalul cu TVA, separă veniturile (conturi 7xx) de cheltuieli (6xx), grupează pe luni și pe tip, cu suma și numărul de documente"></textarea>
+          <div class="bara"><button class="go" id="rAIbtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Scrie regulile cu AI</button></div>
+          <div class="stare" id="rAIstare" role="status"></div>
+        </div>
+        <label class="t">Seturi de reguli</label>
+        <div class="rgrid">
+          <div><input id="rSetNume" placeholder="Numele setului (ex. Jurnal lunar)" aria-label="Numele setului"></div>
+          <div><button class="sec2" id="rSetSalv" style="width:100%">Salvează setul</button></div>
+          <div><select id="rSeturi" aria-label="Seturi salvate"></select></div>
+          <div class="bara" style="margin:0"><button class="sec2" id="rSetInc">Încarcă</button><button class="mic del" id="rSetSterge">Șterge</button></div>
+        </div>
+        <div class="bara"><button class="sec2" id="rExport"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Descarcă regulile (JSON)</button><button class="sec2" id="rExportX"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Descarcă regulile (Excel)</button><label class="btn sec2" for="rImport" style="background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)">Încarcă reguli (Excel sau JSON)<input id="rImport" type="file" accept=".xlsx,.xls,.ods,.json,application/json" hidden></label></div>
+        <p class="sub" id="rUndeSet" style="margin-top:10px"></p>
+        <div class="stare" id="rSetStare" role="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="pas"><i>3</i><h2>Organizare</h2></div>
+        <div class="rgrid">
+          <div><label class="t" for="rG1">Grupează după</label><select id="rG1"></select></div>
+          <div><label class="t" for="rG2">Apoi după</label><select id="rG2"></select></div>
+          <div><label class="t" for="rSort">Sortează după</label><select id="rSort"></select></div>
+          <div><label class="t" for="rDir">Ordine</label><select id="rDir"><option value="asc">Crescător</option><option value="desc">Descrescător</option></select></div>
+          <div><label class="t" for="rTop">Doar primele (opțional)</label><input id="rTop" type="number" min="0" inputmode="numeric" placeholder="toate"></div>
+          <div><label class="t" for="rTitlu">Titlul raportului</label><input id="rTitlu"></div>
+        </div>
+        <label class="t">Totaluri</label>
+        <div id="rAg"></div>
+        <button class="sec2" id="rAgAdd">+ Total</button>
+      </div>
+
+      <div class="gen"><button class="sec2" id="rFiecare" hidden>Un raport pentru fiecare fișier</button><button class="go" id="rGen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Generează raportul</button></div>
+      <div class="msg" id="rStare" role="status" style="text-align:center"></div>
+
+      <div class="card" id="rRaportCard" hidden>
+        <div class="pas"><i>4</i><h2>Raport</h2></div>
+        <div class="bara" style="margin-bottom:8px"><button class="sec2" id="rXls"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Excel</button><button class="sec2" id="rHtml"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>HTML / pentru PDF</button><button class="sec2" id="rCopy">Copiază tabelul</button><button class="go" id="rAIcom" style="margin:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Comentariu AI</button></div>
+        <div id="rRaport"></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.ghid-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:24px}
+@media(max-width:860px){.ghid-top{grid-template-columns:minmax(0,1fr)}}
+.ghid-top h2{font-size:clamp(26px,4vw,36px);font-weight:600;margin-bottom:8px}
+.flux2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;margin-top:16px}
+.flux2 div{display:grid;justify-items:center;text-align:center;gap:6px;padding:14px 8px;border-radius:14px;background:var(--bg);font-size:14px;font-weight:600}
+.flux2 .ic{width:30px;height:30px;color:var(--pink)}
+.exf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.exf small{display:block;color:var(--mute);font-size:13px}
+.exi .ic{width:30px;height:30px;color:#1d8f4e}
+.cazuri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.caz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.caz .ch{display:flex;gap:14px;align-items:center}
+.caz small{color:var(--pink);font-weight:700;font-size:12px}
+.caz h3{font-size:19px;line-height:1.2}
+.cic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sea),color-mix(in srgb,var(--sea) 60%,var(--pink)));color:#fff}
+.ic.big{width:28px;height:28px}
+.cand{color:var(--mute);font-size:14px;margin:12px 0}
+.pasi{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px;counter-reset:p}
+.pasi li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px;counter-increment:p}
+.pi{position:relative;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.pi::after{content:counter(p);position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.gacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.gacts .go{margin:0}
+#v-ghid .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.formatr{font-size:14px}
+.formatr td,.formatr th{padding:6px 8px}
+.formatr code{font-size:13px}
+</style>
+  <section class="view" id="v-ghid" hidden>
+    <div class="ghid-top">
+      <div class="card">
+        <h2>Cum se folosește ExcelCalc</h2>
+        <p class="sub">Alege cazul tău de mai jos. Fiecare are pașii cu pictograme, fișiere exemplu de descărcat și un buton <b>Încearcă acum</b>, care deschide exemplul direct în aplicație.</p>
+        <div class="flux2">
+          <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Încarci</div>
+          <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg>Aplici logica</div>
+          <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Vezi rezultatul</div>
+          <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Descarci</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px">Fișiere exemplu</h3>
+        <p class="sub">Descarcă-le, uită-te în ele în Excel, apoi încarcă-le aici.</p>
+        <div id="gExemple"></div>
+        <div class="bara"><button class="sec2" id="gToate">Descarcă toate exemplele</button><a class="btn sec2" href="Tutorial%20ExcelCalc.pdf" target="_blank" rel="noopener">Tutorialul PDF</a><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Versiunea offline (ZIP)</a></div>
+        <p class="sub" style="margin-top:8px">Tutorialul PDF e în același folder cu aplicația sau pe site.</p>
+        <div class="stare" id="gStare" role="status"></div>
+      </div>
+    </div>
+    <div class="cazuri" id="gCazuri"></div>
+    <div class="card" style="margin-top:24px">
+      <h3 style="font-size:18px">Cum scrii logica de calcul</h3>
+      <div class="scroll"><table class="formatr">
+        <thead><tr><th>Unde</th><th>Ce scrii</th><th>Exemplu</th></tr></thead>
+        <tbody>
+          <tr><td>Calcul → Formule</td><td>O formulă Excel obișnuită, într-o celulă</td><td><code>=ROUND(D6*CotaTVA,2)</code></td></tr>
+          <tr><td>Rapoarte → Calcul</td><td>O coloană nouă pe fiecare rând, cu [Coloană]</td><td><code>ROUND([Valoare]*0.21,2)</code></td></tr>
+          <tr><td>Rapoarte → Filtru</td><td>O condiție, păstrează rândurile adevărate</td><td><code>LEFT([Cont],1)="6"</code></td></tr>
+          <tr><td>Toată coloana</td><td>{Coloană} în loc de [Coloană]</td><td><code>[Valoare]/SUM({Valoare})</code></td></tr>
+          <tr><td>Reguli în Excel</td><td>Foaia „Reguli”: Tip, Nume, Formula, apoi Grupare, Totaluri, Sortare</td><td>vezi reguli-exemplu.xlsx</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/hyperformula.full.min.js"></script>
+<script src="core.js"></script>
+<script src="istoric.js"></script>
+<script src="reguli.js"></script>
+<script src="ai.js"></script>
+<script src="rapoarte.js"></script>
+<script src="ghid.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 4 });
+const fmt = v => typeof v === 'number' ? nf.format(v) : (v ?? '');
+let model = null, wbSursa = null, numeFis = '', initial = {};
+
+function arata(v) {
+  const are = !!model;
+  $('gol').hidden = are || v === 'ai' || v === 'fisiere' || v === 'rapoarte' || v === 'ghid';
+  for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + v || (!are && !['despre', 'ai', 'fisiere', 'rapoarte', 'ghid'].includes(v));
+  for (const a of document.querySelectorAll('nav a'))
+    a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+}
+const ruta = () => {
+  let v = (location.hash.slice(1) || 'calcul').replace(/[^a-z]/g, '') || 'calcul';
+  if (v === 'formule') { v = 'calcul'; arata(v); const d = $('detFormule'); d.open = true; setTimeout(() => d.scrollIntoView({ behavior: 'smooth' }), 50); return; }
+  arata(v);
+};
+addEventListener('hashchange', ruta);
+
+let deschise = [], activ = -1, origIn = {};
+function deseneazaTaburi() {
+  $('tabs').hidden = deschise.length < 2;
+  $('tabs').innerHTML = deschise.map((d, i) => `<span class="ft${i === activ ? ' on' : ''}"><button data-i="${i}" title="${esc(d.nume)}"${i === activ ? ' aria-current="true"' : ''}>${esc(d.nume)}</button><button class="x" data-x="${i}" aria-label="Închide ${esc(d.nume)}">×</button></span>`).join('');
+}
+function activeaza(i) {
+  if (i < 0 || i >= deschise.length) { activ = -1; model = null; numeFis = ''; $('numeFisier').textContent = ''; deseneazaTaburi(); ruta(); return; }
+  activ = i;
+  const d = deschise[i];
+  model = d.model; numeFis = d.nume; initial = d.initial; origIn = d.origIn;
+  $('numeFisier').textContent = `${d.nume} · ${model.foi.length} ${model.foi.length === 1 ? "foaie" : "foi"} · ${model.formule.length} formule · ${model.intrari().length} intrări` + (deschise.length > 1 ? ` · ${deschise.length} fișiere deschise` : '');
+  deseneazaTaburi(); deseneazaIntrari(); deseneazaIesiri(); deseneazaFormule();
+  ruta();
+}
+function incarca(buf, nume) {
+  try {
+    wbSursa = buf;
+    const wb = typeof buf === 'object' && buf.SheetNames ? buf : XLSX.read(buf, { type: 'array', cellFormula: true, sheetStubs: true, cellDates: false });
+    const m = construiesteModel(XLSX, HyperFormula, wb);
+    const d = { nume, model: m, initial: Object.fromEntries(m.iesiri().map(o => [o.cheie, o.valoare])), origIn: Object.fromEntries(m.intrari().map(o => [o.cheie, o.valoare])) };
+    let i = deschise.findIndex(x => x.nume === nume);
+    if (i >= 0) deschise[i] = d; else { deschise.push(d); i = deschise.length - 1; }
+    if (!location.hash || location.hash === '#despre') location.hash = 'calcul';
+    activeaza(i);
+    return true;
+  } catch (e) {
+    $('numeFisier').textContent = `Nu am putut citi ${nume}: ${e.message}`;
+    return false;
+  }
+}
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.x !== undefined) {
+    const i = Number(b.dataset.x); deschise.splice(i, 1);
+    activeaza(Math.min(i === activ ? i : (i < activ ? activ - 1 : activ), deschise.length - 1));
+  } else activeaza(Number(b.dataset.i));
+});
+
+function deseneazaIntrari() {
+  const l = model.intrari();
+  if (!l.length) { $('intrari').innerHTML = model.formule.length ? '<p class="sub">Nu am găsit cifre folosite de formule.</p>' : '<div class="alerta">Fișierul conține doar date, fără formule. Ca să faci calcule pe rânduri, grupări și totaluri, mergi la <a href="#rapoarte">Rapoarte</a>.</div>'; return; }
+  let foaie = '', h = '';
+  l.forEach((i, n) => {
+    const f = i.cheie.slice(0, i.cheie.lastIndexOf('!'));
+    if (f !== foaie) { foaie = f; h += `<div class="foaie">Foaia ${esc(f)}</div>`; }
+    h += `<div class="in"><label for="in${n}">${esc(i.nume || i.eticheta || i.cheie)}<small>${esc(i.cheie)}${i.nume && i.eticheta ? ' · ' + esc(i.eticheta) : ''}</small></label>
+      <input id="in${n}" inputmode="decimal" data-k="${esc(i.cheie)}" data-o="${esc(origIn[i.cheie] ?? i.valoare)}" value="${esc(i.valoare)}"${String(origIn[i.cheie] ?? i.valoare) !== String(i.valoare) ? ' class="mod"' : ''}></div>`;
+  });
+  $('intrari').innerHTML = h;
+}
+
+function deseneazaIesiri() {
+  const l = model.iesiri();
+  $('iesiri').innerHTML = l.length ? l.map(o => {
+    const d = typeof o.valoare === 'number' && typeof initial[o.cheie] === 'number' ? o.valoare - initial[o.cheie] : 0;
+    return `<div class="rez${o.eroare ? ' err' : ''}"><div class="lbl">${esc(o.nume || o.eticheta || o.cheie)}<small>${esc(o.cheie)} · ${esc(o.formula)}</small></div>
+      <div class="val">${o.eroare ? esc(o.valoare + ' ' + o.eroare) : esc(fmt(o.valoare))}</div>
+      <div class="dif">${Math.abs(d) > 1e-9 ? (d > 0 ? '+' : '') + esc(fmt(d)) : ''}</div></div>`;
+  }).join('') : '<p class="sub">Nu am găsit formule finale.</p>';
+}
+
+function deseneazaFormule() {
+  const q = $('cauta').value.trim().toLowerCase();
+  const cur = model.formule.map(f => {
+    const v = model.hf.getCellValue((() => { const i = f.cheie.lastIndexOf('!'); const a = XLSX.utils.decode_cell(f.cheie.slice(i + 1)); return { sheet: model.hf.getSheetId(f.cheie.slice(0, i)), row: a.r, col: a.c }; })());
+    const err = v && typeof v === 'object';
+    return { ...f, valoare: err ? v.value : v, eroare: err ? (v.message || v.type) : '' };
+  });
+  const filtrate = cur.filter(f => !q || [f.cheie, f.nume, f.eticheta, f.formula].join(' ').toLowerCase().includes(q));
+  const nErori = cur.filter(f => f.eroare).length;
+  $('nrFormule').textContent = `${cur.length} ${cur.length === 1 ? 'formulă' : 'formule'}`;
+  $('tFormule').innerHTML = filtrate.map(f => `<tr class="${f.eroare ? 'err' : ''}"><td>${esc(f.cheie)}</td><td>${esc(f.nume || f.eticheta)}</td><td><code>${esc(f.formula)}</code></td>
+    <td class="num">${f.eroare ? esc(f.valoare + ' ' + f.eroare) : esc(fmt(f.valoare))}</td><td class="dep">${esc(f.depinde.join(', '))}</td><td><button class="mic" data-ed="${esc(f.cheie)}">Editează</button></td></tr>`).join('');
+  const fs = $('fxFoaie'), sel = fs.value;
+  fs.innerHTML = model.foi.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  $('alerte').innerHTML = nErori ? `<div class="alerta"><b>${nErori} ${nErori === 1 ? 'formulă nu poate' : 'formule nu pot'} fi calculate.</b> Le găsești marcate la <a href="#formule">lista de formule</a>, mai jos.</div>` : '';
+}
+
+$('intrari').addEventListener('input', e => {
+  const inp = e.target.closest('input'); if (!inp) return;
+  try {
+    model.seteaza(inp.dataset.k, inp.value.trim());
+    inp.classList.toggle('mod', inp.value.trim() !== inp.dataset.o);
+    deseneazaIesiri(); deseneazaFormule();
+    $('msg').textContent = '';
+  } catch (err) { $('msg').textContent = err.message; }
+});
+
+$('reset').addEventListener('click', () => {
+  for (const inp of $('intrari').querySelectorAll('input')) { inp.value = inp.dataset.o; inp.classList.remove('mod'); model.seteaza(inp.dataset.k, inp.dataset.o); }
+  deseneazaIesiri(); deseneazaFormule(); $('msg').textContent = 'Valorile inițiale au fost puse la loc.';
+});
+
+$('copiaza').addEventListener('click', async () => {
+  const txt = model.iesiri().map(o => `${o.nume || o.eticheta || o.cheie}\t${o.eroare ? o.valoare : fmt(o.valoare)}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); $('msg').textContent = 'Rezultatele sunt în clipboard, gata de lipit în Excel sau într-un mesaj.'; }
+  catch { $('msg').textContent = 'Browserul nu a permis copierea.'; }
+});
+
+function descarcaFisier(nume, bytes, mime) {
+  const blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nume;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('descarca').addEventListener('click', () => {
+  const data = new Uint8Array(model.exporta());
+  const nume = numeFis.replace(/\.(xlsx|xlsm|xls|ods|csv)$/i, '') + '-recalculat.xlsx';
+  descarcaFisier(nume, data, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  window.Istoric?.adauga({ nume, actiune: 'Modificat', bytes: data });
+  $('msg').textContent = 'Fișierul a fost descărcat și pus în istoric.';
+});
+
+$('cauta').addEventListener('input', deseneazaFormule);
+$('tFormule').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ed]'); if (!b) return;
+  const k = b.dataset.ed, i = k.lastIndexOf('!');
+  const f = model.formule.find(x => x.cheie === k);
+  $('fxFoaie').value = k.slice(0, i); $('fxCelula').value = k.slice(i + 1); $('fxFormula').value = f ? f.formula : '';
+  $('fx').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('fxFormula').focus();
+});
+function aplicaFormula() {
+  if (!model) return;
+  const foaie = $('fxFoaie').value, cel = $('fxCelula').value.trim().toUpperCase().replace(/\$/g, ''), txt = $('fxFormula').value.trim();
+  if (!/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(cel)) { $('fxStare').textContent = 'Celula trebuie scrisă ca în Excel, de exemplu D10.'; return; }
+  const wb = XLSX.read(model.exporta(), { type: 'array', cellFormula: true, sheetStubs: true });
+  const ws = wb.Sheets[foaie];
+  if (!ws) { $('fxStare').textContent = 'Foaia nu există.'; return; }
+  if (!txt) delete ws[cel];
+  else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
+  else { const n = Number(txt.replace(',', '.')); ws[cel] = isFinite(n) && txt !== '' ? { t: 'n', v: n } : { t: 's', v: txt }; }
+  const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);
+  r.e.r = Math.max(r.e.r, a.r); r.e.c = Math.max(r.e.c, a.c); ws['!ref'] = XLSX.utils.encode_range(r);
+  const vechi = deschise[activ], deschis = $('detFormule').open;
+  if (!incarca(wb, numeFis)) { $('fxStare').textContent = 'Nu am putut aplica formula.'; return; }
+  const nou = deschise[activ];
+  nou.origIn = { ...nou.origIn, ...Object.fromEntries(Object.entries(vechi.origIn).filter(([k]) => k in nou.origIn)) };
+  nou.initial = { ...nou.initial, ...Object.fromEntries(Object.entries(vechi.initial).filter(([k]) => k in nou.initial)) };
+  activeaza(activ);
+  $('detFormule').open = deschis || true;
+  const v = model.formuleCurente().find(x => x.cheie === `${foaie}!${cel}`);
+  $('fxStare').textContent = !txt ? `Am golit ${foaie}!${cel}.` : v && v.eroare ? `Formula a fost pusă în ${foaie}!${cel}, dar dă eroare: ${v.valoare} ${v.eroare}` : `Gata: ${foaie}!${cel}${v ? ' = ' + fmt(v.valoare) : ''}. Descarcă fișierul ca să păstrezi modificarea.`;
+}
+$('fxAplica').addEventListener('click', aplicaFormula);
+$('fxFormula').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicaFormula(); } });
+async function incarcaMai(fs) {
+  const ok = [];
+  const peRapoarte = location.hash === '#rapoarte';
+  for (const f of fs) {
+    const b = new Uint8Array(await f.arrayBuffer());
+    if (incarca(b, f.name)) { ok.push(f.name); window.Istoric?.adauga({ nume: f.name, actiune: 'Încărcat', bytes: b }); }
+  }
+  if (!peRapoarte && ok.length) location.hash = 'calcul';
+  if (fs.length > 1) $('numeFisier').textContent += ` · am deschis ${ok.length} din ${fs.length} fișiere`;
+}
+$('fisier').addEventListener('change', async e => {
+  const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return;
+  await incarcaMai(fs);
+});
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('peste'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('peste')));
+drop.addEventListener('drop', async e => {
+  e.preventDefault(); const fs = [...e.dataTransfer.files]; if (fs.length) await incarcaMai(fs);
+});
+
+$('exemplu').addEventListener('click', () => {
+  const F = f => ({ t: 'n', v: 0, f });
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
+    ['Produs', 'Cantitate', 'Pret unitar', 'Valoare'],
+    ['Consultanta', 10, 250, F('B2*C2')], ['Licenta', 1, 1200, F('B3*C3')], ['Suport', 4, 150, F('B4*C4')], [],
+    ['Subtotal', null, null, F('SUM(D2:D4)')], ['Cota TVA', null, null, 0.21],
+    ['TVA', null, null, F('ROUND(D6*CotaTVA,2)')], ['Total de plata', null, null, F('D6+D8')]]), 'Factura');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
+    ['Avans 30%', F('ROUND(Factura!D9*B3,2)')], ['Rest de plata', F('Factura!D9-B1')], ['Procent avans', 0.3]]), 'Sumar');
+  wb.Workbook = { Names: [{ Name: 'CotaTVA', Ref: 'Factura!$D$7' }, { Name: 'TVA', Ref: 'Factura!$D$8' }, { Name: 'TotalPlata', Ref: 'Factura!$D$9' }] };
+  incarca(XLSX.read(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }), { type: 'array', cellFormula: true, sheetStubs: true }), 'factura-exemplu.xlsx');
+});
+
+ruta();
+
+window.ExcelCalc = { incarca, activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m) };
+}
+</script>
+
+<script>
+{
+const PALETE = [
+  ['Ocean', '#0a2540', '#8fd3ff', '#ff5c8a'], ['Smarald', '#0b3b2e', '#7ee0b5', '#ffab3d'],
+  ['Violet', '#2a1650', '#c4a8ff', '#ff6b9d'], ['Apus', '#4a1621', '#ffb199', '#ffc93d'],
+  ['Grafit', '#1d1f24', '#b8c4d6', '#3d9bff'], ['Cobalt', '#0f2d8a', '#9db8ff', '#ffd23f']
+];
+const root = document.documentElement, $ = id => document.getElementById(id);
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgb2hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const lum = h => { const [r, g, b] = hex2rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+// culoarea de fundal trebuie sa fie destul de inchisa ca textul alb sa se citeasca
+function inchide(h) { let c = hex2rgb(h); while (lum(rgb2hex(c)) > .12) c = c.map(v => v * .9); return rgb2hex(c); }
+function deschide(h) { const c = hex2rgb(h); return rgb2hex(c.map(v => v + (255 - v) * .6)); }
+
+function aplica(t) {
+  root.style.setProperty('--sea', t.sea); root.style.setProperty('--sky', t.sky); root.style.setProperty('--pink', t.pink);
+  document.querySelectorAll('#palete button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === t.nume)));
+  $('culoare').value = t.sea;
+  try { localStorage.setItem('excelcalc.tema', JSON.stringify(t)); } catch {}
+}
+
+$('palete').innerHTML = PALETE.map(([n, a, b, c]) =>
+  `<button type="button" data-n="${n}" aria-pressed="false"><i><b style="background:${a}"></b><b style="background:${b}"></b><b style="background:${c}"></b></i>${n}</button>`).join('');
+$('palete').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const [nume, sea, sky, pink] = PALETE.find(p => p[0] === b.dataset.n);
+  aplica({ nume, sea, sky, pink });
+});
+$('culoare').addEventListener('input', e => {
+  const sea = inchide(e.target.value);
+  aplica({ nume: 'propriu', sea, sky: deschide(e.target.value), pink: getComputedStyle(root).getPropertyValue('--pink').trim() || '#ff5c8a' });
+});
+document.addEventListener('click', e => { const d = $('tema'); if (d.open && !d.contains(e.target)) d.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('tema').open = false; });
+
+let t = null; try { t = JSON.parse(localStorage.getItem('excelcalc.tema')); } catch {}
+aplica(t && t.sea ? t : { nume: 'Ocean', sea: '#0a2540', sky: '#8fd3ff', pink: '#ff5c8a' });
+}
+</script>
+<script>if (!/^https?:$/.test(location.protocol)) document.querySelectorAll('.online-only').forEach(a => a.hidden = true);</script>
+</body>
+</html>
