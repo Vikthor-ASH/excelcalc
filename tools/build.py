@@ -11,7 +11,7 @@ Rezultat (in radacina repository-ului, servita de GitHub Pages):
   ExcelCalc-offline.zip  pachetul offline: aplicatia + Exemple + tutorial PDF + CITESTE-MA
   Exemple/, icons/, Tutorial ExcelCalc.pdf
 """
-import datetime, hashlib, json, os, re, shutil, zipfile
+import datetime, hashlib, html as H, json, os, re, shutil, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -23,8 +23,18 @@ def citeste(p):
         return f.read()
 
 
-def standalone(versiune):
-    s = citeste('portabil.src.html').replace('__VERSIUNE__', versiune)
+def istoric_html(vs):
+    return ''.join(f'<h4>{H.escape(v["versiune"])} <small>· {H.escape(data_ro(v["data"]))}</small></h4><ul>'
+                   + ''.join(f'<li>{H.escape(x)}</li>' for x in v['schimbari']) + '</ul>' for v in vs[:6])
+
+
+def data_ro(d):
+    return datetime.datetime.strptime(d, '%Y-%m-%d %H:%M').strftime('%d.%m.%Y, %H:%M')
+
+
+def standalone(vs):
+    s = (citeste('portabil.src.html').replace('__VERSIUNE__', vs[0]['versiune'])
+         .replace('__DATA__', data_ro(vs[0]['data'])).replace('__ISTORIC__', istoric_html(vs)))
 
     def inl(m):
         c = citeste(m.group(1))
@@ -46,11 +56,9 @@ def pwa(html):
 
 
 def main():
-    acum = datetime.datetime.now()
-    sursa = ''.join(citeste(p) for p in sorted(os.listdir(SRC)) if p.endswith(('.js', '.html')))
-    versiune = acum.strftime('%Y.%m.%d-%H%M') + '-' + hashlib.sha1(sursa.encode()).hexdigest()[:6]
-
-    single = standalone(versiune)
+    vs = json.loads(citeste('versiuni.json'))
+    single = standalone(vs)
+    versiune = vs[0]['versiune'] + '-' + hashlib.sha1(single.encode()).hexdigest()[:6]
     with open(os.path.join(ROOT, 'ExcelCalc.html'), 'w', encoding='utf-8') as f:
         f.write(single)
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
@@ -103,7 +111,20 @@ self.addEventListener('fetch', e => {{
     with open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8') as f:
         f.write(sw)
     open(os.path.join(ROOT, '.nojekyll'), 'w').close()
-    print('Versiune', versiune)
+
+    # CHANGELOG.md si blocul de versiune din README
+    cl = '# Istoricul versiunilor\n\n' + '\n'.join(
+        f"## {v['versiune']} · {data_ro(v['data'])}\n\n" + '\n'.join('- ' + x for x in v['schimbari']) + '\n' for v in vs)
+    with open(os.path.join(ROOT, 'CHANGELOG.md'), 'w', encoding='utf-8') as f:
+        f.write(cl)
+    rp = os.path.join(ROOT, 'README.md')
+    r = open(rp, encoding='utf-8').read()
+    bloc = (f"<!-- VERSIUNE -->\n**Versiunea curentă: {vs[0]['versiune']}**, actualizată la {data_ro(vs[0]['data'])}.\n\n"
+            + '\n'.join('- ' + x for x in vs[0]['schimbari']) + '\n\nToate versiunile: [CHANGELOG.md](CHANGELOG.md)\n<!-- /VERSIUNE -->')
+    r = re.sub(r'<!-- VERSIUNE -->.*?<!-- /VERSIUNE -->', lambda m: bloc, r, flags=re.S)
+    with open(rp, 'w', encoding='utf-8') as f:
+        f.write(r)
+    print('Versiune', vs[0]['versiune'], '| tag: v' + vs[0]['versiune'])
 
 
 if __name__ == '__main__':

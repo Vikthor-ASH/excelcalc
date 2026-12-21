@@ -224,6 +224,8 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
 .despre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .despre h3{font-size:18px;margin-bottom:8px}
 .despre p,.despre li{color:var(--mute);font-size:15px}
+.btn.sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.ce-nou h4{font-size:15px;margin:12px 0 2px;color:var(--ink)}.ce-nou h4 small{font-weight:400;color:var(--mute)}
 .despre ul{padding-left:18px;margin:0}
 </style>
   <section class="view" id="v-despre" hidden>
@@ -231,7 +233,9 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       <div class="card"><h3>Cum decide ce e intrare</h3><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div>
       <div class="card"><h3>Cum decide ce e rezultat</h3><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div>
       <div class="card"><h3>Limite</h3><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div>
-      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">__VERSIUNE__</b>. Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Fișierul descărcat (ExcelCalc.html) nu se actualizează singur: descarcă din nou versiunea offline.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
+      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">__VERSIUNE__</b>, actualizată la <b>__DATA__</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
+      <div class="card online-only"><h3>Deschide pe telefon</h3><p>Scanează codul cu camera telefonului, apoi alege „Adaugă pe ecranul principal”.</p><img src="icons/qr.png" alt="Cod QR pentru vikthor-ash.github.io/excelcalc" width="180" height="180" style="border-radius:12px;background:#fff;padding:6px"></div>
+      <div class="card ce-nou"><h3>Ce e nou</h3>__ISTORIC__</div>
       <div class="card"><h3>Licență</h3><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div>
     </div>
   </section>

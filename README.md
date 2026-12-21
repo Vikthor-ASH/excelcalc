@@ -1,42 +1,63 @@
-# ExcelCalc
+<h1 align="center">ExcelCalc</h1>
 
-Aplicație pentru fișiere Excel: calcul cu formulele din fișier, editor de formule, reguli și rapoarte pe unul sau mai multe fișiere, istoric cu etichete, convertor între formate și asistent AI opțional.
+<p align="center"><b>Formulele tale din Excel, calculate automat. Pe telefon, pe calculator, online și offline.</b></p>
 
-**Deschide:** https://vikthor-ash.github.io/excelcalc/
+<p align="center">
+  <a href="https://vikthor-ash.github.io/excelcalc/"><b>▶ Deschide aplicația</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://vikthor-ash.github.io/excelcalc/ExcelCalc-offline.zip">⬇ Descarcă versiunea offline (ZIP)</a>
+  &nbsp;·&nbsp;
+  <a href="https://vikthor-ash.github.io/excelcalc/Tutorial%20ExcelCalc.pdf">📘 Tutorial PDF</a>
+</p>
+
+<p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
+
+<!-- VERSIUNE -->
+**Versiunea curentă: 1.2.0**, actualizată la 21.12.2026, 14:07.
+
+- Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.
+- Cod QR pentru deschiderea rapidă de pe telefon.
+- README cu linkul și pașii de folosire la vedere.
+
+Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
+<!-- /VERSIUNE -->
+
+## Ce face
+
+- **Calcul:** încarci un Excel, aplicația găsește intrările și rezultatele și recalculează pe loc. Poți adăuga sau modifica orice formulă.
+- **Rapoarte:** reguli de calcul pe fiecare rând, filtre, grupări și totaluri, pe unul sau mai multe fișiere. Regulile se pot încărca din Excel.
+- **Fișiere:** istoric cu etichete, re-descărcare și convertor (XLSX, XLS, ODS, CSV, TXT, HTML, JSON).
+- **Asistent AI** (opțional, cere cheie API), **Ghid** cu exemple și **teme de culoare**.
+
+Fișierele încărcate rămân pe dispozitiv și nu se trimit nicăieri.
 
 ## Cum o folosești
 
-| Unde | Cum |
-|---|---|
-| Online, fără instalare | Deschizi linkul în orice browser: iPhone, Android, Windows, Mac, Linux. |
-| Instalată (iPhone) | Safari → Share → Add to Home Screen. |
-| Instalată (Android) | Chrome → ⋮ → Instalează aplicația. |
-| Instalată (calculator) | Chrome sau Edge → iconița de instalare din bara de adrese. |
-| Descărcată, fără internet | `ExcelCalc-offline.zip` → dezarhivezi → dublu-click pe `ExcelCalc.html`. |
+| Dispozitiv | Online, fără instalare | Instalată (merge și offline) |
+|---|---|---|
+| iPhone / iPad | deschizi linkul în Safari | Share → **Add to Home Screen** |
+| Android | deschizi linkul în Chrome | ⋮ → **Instalează aplicația** |
+| Calculator | linkul, în orice browser | Chrome / Edge → iconița de instalare din bara de adrese |
+| Fără internet deloc | — | descarci **ExcelCalc-offline.zip**, dezarhivezi, dublu-click pe `ExcelCalc.html` |
 
-Varianta instalată merge offline după prima deschidere și se actualizează singură când o deschizi cu internet. Fișierul descărcat nu se actualizează singur: descarci din nou zip-ul.
+Varianta instalată se actualizează singură când o deschizi cu internet. Un `ExcelCalc.html` descărcat rămâne pe versiunea lui: versiunea curentă se vede în aplicație, la **Despre**.
 
-Fișierele încărcate rămân pe dispozitiv și nu se trimit nicăieri. Istoricul, etichetele și seturile de reguli se păstrează separat pe fiecare dispozitiv.
-
-## Structura
+## Pentru dezvoltare
 
 ```
 src/                  codul sursă (aici se fac modificările)
+  versiuni.json       istoricul versiunilor: se adaugă o intrare la fiecare actualizare
   portabil.src.html   pagina
   *.js                logica: core (motor), reguli, rapoarte, istoric, ghid, ai
   lib/                SheetJS și HyperFormula
-  exemple/            fișierele exemplu
-  tutorial/           tutorialul (HTML și PDF)
-  claude/             varianta pentru linkul din Claude
-tools/build.py        construiește tot ce e mai jos, dintr-o singură comandă
-index.html, sw.js, manifest.webmanifest, icons/   site-ul (PWA)
-ExcelCalc.html, ExcelCalc-offline.zip             versiunea de descărcat
+  exemple/, tutorial/, icons/, claude/
+tools/build.py        construiește site-ul, ExcelCalc.html, ZIP-ul, CHANGELOG.md și blocul de versiune de mai sus
 ```
 
-## Actualizare
-
-1. Modifici fișierele din `src/`.
-2. Rulezi `python3 tools/build.py`. Se refac site-ul, `ExcelCalc.html` și `ExcelCalc-offline.zip`, cu aceeași versiune.
-3. Faci commit și push pe `main`. GitHub Pages publică în 1–2 minute.
+Actualizare:
+1. Modifici `src/`.
+2. Adaugi o intrare la începutul `src/versiuni.json` (versiune, dată, ce s-a schimbat).
+3. Rulezi `python3 tools/build.py`.
+4. Faci commit, pui eticheta `vX.Y.Z` și dai push pe `main`. GitHub Pages publică în 1–2 minute.
 
 Motor de calcul: HyperFormula (GPLv3; pentru uz comercial e nevoie de licență) și SheetJS.
