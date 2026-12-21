@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Testeaza ExcelCalc ca un utilizator si scrie un raport HTML cu capturi de ecran.
+
+    python3 tools/test_raport.py              # 30 si 100 de fisiere
+    python3 tools/test_raport.py --mic        # doar 30 de fisiere (mai rapid)
+
+Deschide aplicatia construita (ExcelCalc.html si site-ul local), incarca fisiere, aplica reguli,
+genereaza rapoarte, face capturi la fiecare pas si compara sumele cu un calcul facut separat,
+in Python, direct din fisierele Excel. Rezultatul: teste/raport-teste.html (un singur fisier).
+Cere Playwright, Chrome si openpyxl.
+"""
+import base64, datetime, functools, glob, html as H, http.server, json, os, random, re, socketserver, sys, tempfile, threading, time
+import openpyxl
+from decimal import Decimal, ROUND_HALF_UP
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP = 'file://' + os.path.join(ROOT, 'ExcelCalc.html')
+CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+OUT = os.path.join(ROOT, 'teste', 'raport-teste.html')
+REGULI = "new Uint8Array(Ghid.exemple('ro')[3].bytes)"   # reguli-exemplu.xlsx, generat de aplicatie
+
+rezultate = []   # {titlu, ok, detalii[], verificari[(text, ok)], capturi[(eticheta, b64)], timp{}}
+
+
+def jpg(page, el=None, clip=None, full=False):
+    kw = dict(type='jpeg', quality=78)
+    b = page.locator(el).first.screenshot(**kw) if el else page.screenshot(clip=clip, full_page=full, **kw)
+    return base64.b64encode(b).decode()
+
+
+def scenariu(titlu, descriere):
+    def dec(fn):
+        @functools.wraps(fn)
+        def run(*a):
+            r = {'titlu': titlu, 'descriere': descriere, 'verificari': [], 'capturi': [], 'timp': {}, 'detalii': [], 'eroare': None}
+            t = time.time()
+            try:
+                fn(r, *a)
+            except Exception as e:  # scenariul picat se vede in raport, restul continua
+                r['eroare'] = f'{type(e).__name__}: {str(e)[:600]}'
+            r['durata'] = time.time() - t
+            r['ok'] = not r['eroare'] and all(ok for _, ok in r['verificari'])
+            rezultate.append(r)
+            print(('OK   ' if r['ok'] else 'PICA ') + titlu, flush=True)
+        return run
+    return dec
+
+
+def verifica(r, text, ok):
+    r['verificari'].append((text, bool(ok)))
+
+
+def pagina(b, limba='ro', **kw):
+    ctx = b.new_context(accept_downloads=True, **kw)
+    ctx.add_init_script(f"localStorage.setItem('excelcalc.limba','{limba}')")
+    pg = ctx.new_page()
+    pg.erori = []
+    pg.on('pageerror', lambda e: pg.erori.append(str(e)))
+    pg.goto(APP); pg.wait_for_timeout(900)
+    return ctx, pg
+
+
+def nr(x):
+    return f'{x:,.2f}'.replace(',', ' ').replace('.', ',').replace(' ', '.')
+
+
+# ---------------------------------------------------------------- date de test
+def genereaza_date(d, n_fis, n_rand):
+    random.seed(7)
+    for n in range(n_fis):
+        wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Jurnal'
+        ws.append(['Data', 'Cont', 'Descriere', 'Partener', 'Valoare'])
+        for i in range(n_rand):
+            c = random.choice(['707', '6022', '626', '6028', '623'])
+            ws.append([f'2026-{n % 12 + 1:02d}-{i % 28 + 1:02d}', c, 'test', f'Partener {random.randint(1, 40)}', round(random.uniform(10, 5000), 2)])
+        wb.save(os.path.join(d, f'jurnal-{n + 1:03d}.xlsx'))
+    return sorted(glob.glob(os.path.join(d, '*.xlsx')))
+
+
+def asteptat(fisiere):
+    """Raportul calculat separat, direct din Excel: Luna x Tip -> suma Valoare, suma TVA, numar."""
+    g = {}
+    for f in fisiere:
+        for d, cont, _, _, v in openpyxl.load_workbook(f, read_only=True).active.iter_rows(min_row=2, values_only=True):
+            if not v:
+                continue
+            tip = 'Venit' if str(cont)[0] == '7' else 'Cheltuială' if str(cont)[0] == '6' else 'Altele'
+            k = (str(d)[:7], tip)
+            s = g.setdefault(k, [0.0, 0.0, 0])
+            # ROUND din Excel: jumatatea se rotunjeste in sus, pe valoarea zecimala
+            s[0] += v; s[1] += float((Decimal(str(v)) * Decimal('0.21')).quantize(Decimal('0.01'), ROUND_HALF_UP)); s[2] += 1
+    return g
+
+
+def compara(r, pg, exp):
+    u = pg.evaluate('(() => { const u = Rapoarte.ultim(); return u.out.linii.filter(l => l.tip === "rand").map(l => l.celule); })()')
+    got = {(c[0], c[1]): c[2:5] for c in u}
+    rele = [k for k in exp if k not in got or abs(got[k][0] - exp[k][0]) > 0.01 or abs(got[k][1] - exp[k][1]) > 0.05 or got[k][2] != exp[k][2]]
+    tv = sum(x[0] for x in exp.values()); tt = sum(x[1] for x in exp.values()); tn = sum(x[2] for x in exp.values())
+    gv = sum(x[0] for x in got.values()); gt = sum(x[1] for x in got.values()); gn = sum(x[2] for x in got.values())
+    verifica(r, f'{len(exp)} grupuri (lună × tip) identice cu calculul separat' + ('; diferite: ' + '; '.join(f'{k[0]} {k[1]}: aplicația {got.get(k)}, separat {[round(x, 2) for x in exp[k]]}' for k in rele[:2]) if rele else ''), not rele and len(got) == len(exp))
+    verifica(r, f'Total Valoare: aplicația {nr(gv)}, calcul separat {nr(tv)}', abs(gv - tv) < 0.05)
+    verifica(r, f'Total TVA: aplicația {nr(gt)}, calcul separat {nr(tt)}', abs(gt - tt) < 0.5)
+    verifica(r, f'Număr de rânduri: aplicația {gn:,}, calcul separat {tn:,}'.replace(',', '.'), gn == tn)
+
+
+def incarca(pg, fisiere):
+    t = time.time()
+    pg.set_input_files('#fisier', fisiere)
+    pg.wait_for_function(f'ExcelCalc.deschise().length >= {len(fisiere)}', timeout=900000, polling=300)
+    return time.time() - t
+
+
+def raport_combinat(pg):
+    pg.evaluate(f'Rapoarte.aplicaSet(Rapoarte.reguliDinExcel({REGULI}))')
+    pg.evaluate('Rapoarte.combina(true)'); pg.evaluate("location.hash='rapoarte'"); pg.wait_for_timeout(300)
+    t = time.time()
+    pg.click('#rGen', timeout=900000)
+    pg.wait_for_function("Rapoarte.ultim() && !document.getElementById('rGen').disabled", timeout=900000, polling=200)
+    pg.wait_for_timeout(200)
+    return time.time() - t
+
+
+# ---------------------------------------------------------------- scenarii
+@scenariu('Calcul pe un Excel cu formule', 'Factura exemplu: aplicația găsește intrările și rezultatele, apoi recalculează când schimbi o cifră.')
+def s_calcul(r, b):
+    ctx, pg = pagina(b, viewport={'width': 1200, 'height': 800})
+    pg.click('#exemplu'); pg.wait_for_timeout(500)
+    ies = {x['nume'] or x['eticheta']: x['valoare'] for x in pg.evaluate('ExcelCalc.model().iesiri()')}
+    verifica(r, f'TVA = {ies.get("TVA")} (așteptat 903)', ies.get('TVA') == 903)
+    verifica(r, f'Total de plată = {ies.get("TotalPlata")} (așteptat 5.203)', ies.get('TotalPlata') == 5203)
+    r['capturi'].append(('Factura încărcată', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1200, 'height': 640})))
+    pg.fill('#in0', '20'); pg.dispatch_event('#in0', 'input'); pg.wait_for_timeout(400)
+    ies = {x['nume'] or x['eticheta']: x['valoare'] for x in pg.evaluate('ExcelCalc.model().iesiri()')}
+    verifica(r, f'Cantitatea 10 → 20: total = {ies.get("TotalPlata")} (așteptat 8.228)', ies.get('TotalPlata') == 8228)
+    r['capturi'].append(('După schimbarea cantității', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1200, 'height': 640})))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
+@scenariu('Formulă scrisă în cuvinte', 'Asistentul transformă „Total EUR = Total de plata / 4,97” într-o formulă Excel, alege celula și arată rezultatul.')
+def s_formula(r, b):
+    ctx, pg = pagina(b, viewport={'width': 1200, 'height': 900})
+    pg.click('#exemplu'); pg.wait_for_timeout(500)
+    pg.evaluate("document.getElementById('detFormule').open = true")
+    pg.fill('#axText', 'Total EUR = Total de plata / 4,97'); pg.click('#axBtn'); pg.wait_for_timeout(500)
+    txt = pg.inner_text('#axRez')
+    verifica(r, 'Rezultat propus 1.046,8813 (5.203 / 4,97)', '1.046,88' in txt)
+    r['capturi'].append(('Propunerea asistentului', jpg(pg, '#axCalc')))
+    pg.locator('#axRez button', has_text='Aplică').first.click(); pg.wait_for_timeout(500)
+    f = [x for x in pg.evaluate('ExcelCalc.model().formuleCurente()') if '4.97' in str(x.get('formula'))]
+    verifica(r, f'Formula a intrat în fișier: {f[0]["formula"] if f else "lipsă"}', bool(f))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
+def s_multe(n_fis, fisiere, b):
+    @scenariu(f'{n_fis} fișiere × 1.000 de rânduri, cu logica de calcul încărcată din Excel',
+              f'Se încarcă {n_fis} fișiere deodată, apoi regulile din reguli-exemplu.xlsx (lună, tip, TVA, total cu TVA, pondere din total, filtru, grupare pe lună și tip). Sumele din raport se compară cu un calcul făcut separat, direct din fișierele Excel.')
+    def run(r, b):
+        ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
+        r['timp']['încărcare'] = incarca(pg, fisiere)
+        r['capturi'].append(('Fișierele deschise', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1280, 'height': 160})))
+        r['timp']['raport combinat'] = raport_combinat(pg)
+        compara(r, pg, asteptat(fisiere))
+        r['capturi'].append(('Raportul combinat', jpg(pg, '#rRaportCard')))
+        if n_fis <= 30:
+            t = time.time()
+            with pg.expect_download(timeout=900000) as d:
+                pg.click('#rFiecare')
+            p = os.path.join(tempfile.mkdtemp(), d.value.suggested_filename); d.value.save_as(p)
+            r['timp']['un raport pe fiecare fișier'] = time.time() - t
+            foi = openpyxl.load_workbook(p, read_only=True).sheetnames
+            verifica(r, f'„Un raport pentru fiecare fișier”: {len(foi)} foi (Sumar, Reguli și câte una pentru fiecare din cele {n_fis} fișiere)', len(foi) == n_fis + 2 and 'Sumar' in foi and 'Reguli' in foi)
+        verifica(r, 'Fără erori în pagină', not pg.erori)
+        ctx.close()
+    run(b)
+
+
+@scenariu('Un fișier are altă denumire de coloană', 'Într-unul din fișiere coloana „Valoare” se numește „Suma”. Aplicația trebuie să avertizeze, nu să dea sume mai mici fără să spună.')
+def s_lipsa(r, b, fisiere):
+    d = tempfile.mkdtemp(); alt = os.path.join(d, 'jurnal-cu-alt-nume.xlsx')
+    wb = openpyxl.load_workbook(fisiere[0]); wb.active['E1'] = 'Suma'; wb.save(alt)
+    ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
+    incarca(pg, fisiere[1:5] + [alt])
+    raport_combinat(pg)
+    info = pg.inner_text('#rInfo'); rap = pg.inner_text('#rRaport')
+    verifica(r, 'Avertisment înainte de raport: „Coloana „Valoare” lipsește din 1 fișier”', 'Valoare” lipsește din 1 fișier' in info)
+    verifica(r, 'Avertismentul apare și în raport, la „Verificări automate”', 'lipsește din 1 fișier' in rap)
+    r['capturi'].append(('Avertismentul', jpg(pg, '#rInfo')))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
+@scenariu('Raport HTML și imagine, generate din pagină', 'Butoanele „Raport HTML” și „Imagine (PNG)” din Rapoarte: raportul descărcat trebuie să conțină verificările, graficul, rezultatul și detaliile pe fișiere.')
+def s_html(r, b, fisiere):
+    ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
+    incarca(pg, fisiere[:12]); raport_combinat(pg)
+    d = tempfile.mkdtemp()
+    with pg.expect_download() as x:
+        pg.click('#rHtml')
+    ph = os.path.join(d, 'raport.html'); x.value.save_as(ph)
+    with pg.expect_download() as x:
+        pg.click('#rPng')
+    pp = os.path.join(d, 'raport.png'); x.value.save_as(pp)
+    h = open(ph, encoding='utf-8').read()
+    verifica(r, 'Raportul HTML are verificările automate, cu totalul de control identic', 'Verificări automate' in h and '(identice)' in h)
+    verifica(r, 'Raportul HTML are graficul (imagine SVG), tabelul cu subtotaluri și secțiunea „Pe fișiere” cu cele 12 fișiere', '<svg' in h and 'Subtotal' in h and 'Pe fișiere' in h and h.count('jurnal-0') >= 12)
+    verifica(r, f'Imaginea PNG are {os.path.getsize(pp) // 1024} KB', open(pp, 'rb').read(8) == b'\x89PNG\r\n\x1a\n' and os.path.getsize(pp) > 20000)
+    v = b.new_page(viewport={'width': 1100, 'height': 900}); v.goto('file://' + ph); v.wait_for_timeout(400)
+    r['capturi'].append(('Raportul HTML descărcat (începutul)', jpg(v, clip={'x': 0, 'y': 0, 'width': 1100, 'height': 900}))); v.close()
+    v = b.new_page(viewport={'width': 1000, 'height': 700}); v.goto('file://' + pp); v.wait_for_timeout(300)
+    r['capturi'].append(('Imaginea PNG descărcată', jpg(v))); v.close()
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
+@scenariu('Interfața în engleză', 'Comutatorul RO / EN: nu trebuie să rămână text românesc în interfață, iar exemplele și raportul trebuie să fie în engleză.')
+def s_en(r, b):
+    ctx, pg = pagina(b, 'en', viewport={'width': 1280, 'height': 860})
+    RAMAS = r'''() => { const out = new Set(); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentElement;
+      if (!p || p.closest('[translate="no"],script,style,textarea,svg,code')) return 2; const q = p.getBoundingClientRect(); if (p.closest('[hidden]') || !(q.width || q.height)) return 2; return 1; } });
+      let n; while ((n = w.nextNode())) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (/[ăâîșțĂÂÎȘȚ]|\b(și|sau|din|pentru|fișier|apasă|rânduri)\b/i.test(t)) out.add(t); } return [...out]; }'''
+    ramas = set()
+    for h in ['calcul', 'rapoarte', 'fisiere', 'ai', 'ghid', 'despre']:
+        pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(300); ramas |= set(pg.evaluate(RAMAS))
+    pg.evaluate("location.hash='ghid'"); pg.wait_for_timeout(200)
+    pg.click('#caz-combina [data-try]'); pg.wait_for_timeout(700); pg.click('#rGen'); pg.wait_for_timeout(800)
+    ramas |= set(pg.evaluate(RAMAS))
+    verifica(r, 'Niciun text românesc rămas' + (f': {sorted(ramas)[:4]}' if ramas else ''), not ramas)
+    rap = pg.inner_text('#rRaport')
+    verifica(r, 'Raportul exemplu e în engleză („Revenue and expenses by month”, cifre 34,028)', 'Revenue and expenses by month' in rap and '34,028' in rap)
+    r['capturi'].append(('Raport în engleză', jpg(pg, '#rRaportCard')))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
+@scenariu('Pe telefon', 'Ecran de telefon (390 × 780): totul încape pe lățime, fără derulare laterală.')
+def s_telefon(r, b):
+    ctx, pg = pagina(b, viewport={'width': 390, 'height': 780}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    late = []
+    for h in ['calcul', 'rapoarte', 'fisiere', 'ghid']:
+        if h == 'calcul':
+            pg.click('#exemplu'); pg.wait_for_timeout(400)
+        pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(300)
+        if pg.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+            late.append(h)
+    pg.evaluate("location.hash='calcul'; scrollTo(0,0)"); pg.wait_for_timeout(300)
+    verifica(r, 'Nicio pagină mai lată decât ecranul' + (f': {late}' if late else ''), not late)
+    r['capturi'].append(('Telefon', jpg(pg)))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
+@scenariu('Fără internet (aplicația instalată)', 'Site-ul se deschide o dată cu internet, apoi internetul se oprește și pagina se reîncarcă.')
+def s_offline(r, b):
+    class Liniste(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Liniste, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{srv.server_address[1]}/'
+    try:
+        ctx = b.new_context(viewport={'width': 1200, 'height': 700})
+        ctx.add_init_script("localStorage.setItem('excelcalc.limba','ro')")
+        pg = ctx.new_page(); pg.goto(url)
+        pg.wait_for_function('navigator.serviceWorker && navigator.serviceWorker.controller', timeout=60000)
+        pg.wait_for_timeout(1500)
+        ctx.set_offline(True)
+        pg.reload(); pg.wait_for_timeout(1200)
+        verifica(r, 'Pagina se deschide fără internet', pg.locator('#exemplu').count() == 1)
+        pg.click('#exemplu'); pg.wait_for_timeout(500)
+        verifica(r, 'Calculul merge fără internet (total 5.203)', any(x['valoare'] == 5203 for x in pg.evaluate('ExcelCalc.model().iesiri()')))
+        r['capturi'].append(('Fără internet', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1200, 'height': 560})))
+        ctx.close()
+    finally:
+        srv.shutdown()
+
+
+# ---------------------------------------------------------------- raportul HTML
+def scrie_raport(info):
+    ok = sum(r['ok'] for r in rezultate); n = len(rezultate)
+    nv = sum(len(r['verificari']) for r in rezultate); okv = sum(o for r in rezultate for _, o in r['verificari'])
+    esc = H.escape
+    css = """:root{--sea:#2a0a40;--sky:#cfa8ff;--pink:#e94fd4;--ok:#1d8f4e;--ko:#d1335b}*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2a0a40;background:#f6f2fb}
+header{background:linear-gradient(135deg,#2a0a40,#4b1670);color:#fff;padding:34px 20px 28px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header h1{margin:0 0 6px;font-weight:400;font-size:32px}header p{margin:0;color:#e6d6fb}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 0}
+.sum div{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}.sum b{display:block;font-size:24px;color:#fff}.sum span{color:#e6d6fb;font-size:13px}
+main{padding:26px 0 60px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 #e3d3f5}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #efe6fa;vertical-align:top}th{background:#efe2fd;font-size:13px}
+.st{font-weight:700;white-space:nowrap}.st.ok{color:var(--ok)}.st.ko{color:var(--ko)}
+section{background:#fff;border-radius:18px;padding:20px 22px;margin-top:22px;border:1px solid #e3d3f5}
+section h2{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:center}.tag{font-size:12px;border-radius:99px;padding:2px 10px;color:#fff}.tag.ok{background:var(--ok)}.tag.ko{background:var(--ko)}
+.d{color:#5a3f73;margin:0 0 12px}ul.v{list-style:none;padding:0;margin:0 0 12px}ul.v li{padding:4px 0 4px 28px;position:relative}
+ul.v li:before{content:"✓";position:absolute;left:4px;font-weight:700;color:var(--ok)}ul.v li.ko:before{content:"✗";color:var(--ko)}
+.timp{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.timp span{background:#f6effd;border-radius:8px;padding:3px 10px;font-size:13px}
+.err{background:#fdeef3;border-left:4px solid var(--ko);padding:8px 12px;border-radius:8px;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap}
+figure{margin:12px 0 0}figure img{max-width:100%;border-radius:10px;border:1px solid #e3d3f5;display:block}figure.tel img{max-width:300px}figcaption{font-size:13px;color:#8a6aa6;margin-top:4px}
+.mediu{font-size:13px;color:#5a3f73;margin-top:22px}
+@media (max-width:600px){header h1{font-size:25px}th,td{padding:8px}}"""
+    rows = ''.join(f'<tr><td><a href="#s{i}">{esc(r["titlu"])}</a></td><td class="st {"ok" if r["ok"] else "ko"}">{"Trecut" if r["ok"] else "Picat"}</td>'
+                   f'<td>{sum(o for _, o in r["verificari"])} / {len(r["verificari"])}</td><td>{r["durata"]:.1f} s</td></tr>' for i, r in enumerate(rezultate))
+    sec = ''
+    for i, r in enumerate(rezultate):
+        sec += (f'<section id="s{i}"><h2>{esc(r["titlu"])} <span class="tag {"ok" if r["ok"] else "ko"}">{"Trecut" if r["ok"] else "Picat"}</span></h2><p class="d">{esc(r["descriere"])}</p>'
+                + (('<div class="timp">' + ''.join(f'<span>{esc(k)}: <b>{v:.1f} s</b></span>' for k, v in r['timp'].items()) + '</div>') if r['timp'] else '')
+                + '<ul class="v">' + ''.join(f'<li class="{"ok" if o else "ko"}">{esc(t)}</li>' for t, o in r['verificari']) + '</ul>'
+                + (f'<div class="err">{esc(r["eroare"])}</div>' if r['eroare'] else '')
+                + ''.join(f'<figure class="{"tel" if e == "Telefon" else ""}"><img src="data:image/jpeg;base64,{c}" alt="{esc(e)}" loading="lazy"><figcaption>{esc(e)}</figcaption></figure>' for e, c in r['capturi'])
+                + '</section>')
+    h = f"""<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExcelCalc · raport de teste {esc(info['versiune'])}</title><style>{css}</style></head><body>
+<header><div class="w"><h1>ExcelCalc · raport de teste</h1><p>Versiunea {esc(info['versiune'])} · rulat la {esc(info['cand'])} · {esc(info['browser'])}</p>
+<div class="sum"><div><b>{ok} / {n}</b><span>scenarii trecute</span></div><div><b>{okv} / {nv}</b><span>verificări trecute</span></div>
+<div><b>{esc(info['volum'])}</b><span>cel mai mare volum testat</span></div><div><b>{info['durata']:.0f} s</b><span>durata totală</span></div></div></div></header>
+<main class="w"><table><tr><th>Scenariu</th><th>Rezultat</th><th>Verificări</th><th>Durată</th></tr>{rows}</table>{sec}
+<p class="mediu">Cum se verifică sumele: aceleași fișiere Excel sunt citite separat, în Python (openpyxl), iar totalurile pe lună și tip se calculează independent de aplicație, apoi se compară cu raportul ei.
+Datele de test sunt generate la fiecare rulare (aceleași de fiecare dată). Rulat automat în Chrome, fără interfață vizibilă; timpii pe un telefon sau pe un calculator mai vechi vor fi mai mari.
+Scriptul: <code>tools/test_raport.py</code>.</p></main></body></html>"""
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, 'w', encoding='utf-8') as f:
+        f.write(h)
+    return ok, n
+
+
+def main():
+    mic = '--mic' in sys.argv
+    t0 = time.time()
+    versiune = json.load(open(os.path.join(ROOT, 'src', 'versiuni.json'), encoding='utf-8'))[0]['versiune']
+    d = tempfile.mkdtemp()
+    print('Generez datele de test...', flush=True)
+    fis = genereaza_date(d, 30 if mic else 100, 1000)
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=CHROME)
+        s_calcul(b)
+        s_formula(b)
+        s_multe(30, fis[:30], b)
+        if not mic:
+            s_multe(100, fis[:100], b)
+        s_lipsa(b, fis)
+        s_html(b, fis)
+        s_en(b)
+        s_telefon(b)
+        s_offline(b)
+        browser = 'Chrome ' + b.version
+        b.close()
+    ok, n = scrie_raport({'versiune': versiune, 'cand': datetime.datetime.now().strftime('%d.%m.%Y, %H:%M'), 'browser': browser,
+                          'volum': '30.000 rânduri' if mic else '100.000 rânduri', 'durata': time.time() - t0})
+    print(f'{ok}/{n} scenarii trecute -> {OUT}')
+    sys.exit(0 if ok == n else 1)
+
+
+if __name__ == '__main__':
+    main()

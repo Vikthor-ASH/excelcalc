@@ -25,6 +25,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,label.btn:focus-within{
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.rp-v{margin:14px 0}.rp-v h3{margin:0 0 6px}.rp-v ul{list-style:none;padding:0;margin:0}.rp-v li{padding:4px 0 4px 26px;position:relative;font-size:.95em}
+.rp-v li:before{position:absolute;left:4px;font-weight:700}.rp-v li.ok:before{content:"✓";color:#1d8f4e}.rp-v li.atent:before{content:"!";color:#c27c00;left:9px}.rp-v li.eroare:before{content:"✗";color:#d1335b}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -259,9 +261,9 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       <div class="card"><h3>Cum decide ce e intrare</h3><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div>
       <div class="card"><h3>Cum decide ce e rezultat</h3><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div>
       <div class="card"><h3>Limite</h3><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div>
-      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">1.5.1</b>, actualizată la <b>21.12.2026, 15:15</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
+      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">1.6.0</b>, actualizată la <b>21.12.2026, 15:35</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
       <div class="card online-only"><h3>Deschide pe telefon</h3><p>Scanează codul cu camera telefonului, apoi alege „Adaugă pe ecranul principal”.</p><img src="icons/qr.png" alt="Cod QR pentru vikthor-ash.github.io/excelcalc" width="180" height="180" style="border-radius:12px;background:#fff;padding:6px"></div>
-      <div class="card ce-nou"><h3>Ce e nou</h3><h4>1.5.1 <small>· 21.12.2026, 15:15</small></h4><ul><li>Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.</li><li>Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.</li><li>Mesaj „Se calculează raportul…” cât durează calculul.</li><li>Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.</li></ul><h4>1.5.0 <small>· 21.12.2026, 15:05</small></h4><ul><li>Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.</li><li>Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.</li><li>Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).</li><li>Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).</li><li>Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.</li><li>Asistentul înțelege „month from Date” și când coloana Month există deja.</li></ul><h4>1.4.0 <small>· 21.12.2026, 14:45</small></h4><ul><li>Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).</li><li>Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.</li><li>Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.</li><li>Răspunsurile AI vin în limba aleasă.</li><li>Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.</li></ul><h4>1.3.0 <small>· 21.12.2026, 14:20</small></h4><ul><li>Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.</li><li>Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.</li><li>Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).</li><li>Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.</li></ul><h4>1.2.0 <small>· 21.12.2026, 14:07</small></h4><ul><li>Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.</li><li>Cod QR pentru deschiderea rapidă de pe telefon.</li><li>README cu linkul și pașii de folosire la vedere.</li></ul><h4>1.1.0 <small>· 21.12.2026, 13:59</small></h4><ul><li>Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.</li><li>Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.</li></ul></div>
+      <div class="card ce-nou"><h3>Ce e nou</h3><h4>1.6.0 <small>· 21.12.2026, 15:35</small></h4><ul><li>Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.</li><li>Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.</li><li>Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).</li><li>ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).</li></ul><h4>1.5.1 <small>· 21.12.2026, 15:15</small></h4><ul><li>Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.</li><li>Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.</li><li>Mesaj „Se calculează raportul…” cât durează calculul.</li><li>Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.</li></ul><h4>1.5.0 <small>· 21.12.2026, 15:05</small></h4><ul><li>Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.</li><li>Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.</li><li>Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).</li><li>Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).</li><li>Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.</li><li>Asistentul înțelege „month from Date” și când coloana Month există deja.</li></ul><h4>1.4.0 <small>· 21.12.2026, 14:45</small></h4><ul><li>Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).</li><li>Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.</li><li>Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.</li><li>Răspunsurile AI vin în limba aleasă.</li><li>Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.</li></ul><h4>1.3.0 <small>· 21.12.2026, 14:20</small></h4><ul><li>Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.</li><li>Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.</li><li>Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).</li><li>Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.</li></ul><h4>1.2.0 <small>· 21.12.2026, 14:07</small></h4><ul><li>Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.</li><li>Cod QR pentru deschiderea rapidă de pe telefon.</li><li>README cu linkul și pașii de folosire la vedere.</li></ul></div>
       <div class="card"><h3>Licență</h3><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div>
     </div>
   </section>
@@ -526,7 +528,7 @@ button.tag-f.on{background:var(--c);color:#fff}
 
       <div class="card" id="rRaportCard" hidden>
         <div class="pas"><i>4</i><h2>Raport</h2></div>
-        <div class="bara" style="margin-bottom:8px"><button class="sec2" id="rXls"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Excel</button><button class="sec2" id="rHtml"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>HTML / pentru PDF</button><button class="sec2" id="rCopy">Copiază tabelul</button><button class="go" id="rAIcom" style="margin:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Comentariu AI</button></div>
+        <div class="bara" style="margin-bottom:8px"><button class="sec2" id="rXls"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Excel</button><button class="sec2" id="rHtml"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Raport HTML</button><button class="sec2" id="rPng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Imagine (PNG)</button><button class="sec2" id="rCopy">Copiază tabelul</button><button class="go" id="rAIcom" style="margin:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Comentariu AI</button></div>
         <div id="rRaport"></div>
       </div>
     </div>
@@ -1512,9 +1514,39 @@ class a extends i.FunctionPlugin{complex(e,t){return this.runFunction(e.args,t,t
  */
 class u extends a.FunctionPlugin{avedev(e,t){return this.runFunction(e.args,t,this.metadata("AVEDEV"),(...e)=>{const t=this.arithmeticHelper.coerceNumbersExactRanges(e);if(t instanceof n.CellError)return t;if(0===t.length)return new n.CellError(n.ErrorType.DIV_BY_ZERO);const r=(0,i.mean)(t);return t.reduce((e,t)=>e+Math.abs(t-r),0)/t.length})}devsq(e,t){return this.runFunction(e.args,t,this.metadata("DEVSQ"),(...e)=>{const t=this.arithmeticHelper.coerceNumbersExactRanges(e);return t instanceof n.CellError?t:0===t.length?0:(0,i.sumsqerr)(t)})}geomean(e,t){return this.runFunction(e.args,t,this.metadata("GEOMEAN"),(...e)=>{const t=this.arithmeticHelper.coerceNumbersExactRanges(e);if(t instanceof n.CellError)return t;if(0===t.length)return new n.CellError(n.ErrorType.NUM,o.ErrorMessage.OneValue);for(const e of t)if(e<=0)return new n.CellError(n.ErrorType.NUM,o.ErrorMessage.ValueSmall);return(0,i.geomean)(t)})}harmean(e,t){return this.runFunction(e.args,t,this.metadata("HARMEAN"),(...e)=>{const t=this.arithmeticHelper.coerceNumbersExactRanges(e);if(t instanceof n.CellError)return t;if(0===t.length)return new n.CellError(n.ErrorType.NUM,o.ErrorMessage.OneValue);for(const e of t)if(e<=0)return new n.CellError(n.ErrorType.NUM,o.ErrorMessage.ValueSmall);return t.length/t.reduce((e,t)=>e+1/t,0)})}correl(e,t){return this.runFunction(e.args,t,this.metadata("CORREL"),(e,t)=>{if(e.numberOfElements()!==t.numberOfElements())return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);const r=c(e,t);if(r instanceof n.CellError)return r;return r[0].length<=1?new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues):(0,i.corrcoeff)(r[0],r[1])})}rsq(e,t){return this.runFunction(e.args,t,this.metadata("RSQ"),(e,t)=>{if(e.numberOfElements()!==t.numberOfElements())return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);const r=c(e,t);if(r instanceof n.CellError)return r;return r[0].length<=1?new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues):Math.pow((0,i.corrcoeff)(r[0],r[1]),2)})}covariancep(e,t){return this.runFunction(e.args,t,this.metadata("COVARIANCE.P"),(e,t)=>{if(e.numberOfElements()!==t.numberOfElements())return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);const r=c(e,t);if(r instanceof n.CellError)return r;const s=r[0].length;return s<1?new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.OneValue):1===s?0:(0,i.covariance)(r[0],r[1])*(s-1)/s})}covariances(e,t){return this.runFunction(e.args,t,this.metadata("COVARIANCE.S"),(e,t)=>{if(e.numberOfElements()!==t.numberOfElements())return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);const r=c(e,t);if(r instanceof n.CellError)return r;return r[0].length<=1?new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues):(0,i.covariance)(r[0],r[1])})}ztest(e,t){return this.runFunction(e.args,t,this.metadata("Z.TEST"),(e,t,r)=>{const s=this.arithmeticHelper.manyToExactNumbers(e.valuesFromTopLeftCorner());if(s instanceof n.CellError)return s;const a=s.length;if(void 0===r){if(a<2)return new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues);r=(0,i.stdev)(s,!0)}return a<1?new n.CellError(n.ErrorType.NA,o.ErrorMessage.OneValue):0===r?new n.CellError(n.ErrorType.DIV_BY_ZERO):1-i.normal.cdf(((0,i.mean)(s)-t)/(r/Math.sqrt(a)),0,1)})}ftest(e,t){return this.runFunction(e.args,t,this.metadata("F.TEST"),(e,t)=>{const r=this.arithmeticHelper.manyToExactNumbers(e.valuesFromTopLeftCorner()),o=this.arithmeticHelper.manyToExactNumbers(t.valuesFromTopLeftCorner());if(r instanceof n.CellError)return r;if(o instanceof n.CellError)return o;if(r.length<=1||o.length<=1)return new n.CellError(n.ErrorType.DIV_BY_ZERO);const s=(0,i.variance)(r,!0),a=(0,i.variance)(o,!0);if(0===s||0===a)return new n.CellError(n.ErrorType.DIV_BY_ZERO);const u=s/a,c=i.centralF.cdf(u,r.length-1,o.length-1);return 2*Math.min(c,1-c)})}steyx(e,t){return this.runFunction(e.args,t,this.metadata("STEYX"),(e,t)=>{if(e.numberOfElements()!==t.numberOfElements())return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);const r=c(e,t);if(r instanceof n.CellError)return r;const s=r[0].length;return s<=2?new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.ThreeValues):Math.sqrt(((0,i.sumsqerr)(r[0])-Math.pow((0,i.covariance)(r[0],r[1])*(s-1),2)/(0,i.sumsqerr)(r[1]))/(s-2))})}slope(e,t){return this.runFunction(e.args,t,this.metadata("SLOPE"),(e,t)=>{if(e.numberOfElements()!==t.numberOfElements())return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);const r=c(e,t);if(r instanceof n.CellError)return r;const s=r[0].length;return s<=1?new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues):(0,i.covariance)(r[0],r[1])*(s-1)/(0,i.sumsqerr)(r[1])})}chisqtest(e,t){return this.runFunction(e.args,t,this.metadata("CHISQ.TEST"),(e,t)=>{const r=e.height(),s=e.width();if(t.height()!==r||t.width()!==s)return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);const a=c(e,t);if(a instanceof n.CellError)return a;if(a[0].length<=1)return new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues);let u=0;for(let e=0;e<a[0].length;e++){if(0===a[1][e])return new n.CellError(n.ErrorType.DIV_BY_ZERO);u+=Math.pow(a[0][e]-a[1][e],2)/a[1][e]}return u<0?new n.CellError(n.ErrorType.NUM,o.ErrorMessage.NaN):1-i.chisquare.cdf(u,r>1&&s>1?(r-1)*(s-1):r*s-1)})}ttest(e,t){return this.runFunction(e.args,t,this.metadata("T.TEST"),(e,t,r,s)=>{const a=this.arithmeticHelper.manyToExactNumbers(e.valuesFromTopLeftCorner()),u=this.arithmeticHelper.manyToExactNumbers(t.valuesFromTopLeftCorner());if(a instanceof n.CellError)return a;if(u instanceof n.CellError)return u;const c=a.length,l=u.length;if(1===s){if(l!==c)return new n.CellError(n.ErrorType.NA,o.ErrorMessage.EqualLength);if(c<=1)return new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues);const e=Array(c);for(let t=0;t<c;t++)e[t]=a[t]-u[t];const t=(0,i.stdev)(e,!0);if(0===t)return new n.CellError(n.ErrorType.DIV_BY_ZERO);const s=Math.abs(Math.sqrt(c)*(0,i.mean)(e)/t);return r*(1-i.studentt.cdf(s,c-1))}if(2===s){if(c<=1||l<=1)return new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues);const e=((0,i.sumsqerr)(a)+(0,i.sumsqerr)(u))/(c+l-2);if(0===e)return new n.CellError(n.ErrorType.DIV_BY_ZERO);const t=Math.abs(((0,i.mean)(a)-(0,i.mean)(u))/Math.sqrt(e*(1/c+1/l)));return r*(1-i.studentt.cdf(t,c+l-2))}{if(c<=1||l<=1)return new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.TwoValues);const e=(0,i.variance)(a,!0),t=(0,i.variance)(u,!0);if(0===e&&0===t)return new n.CellError(n.ErrorType.DIV_BY_ZERO);const s=Math.abs(((0,i.mean)(a)-(0,i.mean)(u))/Math.sqrt(e/c+t/l)),h=Math.pow(e/c+t/l,2)/(Math.pow(e/c,2)/(c-1)+Math.pow(t/l,2)/(l-1));return r*(1-i.studentt.cdf(s,h))}})}skew(e,t){return this.runFunction(e.args,t,this.metadata("SKEW"),(...e)=>{const t=this.arithmeticHelper.coerceNumbersExactRanges(e);if(t instanceof n.CellError)return t;const r=t.length;if(r<3)return new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.ThreeValues);const s=(0,i.mean)(t),a=(0,i.stdev)(t,!0);return 0===a?new n.CellError(n.ErrorType.DIV_BY_ZERO):t.reduce((e,t)=>e+Math.pow((t-s)/a,3),0)*r/(r-1)/(r-2)})}skewp(e,t){return this.runFunction(e.args,t,this.metadata("SKEW.P"),(...e)=>{const t=this.arithmeticHelper.coerceNumbersExactRanges(e);if(t instanceof n.CellError)return t;const r=t.length;if(r<3)return new n.CellError(n.ErrorType.DIV_BY_ZERO,o.ErrorMessage.ThreeValues);const s=(0,i.mean)(t),a=(0,i.stdev)(t,!1);return 0===a?new n.CellError(n.ErrorType.DIV_BY_ZERO):t.reduce((e,t)=>e+Math.pow((t-s)/a,3),0)/r})}}function c(e,t){const r=e.iterateValuesFromTopLeftCorner(),o=t.iterateValuesFromTopLeftCorner();let i,a;const u=[],c=[];for(;i=r.next(),a=o.next(),!i.done&&!a.done;){const e=i.value,t=a.value;if(e instanceof n.CellError)return e;if(t instanceof n.CellError)return t;(0,s.isExtendedNumber)(e)&&(0,s.isExtendedNumber)(t)&&(u.push((0,s.getRawValue)(e)),c.push((0,s.getRawValue)(t)))}return[u,c]}t.StatisticalAggregationPlugin=u,u.implementedFunctions={AVEDEV:{method:"avedev",parameters:[{argumentType:a.FunctionArgumentType.ANY}],repeatLastArgs:1},DEVSQ:{method:"devsq",parameters:[{argumentType:a.FunctionArgumentType.ANY}],repeatLastArgs:1},GEOMEAN:{method:"geomean",parameters:[{argumentType:a.FunctionArgumentType.ANY}],repeatLastArgs:1},HARMEAN:{method:"harmean",parameters:[{argumentType:a.FunctionArgumentType.ANY}],repeatLastArgs:1},CORREL:{method:"correl",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},RSQ:{method:"rsq",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},"COVARIANCE.P":{method:"covariancep",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},"COVARIANCE.S":{method:"covariances",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},"Z.TEST":{method:"ztest",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.NUMBER},{argumentType:a.FunctionArgumentType.NUMBER,optionalArg:!0}]},"F.TEST":{method:"ftest",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},STEYX:{method:"steyx",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},SLOPE:{method:"slope",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},"CHISQ.TEST":{method:"chisqtest",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE}]},"T.TEST":{method:"ttest",parameters:[{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.RANGE},{argumentType:a.FunctionArgumentType.INTEGER,minValue:1,maxValue:2},{argumentType:a.FunctionArgumentType.INTEGER,minValue:1,maxValue:3}]},SKEW:{method:"skew",parameters:[{argumentType:a.FunctionArgumentType.ANY}],repeatLastArgs:1},"SKEW.P":{method:"skewp",parameters:[{argumentType:a.FunctionArgumentType.ANY}],repeatLastArgs:1}},u.aliases={COVAR:"COVARIANCE.P",FTEST:"F.TEST",PEARSON:"CORREL",ZTEST:"Z.TEST",CHITEST:"CHISQ.TEST",TTEST:"T.TEST",COVARIANCEP:"COVARIANCE.P",COVARIANCES:"COVARIANCE.S",SKEWP:"SKEW.P"}}]).default}));
 </script>
+<script>/* hf-round.js */
+// ROUND, ROUNDUP, ROUNDDOWN ca in Excel. HyperFormula rotunjeste direct valoarea binara, asa ca 963.5*0.21
+// (202.33499999999998 in memorie) iese 202.33; Excel lucreaza cu 15 cifre semnificative si da 202.34.
+(() => {
+  if (typeof HyperFormula === 'undefined' || !HyperFormula.FunctionPlugin) return;
+  const { FunctionPlugin, FunctionArgumentType: T } = HyperFormula;
+  const c15 = x => Number(Number(x).toPrecision(15));
+  const fa = (x, p, mod) => {
+    const f = Math.pow(10, Math.trunc(p)), y = c15(Math.abs(c15(x)) * f);
+    const r = mod === 'sus' ? Math.ceil(y) : mod === 'jos' ? Math.floor(y) : Math.round(y);
+    return Math.sign(x) * c15(r / f) || 0;
+  };
+  class RotunjireExcel extends FunctionPlugin {
+    round(ast, st) { return this.runFunction(ast.args, st, this.metadata('ROUND'), (x, p) => fa(x, p)); }
+    roundup(ast, st) { return this.runFunction(ast.args, st, this.metadata('ROUNDUP'), (x, p) => fa(x, p, 'sus')); }
+    rounddown(ast, st) { return this.runFunction(ast.args, st, this.metadata('ROUNDDOWN'), (x, p) => fa(x, p, 'jos')); }
+  }
+  const P = [{ argumentType: T.NUMBER }, { argumentType: T.NUMBER, defaultValue: 0 }];
+  RotunjireExcel.implementedFunctions = { ROUND: { method: 'round', parameters: P }, ROUNDUP: { method: 'roundup', parameters: P }, ROUNDDOWN: { method: 'rounddown', parameters: P } };
+  try {
+    for (const n of ['ROUND', 'ROUNDUP', 'ROUNDDOWN']) HyperFormula.unregisterFunction(n);
+    HyperFormula.registerFunctionPlugin(RotunjireExcel, { enGB: { ROUND: 'ROUND', ROUNDUP: 'ROUNDUP', ROUNDDOWN: 'ROUNDDOWN' } });
+  } catch (e) { console.warn('ExcelCalc: rotunjirea Excel nu s-a putut activa', e); }
+})();
+
+</script>
 <script>/* i18n-en.js */
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  'Raport HTML': 'HTML report', 'Imagine (PNG)': 'Image (PNG)', 'Verificări automate': 'Automatic checks',
+  'Imaginea raportului a fost descărcată.': 'The report image was downloaded.',
+  'Raportul HTML a fost descărcat: verificări, grafice, rezultat, pe fișiere și reguli. Îl poți deschide în browser și tipări ca PDF.': 'The HTML report was downloaded: checks, charts, result, by file and rules. Open it in a browser and print it as PDF.',
+  'Verifică dacă e aceeași coloană scrisă altfel și redenumește-o în fișier.': 'Check whether it is the same column spelled differently, and rename it in the file.',
   'Închide celelalte': 'Close the others', 'Păstrează doar fișierul activ': 'Keep only the active file',
   'Se calculează raportul…': 'Calculating the report…',
   '=ROUND(D6*CotaTVA,2)': '=ROUND(D6*VatRate,2)', 'ROUND([Valoare]*0.21,2)': 'ROUND([Amount]*0.21,2)', 'LEFT([Cont],1)="6"': 'LEFT([Account],1)="6"', '[Valoare]/SUM({Valoare})': '[Amount]/SUM({Amount})',
@@ -1777,6 +1809,8 @@ window.I18N_EN_TIPARE = [
   [/^Convertit în (.+?): (.+)$/, (m, f, x) => `Converted to ${_tr(f)}: ${x}`],
   [/^Am făcut câte un raport pentru (\d+) fișiere, într-un singur Excel cu o foaie pentru fiecare\.$/, 'Made one report for each of $1 files, in a single Excel file with one sheet each.'],
   [/^Gata: (\d+) (?:regulă|reguli)\. Verifică-le, apoi apasă „Generează raportul”\.$/, (m, n) => `Done: ${n} rule${n === '1' ? '' : 's'}. Check them, then click “Generate report”.`],
+  [/^(: )?Coloana „(.+)” lipsește din (\d+) (?:fișier|fișiere) \((.+)\); acolo rămâne goală\.$/, (m, p, c, n, f) => `${p || ''}Column “${c}” is missing from ${n} ${n === '1' ? 'file' : 'files'} (${f.replace(/ \+ încă (\d+)$/, ' + $1 more')}); it stays empty there.`],
+  [/^(.+): Coloana „(.+)” lipsește din (\d+) (?:fișier|fișiere) \((.+)\); acolo rămâne goală\.$/, (m, r, c, n, f) => `${r}: Column “${c}” is missing from ${n} ${n === '1' ? 'file' : 'files'} (${f.replace(/ \+ încă (\d+)$/, ' + $1 more')}); it stays empty there.`],
   [/^Generat la (.+?) din (.+), (?:foaia|foile) (.+)$/, (m, a, b, c) => `Generated on ${a} from ${b.replace(/ \+ încă (\d+) fișiere$/, ' + $1 more files')}, sheet ${c}`],
   [/^(Suma|Număr|Media|Minim|Maxim) (.+) pe (.+)$/, (m, a, b, c) => `${_ag(a + ' ' + b)} by ${c}`],
   [/^(Suma|Număr|Media|Minim|Maxim) (.+)$/, m => _ag(m)],
@@ -1812,7 +1846,7 @@ window.I18N_EN_TIPARE = [
   [/^grupare după (.+)$/, (m, x) => x.replace(/^(.+?)( · totaluri: (.+?))?( · sortare după (.+?) (crescător|descrescător))?( · doar primele (\d+))?$/, (q, g, t1, t, s1, sc, sd, p1, p) => `grouped by ${g}${t1 ? ' · totals: ' + t.split(', ').map(_ag).join(', ') : ''}${s1 ? ` · sorted by ${_ag(sc)} ${sd === 'crescător' ? 'ascending' : 'descending'}` : ''}${p1 ? ` · top ${p}` : ''}`)],
   [/^totaluri: (.+)$/, (m, x) => 'totals: ' + x.split(', ').map(_ag).join(', ')]
 ];
-Object.assign(window.I18N_EN, {"Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.": "Much faster reports on many rows: rules over whole columns (e.g. SUM({Amount}) for shares) are calculated only once. 30 files × 1,000 rows: about 5 seconds instead of several minutes.", "Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.": "No more 40,000-row limit in the calculation engine: tested with 100 files and 100,000 rows.", "Mesaj „Se calculează raportul…” cât durează calculul.": "A “Calculating the report…” message while it works.", "Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.": "With many files open: a “Close the others” button, the active tab stays in view, and the report header shows “+ N more files” instead of the whole list.", "Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.": "The PDF tutorial was redone, in Romanian and in English, with new screenshots in the purple theme and a new page: “What you can ask the assistant”.", "Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.": "The example files now exist in both languages (Exemple/ and Examples/). The guide and “Try it now” use the ones in the chosen language.", "Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).": "Numbers and dates are shown by language (1.046,88 in Romanian, 1,046.88 in English).", "Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).": "Rules in Excel can also be written with English words (Calc, Filter, Group by, Totals, Sum, Count).", "Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.": "The offline package has both tutorials, both example sets, CITESTE-MA.txt and README.txt.", "Asistentul înțelege „month from Date” și când coloana Month există deja.": "The assistant understands “month from Date” even when a Month column already exists.", "Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).": "New “Velvet” theme, purple and lilac, as the default (the other themes are still in the Theme menu).", "Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.": "RO / EN switch in the header: the whole interface, guide, messages and version history switch to English. The choice is remembered.", "Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.": "The formula and rule assistant also understands requests in English (“VAT 21% for Amount”, “group by Partner, sum of Amount”), offline too.", "Răspunsurile AI vin în limba aleasă.": "AI answers come in the chosen language.", "Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.": "The Claude link is rebuilt from the same source as the website, so it has the same features and version.", "Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.": "Formula assistant in Calculate: write in words (“Total EUR = Total de plata / 4.97”, “in D12 put Subtotal * 19%”) or paste a formula from Excel. It picks the cell, checks the formula and shows the result before you apply it.", "Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare > 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.": "Rule assistant in Reports: one request per line (“VAT 21% for Amount and Cost”, “month from Date”, “only rows where Amount > 1000”, “group by Month, sum of Amount”). Each rule is checked on the first rows.", "Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).": "Pasted formulas are translated automatically: semicolons and decimal commas, function names from other languages, Excel addresses (E2 → [Amount], E:E → {Amount}).", "Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.": "Works offline. When the AI is available, “Ask the AI” handles complex requests and fixes its own errors.", "Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.": "Version history in the app (About), in the README and in the CHANGELOG.", "Cod QR pentru deschiderea rapidă de pe telefon.": "QR code to open the app quickly on a phone.", "README cu linkul și pașii de folosire la vedere.": "README with the link and usage steps up front.", "Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.": "The offline version (ZIP) downloads straight from the app, under About and Guide.", "Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.": "Source code and build script in the repository, so the website, the file and the ZIP are always the same version.", "Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.": "First published version: installable web app, works offline on phones and computers.", "Calcul cu formulele din Excel și editor de formule.": "Calculation with the formulas from Excel, plus a formula editor.", "Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.": "Rules and reports on one or more files, with rules loaded from Excel.", "Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.": "File history with tags, format converter, guide with examples, AI assistant, color themes."});
+Object.assign(window.I18N_EN, {"Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.": "The full report is generated straight from the page: the “HTML report” button downloads a page with automatic checks, charts (as images), the result with subtotals, totals per file and the rules applied. It can be printed as PDF.", "Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.": "New “Image (PNG)” button: a picture of the report (title, key figures, chart), good for sending by phone or email.", "Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).": "Automatic checks in every report: all rows read, columns missing from some files, values written as text in number columns, rows removed by filters and the control total (sum of rows = report total).", "ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).": "ROUND, ROUNDUP and ROUNDDOWN now round exactly like Excel (e.g. ROUND(963.5*0.21,2) = 202.34; it used to give 202.33).", "Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.": "Much faster reports on many rows: rules over whole columns (e.g. SUM({Amount}) for shares) are calculated only once. 30 files × 1,000 rows: about 5 seconds instead of several minutes.", "Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.": "No more 40,000-row limit in the calculation engine: tested with 100 files and 100,000 rows.", "Mesaj „Se calculează raportul…” cât durează calculul.": "A “Calculating the report…” message while it works.", "Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.": "With many files open: a “Close the others” button, the active tab stays in view, and the report header shows “+ N more files” instead of the whole list.", "Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.": "The PDF tutorial was redone, in Romanian and in English, with new screenshots in the purple theme and a new page: “What you can ask the assistant”.", "Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.": "The example files now exist in both languages (Exemple/ and Examples/). The guide and “Try it now” use the ones in the chosen language.", "Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).": "Numbers and dates are shown by language (1.046,88 in Romanian, 1,046.88 in English).", "Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).": "Rules in Excel can also be written with English words (Calc, Filter, Group by, Totals, Sum, Count).", "Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.": "The offline package has both tutorials, both example sets, CITESTE-MA.txt and README.txt.", "Asistentul înțelege „month from Date” și când coloana Month există deja.": "The assistant understands “month from Date” even when a Month column already exists.", "Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).": "New “Velvet” theme, purple and lilac, as the default (the other themes are still in the Theme menu).", "Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.": "RO / EN switch in the header: the whole interface, guide, messages and version history switch to English. The choice is remembered.", "Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.": "The formula and rule assistant also understands requests in English (“VAT 21% for Amount”, “group by Partner, sum of Amount”), offline too.", "Răspunsurile AI vin în limba aleasă.": "AI answers come in the chosen language.", "Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.": "The Claude link is rebuilt from the same source as the website, so it has the same features and version.", "Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.": "Formula assistant in Calculate: write in words (“Total EUR = Total de plata / 4.97”, “in D12 put Subtotal * 19%”) or paste a formula from Excel. It picks the cell, checks the formula and shows the result before you apply it.", "Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare > 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.": "Rule assistant in Reports: one request per line (“VAT 21% for Amount and Cost”, “month from Date”, “only rows where Amount > 1000”, “group by Month, sum of Amount”). Each rule is checked on the first rows.", "Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).": "Pasted formulas are translated automatically: semicolons and decimal commas, function names from other languages, Excel addresses (E2 → [Amount], E:E → {Amount}).", "Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.": "Works offline. When the AI is available, “Ask the AI” handles complex requests and fixes its own errors.", "Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.": "Version history in the app (About), in the README and in the CHANGELOG.", "Cod QR pentru deschiderea rapidă de pe telefon.": "QR code to open the app quickly on a phone.", "README cu linkul și pașii de folosire la vedere.": "README with the link and usage steps up front.", "Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.": "The offline version (ZIP) downloads straight from the app, under About and Guide.", "Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.": "Source code and build script in the repository, so the website, the file and the ZIP are always the same version.", "Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.": "First published version: installable web app, works offline on phones and computers.", "Calcul cu formulele din Excel și editor de formule.": "Calculation with the formulas from Excel, plus a formula editor.", "Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.": "Rules and reports on one or more files, with rules loaded from Excel.", "Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.": "File history with tags, format converter, guide with examples, AI assistant, color themes."});
 
 // la fel, pentru elemente cu marcaje (<b>, <small> ...)
 window.I18N_EN_TIPARE_HTML = [
@@ -3125,6 +3159,195 @@ incarcaSetari();
 }
 
 </script>
+<script>/* raport-html.js */
+// Raportul complet, generat direct din pagina: verificari automate, grafice ca imagini (SVG),
+// detalii pe fisiere, regulile aplicate. Plus o imagine PNG a raportului, de trimis pe telefon sau email.
+// Primeste raportul calculat (Rapoarte.ultim()); nu face niciun calcul nou pe date in afara verificarilor.
+const RaportHtml = (() => {
+  const EN = () => typeof I18n !== 'undefined' && I18n.limba() === 'en';
+  const L = (ro, en) => EN() ? en : ro;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const loc = () => (window.LOC ? LOC() : 'ro-RO');
+  const f2 = v => typeof v === 'number' ? new Intl.NumberFormat(loc(), { maximumFractionDigits: 2 }).format(v) : (v ?? '');
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  const VIOLET = ['#8a2b9e', '#e94fd4', '#5b3fd1', '#c77dff', '#3a0ca3', '#f28fd8'];
+
+  // ---------- verificari ----------
+  function verificari(u, cfg) {
+    const { s, res, out } = u, v = [];
+    const ok = (t) => v.push({ s: 'ok', t }), atent = (t) => v.push({ s: 'atent', t }), rau = (t) => v.push({ s: 'eroare', t });
+    // 1. toate randurile citite
+    if (s.combinat) {
+      const inc = s.parti.filter(p => p.inclus), sum = inc.reduce((a, p) => a + p.n, 0);
+      (sum === s.randuri.length ? ok : rau)(L(`Toate rândurile citite: ${f2(s.randuri.length)} din ${inc.length} fișiere (${inc.map(p => f2(p.n)).slice(0, 4).join(' + ')}${inc.length > 4 ? ' + …' : ''}).`,
+        `All rows read: ${f2(s.randuri.length)} from ${inc.length} files (${inc.map(p => f2(p.n)).slice(0, 4).join(' + ')}${inc.length > 4 ? ' + …' : ''}).`));
+      const ex = s.parti.filter(p => !p.inclus).length;
+      if (ex) atent(L(`${ex} ${ex === 1 ? 'fișier deschis nu e inclus' : 'fișiere deschise nu sunt incluse'} în raport.`, `${ex} open ${ex === 1 ? 'file is' : 'files are'} not included in the report.`));
+    } else ok(L(`Rânduri citite: ${f2(s.randuri.length)}.`, `Rows read: ${f2(s.randuri.length)}.`));
+    // 2. coloane lipsa din unele fisiere
+    for (const l of s.lipsuri || []) rau(L(`Coloana „${l.coloana}” lipsește din ${l.fara.length} ${l.fara.length === 1 ? 'fișier' : 'fișiere'} (${l.fara.slice(0, 3).join(', ')}${l.fara.length > 3 ? '…' : ''}); acolo e goală, deci totalurile ei sunt incomplete.`,
+      `Column “${l.coloana}” is missing from ${l.fara.length} ${l.fara.length === 1 ? 'file' : 'files'} (${l.fara.slice(0, 3).join(', ')}${l.fara.length > 3 ? '…' : ''}); it is empty there, so its totals are incomplete.`));
+    // 3. erori la reguli (fara cele de coloane lipsa, deja spuse)
+    const lip = new Set((s.lipsuri || []).map(l => l.coloana));
+    for (const e of res.erori.filter(e => !lip.has(e.regula))) rau(L(`Regula „${e.regula}”: ${e.mesaj}`, `Rule “${e.regula}”: ${e.mesaj}`));
+    if (!res.erori.length) ok(L(`Toate cele ${cfg.reguli.filter(r => String(r.formula || '').trim()).length} reguli au mers fără erori.`, `All ${cfg.reguli.filter(r => String(r.formula || '').trim()).length} rules ran without errors.`));
+    // 4. filtre
+    const elim = res.pasi.filter(p => p.tip === 'filtru').reduce((a, p) => a + p.eliminate, 0);
+    if (elim) atent(L(`Filtrele au scos ${f2(elim)} rânduri; în raport rămân ${f2(res.randuri.length)}.`, `Filters removed ${f2(elim)} rows; ${f2(res.randuri.length)} remain in the report.`));
+    // 5. text in coloane de cifre + totaluri de control
+    const total = out.linii.find(l => l.tip === 'total');
+    s.antete.forEach((a, i) => {
+      if (s.combinat && i === 0) return;
+      let nr = 0, txt = 0, ex = '';
+      for (const r of s.randuri) { const x = r[i]; if (typeof x === 'number') nr++; else if (x !== null && x !== undefined && String(x).trim() !== '') { txt++; if (!ex) ex = String(x); } }
+      if (nr < 1 || nr < (nr + txt) * 0.6) return; // nu e coloana de cifre
+      if (txt) atent(L(`Coloana „${a}” are ${f2(txt)} ${txt === 1 ? 'valoare scrisă ca text' : 'valori scrise ca text'} (ex. „${ex}”); acestea nu intră în sume.`, `Column “${a}” has ${f2(txt)} ${txt === 1 ? 'value' : 'values'} written as text (e.g. “${ex}”); they are not added up.`));
+      const ri = res.antete.findIndex(h => norm(h) === norm(a));
+      const pastrat = ri < 0 ? null : res.randuri.reduce((t, r) => t + (typeof r[ri] === 'number' ? r[ri] : 0), 0);
+      const ci = out.coloane.findIndex(c => norm(c).endsWith(' ' + norm(a)) && /^(suma|sum|total)\b/i.test(norm(c)));
+      if (total && ci >= 0 && pastrat !== null && typeof total.celule[ci] === 'number') {
+        const dif = Math.abs(total.celule[ci] - pastrat);
+        (dif < 0.005 ? ok : rau)(L(`Total de control „${a}”: suma rândurilor = ${f2(pastrat)}, totalul din raport = ${f2(total.celule[ci])}${dif < 0.005 ? ' (identice)' : ` (diferență ${f2(dif)})`}.`,
+          `Control total “${a}”: sum of rows = ${f2(pastrat)}, report total = ${f2(total.celule[ci])}${dif < 0.005 ? ' (identical)' : ` (difference ${f2(dif)})`}.`));
+      }
+    });
+    return v;
+  }
+
+  // ---------- grafice ca imagini (SVG) ----------
+  function svgBare(items, titlu, latime = 760) {
+    items = items.filter(g => typeof g.valoare === 'number').slice(0, 20);
+    if (!items.length) return '';
+    const max = Math.max(1, ...items.map(g => Math.abs(g.valoare))), rh = 30, top = titlu ? 34 : 6, le = 190, ve = 130, bw = latime - le - ve - 20;
+    const h = top + items.length * rh + 8;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${latime} ${h}" width="100%" role="img" aria-label="${esc(titlu)}" style="max-width:${latime}px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">`
+      + (titlu ? `<text x="0" y="20" font-size="15" font-weight="700" fill="#2a0a40">${esc(titlu)}</text>` : '')
+      + items.map((g, i) => {
+        const y = top + i * rh, w = Math.max(2, Math.abs(g.valoare) / max * bw);
+        const e = String(g.eticheta ?? ''); const et = e.length > 26 ? e.slice(0, 25) + '…' : e;
+        return `<text x="${le - 10}" y="${y + 19}" font-size="13" text-anchor="end" fill="#4a2a63">${esc(et)}</text>`
+          + `<rect x="${le}" y="${y + 6}" width="${bw}" height="18" rx="5" fill="#f1e6fd"/>`
+          + `<rect x="${le}" y="${y + 6}" width="${w.toFixed(1)}" height="18" rx="5" fill="${g.valoare < 0 ? '#d1335b' : VIOLET[i % 2 ? 1 : 0]}"/>`
+          + `<text x="${le + bw + 10}" y="${y + 19}" font-size="13" font-weight="600" fill="#2a0a40">${esc(f2(g.valoare))}</text>`;
+      }).join('') + '</svg>';
+  }
+
+  function svgFelii(items, titlu) {
+    items = items.filter(g => typeof g.valoare === 'number' && g.valoare > 0);
+    if (items.length < 2 || items.length > 8) return ''; // la multe grupuri, placinta nu mai spune nimic
+    const tot = items.reduce((a, g) => a + g.valoare, 0);
+    const top = items.slice(0, 6), rest = tot - top.reduce((a, g) => a + g.valoare, 0);
+    if (rest > 0.0001 * tot) top.push({ eticheta: L('Restul', 'Other'), valoare: rest });
+    let a0 = -Math.PI / 2, svg = '';
+    const cx = 110, cy = 120, r = 90;
+    top.forEach((g, i) => {
+      const a1 = a0 + g.valoare / tot * Math.PI * 2, mare = a1 - a0 > Math.PI ? 1 : 0;
+      const p = (a) => `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+      svg += top.length === 1 ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${VIOLET[i]}"/>` : `<path d="M${cx},${cy} L${p(a0)} A${r},${r} 0 ${mare} 1 ${p(a1)} Z" fill="${VIOLET[i % VIOLET.length]}" stroke="#fff" stroke-width="2"/>`;
+      svg += `<rect x="240" y="${40 + i * 26}" width="14" height="14" rx="3" fill="${VIOLET[i % VIOLET.length]}"/><text x="262" y="${52 + i * 26}" font-size="13" fill="#2a0a40">${esc(String(g.eticheta).slice(0, 30))} · ${(g.valoare / tot * 100).toFixed(1)}%</text>`;
+      a0 = a1;
+    });
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="100%" role="img" aria-label="${esc(titlu)}" style="max-width:560px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><text x="0" y="18" font-size="15" font-weight="700" fill="#2a0a40">${esc(titlu)}</text><circle cx="${cx}" cy="${cy}" r="${r + 1}" fill="#fff"/>${svg}<circle cx="${cx}" cy="${cy}" r="42" fill="#fff"/></svg>`;
+  }
+
+  // totalurile pe fisiere (pentru rapoarte combinate)
+  function peFisiere(u, cfg) {
+    const { s, res } = u;
+    if (!s.combinat) return null;
+    const col = (cfg.agregari.find(a => a.coloana && (a.functie || 'suma') === 'suma') || {}).coloana
+      || s.antete.find((a, i) => i > 0 && s.randuri.some(r => typeof r[i] === 'number'));
+    const ci = col ? res.antete.findIndex(h => norm(h) === norm(col)) : -1;
+    const m = new Map(s.parti.filter(p => p.inclus).map(p => [p.nume, { nume: p.nume, foaie: p.foaie, n: p.n, dupa: 0, suma: 0 }]));
+    for (const r of res.randuri) { const x = m.get(r[0]); if (!x) continue; x.dupa++; if (ci >= 0 && typeof r[ci] === 'number') x.suma += r[ci]; }
+    return { col: ci >= 0 ? col : null, linii: [...m.values()] };
+  }
+
+  // ---------- documentul HTML ----------
+  function document_(u, cfg, comentariu, versiune) {
+    const { s, res, out } = u;
+    const titlu = cfg.titlu || L('Raport', 'Report');
+    const total = out.linii.find(l => l.tip === 'total');
+    const kpi = [[L('Rânduri citite', 'Rows read'), s.randuri.length], [L('Rânduri în raport', 'Rows in report'), res.randuri.length]];
+    if (total) out.coloane.forEach((c, i) => { if (out.numeric[i] && typeof total.celule[i] === 'number') kpi.push([c, total.celule[i]]); });
+    const ver = verificari(u, cfg), probleme = ver.filter(x => x.s === 'eroare').length, atentii = ver.filter(x => x.s === 'atent').length;
+    const pf = peFisiere(u, cfg);
+    const grafic = svgBare(out.grafic, `${out.eticheteGrafic} ${L('pe', 'by')} ${out.coloane[0]}`);
+    const felii = svgFelii(out.grafic, L(`Împărțirea pe ${out.coloane[0]}`, `Split by ${out.coloane[0]}`));
+    const grFis = pf && pf.col ? svgBare(pf.linii.map(x => ({ eticheta: x.nume.replace(/\.(xlsx|xlsm|xls|ods|csv)$/i, ''), valoare: x.suma })), L(`${pf.col} pe fișiere`, `${pf.col} by file`)) : '';
+    const sursa = s.combinat ? L(`${s.parti.filter(p => p.inclus).length} fișiere`, `${s.parti.filter(p => p.inclus).length} files`) : u.fisier;
+    const css = `:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2a0a40;background:#f6f2fb}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}header{background:linear-gradient(135deg,#2a0a40,#4b1670);color:#fff;padding:30px 0 24px}header h1{margin:0 0 6px;font-weight:400;font-size:30px}header p{margin:0;color:#e6d6fb}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:20px}.k div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px}.k span{display:block;font-size:12px;color:#e6d6fb}.k b{font-size:21px;font-weight:600}
+main{padding:22px 0 50px}section{background:#fff;border:1px solid #e3d3f5;border-radius:18px;padding:18px 20px;margin-top:18px;break-inside:avoid}h2{font-size:19px;margin:0 0 10px}
+.st{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff;margin-left:6px;vertical-align:middle}.st.ok{background:#1d8f4e}.st.atent{background:#c27c00}.st.eroare{background:#d1335b}
+ul.v{list-style:none;padding:0;margin:0}ul.v li{padding:5px 0 5px 28px;position:relative;border-bottom:1px solid #f3ecfb}ul.v li:last-child{border:0}ul.v li:before{position:absolute;left:4px;font-weight:700}
+li.ok:before{content:"✓";color:#1d8f4e}li.atent:before{content:"!";color:#c27c00;left:9px}li.eroare:before{content:"✗";color:#d1335b}
+.gr{display:grid;gap:18px}.gr svg{display:block}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #efe6fa;padding:7px 9px;text-align:left}th{background:#f6effd;position:sticky;top:0}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.subtotal td{font-weight:600;background:#faf6fe}tr.total td{font-weight:700;border-top:2px solid #2a0a40}.sc{overflow-x:auto}
+.c{background:#fdeefb;border-left:4px solid #e94fd4;border-radius:8px;padding:10px 14px}code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#f6effd;padding:1px 5px;border-radius:4px}
+footer{color:#8a6aa6;font-size:13px;padding:0 0 30px}@media print{body{background:#fff}section{border-color:#ccc}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+    const linii = out.linii.slice(0, 5000);
+    return `<!DOCTYPE html><html lang="${EN() ? 'en' : 'ro'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titlu)}</title><style>${css}</style></head><body>
+<header><div class="w"><h1>${esc(titlu)}</h1><p>${L('Generat la', 'Generated on')} ${esc(u.cand.toLocaleString(loc()))} ${L('din', 'from')} ${esc(sursa)} · ExcelCalc ${esc(versiune || '')}</p>
+<div class="k">${kpi.slice(0, 6).map(([e, v]) => `<div><span>${esc(e)}</span><b>${esc(f2(v))}</b></div>`).join('')}</div></div></header>
+<main class="w">
+<section><h2>${L('Verificări automate', 'Automatic checks')} <span class="st ${probleme ? 'eroare' : atentii ? 'atent' : 'ok'}">${probleme ? L(`${probleme} ${probleme === 1 ? 'problemă' : 'probleme'}`, `${probleme} ${probleme === 1 ? 'problem' : 'problems'}`) : atentii ? L('de verificat', 'to review') : L('totul în regulă', 'all good')}</span></h2>
+<ul class="v">${ver.map(x => `<li class="${x.s}">${esc(x.t)}</li>`).join('')}</ul></section>
+${comentariu ? `<section><h2>${L('Comentariu', 'Commentary')}</h2><div class="c">${esc(comentariu)}</div></section>` : ''}
+${grafic || felii ? `<section><h2>${L('Grafice', 'Charts')}</h2><div class="gr">${grafic}${felii}</div></section>` : ''}
+<section><h2>${L('Rezultatul', 'Result')}</h2><div class="sc"><table><thead><tr>${out.coloane.map((c, i) => `<th class="${out.numeric[i] ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+${linii.map(l => `<tr class="${l.tip}">${l.celule.map((v, i) => `<td class="${out.numeric[i] ? 'n' : ''}">${esc(f2(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+${out.linii.length > linii.length ? `<p>${L(`Primele ${f2(linii.length)} rânduri din ${f2(out.linii.length)}; exportul Excel le are pe toate.`, `First ${f2(linii.length)} rows of ${f2(out.linii.length)}; the Excel export has them all.`)}</p>` : ''}</section>
+${pf ? `<section><h2>${L('Pe fișiere', 'By file')}</h2>${grFis ? `<div class="gr" style="margin-bottom:14px">${grFis}</div>` : ''}<div class="sc"><table><thead><tr><th>${L('Fișier', 'File')}</th><th>${L('Foaia', 'Sheet')}</th><th class="n">${L('Rânduri', 'Rows')}</th><th class="n">${L('După reguli', 'After rules')}</th>${pf.col ? `<th class="n">${esc(pf.col)}</th>` : ''}</tr></thead><tbody>
+${pf.linii.map(x => `<tr><td>${esc(x.nume)}</td><td>${esc(x.foaie)}</td><td class="n">${f2(x.n)}</td><td class="n">${f2(x.dupa)}</td>${pf.col ? `<td class="n">${f2(x.suma)}</td>` : ''}</tr>`).join('')}</tbody></table></div></section>` : ''}
+<section><h2>${L('Regulile aplicate', 'Rules applied')}</h2>${cfg.reguli.filter(r => String(r.formula || '').trim()).length ? `<div class="sc"><table><thead><tr><th>${L('Tip', 'Type')}</th><th>${L('Nume', 'Name')}</th><th>${L('Formula', 'Formula')}</th><th>${L('Efect', 'Effect')}</th></tr></thead><tbody>
+${cfg.reguli.filter(r => String(r.formula || '').trim()).map(r => { const p = res.pasi.find(x => x.regula === (r.nume || '').trim()); return `<tr><td>${r.tip === 'filtru' ? L('Filtru', 'Filter') : L('Calcul', 'Calculation')}</td><td>${esc(r.nume)}</td><td><code>${esc(r.formula)}</code></td><td>${p && p.tip === 'filtru' ? L(`au rămas ${f2(p.randuri)} rânduri`, `${f2(p.randuri)} rows left`) : L('coloană nouă', 'new column')}</td></tr>`; }).join('')}</tbody></table></div>` : `<p>${L('Fără reguli: datele așa cum sunt în fișiere.', 'No rules: the data as it is in the files.')}</p>`}
+${cfg.grupare.filter(Boolean).length ? `<p>${L('Grupare după', 'Grouped by')} <b>${cfg.grupare.filter(Boolean).map(esc).join(L(', apoi ', ', then '))}</b>${cfg.agregari.filter(a => a.coloana).length ? ` · ${L('totaluri', 'totals')}: ${out.coloane.slice(cfg.grupare.filter(Boolean).length).map(esc).join(', ')}` : ''}.</p>` : ''}</section>
+</main><footer class="w">${L('Raport generat de ExcelCalc în browser; fișierele nu au părăsit dispozitivul. Verificările compară totalurile din raport cu suma rândurilor și semnalează coloanele lipsă, textul din coloanele de cifre și erorile din reguli.', 'Report generated by ExcelCalc in the browser; the files never left the device. The checks compare the report totals with the sum of the rows and flag missing columns, text in number columns and rule errors.')}</footer>
+</body></html>`;
+  }
+
+  // ---------- imaginea PNG a raportului ----------
+  function svgImagine(u, cfg) {
+    const { s, res, out } = u, W = 1000;
+    const total = out.linii.find(l => l.tip === 'total');
+    const kpi = [[L('Rânduri', 'Rows'), res.randuri.length]];
+    if (total) out.coloane.forEach((c, i) => { if (out.numeric[i] && typeof total.celule[i] === 'number') kpi.push([c, total.celule[i]]); });
+    const k = kpi.slice(0, 4), ver = verificari(u, cfg), prob = ver.filter(x => x.s === 'eroare').length;
+    const gr = svgBare(out.grafic.slice(0, 14), `${out.eticheteGrafic} ${L('pe', 'by')} ${out.coloane[0]}`, W - 80);
+    const gh = gr ? Number(/viewBox="0 0 \d+ (\d+)"/.exec(gr)[1]) : 0;
+    const H = 250 + gh + 60;
+    const kw = (W - 80 - (k.length - 1) * 14) / k.length;
+    const sursa = s.combinat ? L(`${s.parti.filter(p => p.inclus).length} fișiere`, `${s.parti.filter(p => p.inclus).length} files`) : u.fisier;
+    return { svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0a40"/><stop offset="1" stop-color="#4b1670"/></linearGradient></defs>
+<rect width="${W}" height="${H}" fill="#f6f2fb"/><rect width="${W}" height="200" fill="url(#g)"/>
+<text x="40" y="58" font-size="30" fill="#fff">${esc((cfg.titlu || L('Raport', 'Report')).slice(0, 50))}</text>
+<text x="40" y="88" font-size="15" fill="#e6d6fb">${esc(`${u.cand.toLocaleString(loc())} · ${sursa} · ${prob ? L(`${prob} probleme`, `${prob} problems`) : L('verificări OK', 'checks OK')}`)}</text>
+${k.map(([e, v], i) => `<rect x="${40 + i * (kw + 14)}" y="112" width="${kw}" height="66" rx="12" fill="#ffffff" fill-opacity=".1"/><text x="${54 + i * (kw + 14)}" y="136" font-size="12" fill="#e6d6fb">${esc(String(e).slice(0, 28))}</text><text x="${54 + i * (kw + 14)}" y="164" font-size="22" font-weight="600" fill="#fff">${esc(f2(v))}</text>`).join('')}
+<g transform="translate(40,${226})">${gr.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</g>
+<text x="40" y="${H - 22}" font-size="12" fill="#8a6aa6">ExcelCalc</text></svg>`, W, H };
+  }
+
+  function png(u, cfg) {
+    const { svg, W, H } = svgImagine(u, cfg);
+    return new Promise((ok, rau) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2;
+        const x = c.getContext('2d'); x.scale(2, 2); x.drawImage(img, 0, 0);
+        c.toBlob(b => b ? b.arrayBuffer().then(a => ok(new Uint8Array(a))) : rau(new Error(L('Imaginea nu s-a putut crea.', 'The image could not be created.'))), 'image/png');
+      };
+      img.onerror = () => rau(new Error(L('Imaginea nu s-a putut crea.', 'The image could not be created.')));
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+  }
+
+  return { verificari, document: document_, png, svgBare };
+})();
+window.RaportHtml = RaportHtml;
+
+</script>
 <script>/* rapoarte.js */
 // Reguli si rapoarte: date -> reguli -> organizare -> raport.
 {
@@ -3169,9 +3392,16 @@ function sursa() {
       const t = tabelDin(d.model, foaie, 0);
       const map = t.antete.map(a => { const k = Reguli.norm(a); if (!idx.has(k)) { idx.set(k, antete.length); antete.push(a); } return idx.get(k); });
       for (const r of t.randuri) { const row = []; row[0] = d.nume; r.forEach((v, i) => { row[map[i]] = v; }); randuri.push(row); }
-      parti.push({ nume: d.nume, foi: d.model.foi, foaie, inclus: true, n: t.randuri.length });
+      parti.push({ nume: d.nume, foi: d.model.foi, foaie, inclus: true, n: t.randuri.length, are: new Set(map) });
     }
-    return { combinat: true, parti, foi: [], antete, randuri: randuri.map(r => antete.map((_, i) => r[i] ?? null)) };
+    // coloane care lipsesc din unele fisiere: acolo raman goale, deci sumele ar iesi mai mici fara sa se vada
+    const incluse = parti.filter(p => p.inclus), lipsuri = [];
+    if (incluse.length > 1) antete.forEach((a, i) => {
+      if (!i) return;
+      const fara = incluse.filter(p => !p.are.has(i)).map(p => p.nume);
+      if (fara.length) lipsuri.push({ coloana: a, fara });
+    });
+    return { combinat: true, parti, foi: [], antete, lipsuri, randuri: randuri.map(r => antete.map((_, i) => r[i] ?? null)) };
   }
   if (!m.foi.includes(cfg.foaie)) cfg.foaie = m.foi[0];
   const t = tabelDin(m, cfg.foaie, cfg.antet);
@@ -3199,7 +3429,8 @@ function deseneaza() {
     if (!s.combinat) { $('rFoaie').innerHTML = opt(s.foi, cfg.foaie); $('rAntet').value = cfg.antet; }
     else $('rCombo').innerHTML = s.parti.map((p, i) => `<div class="cf" data-n="${esc(p.nume)}"><label class="chk"><input type="checkbox"${p.inclus ? ' checked' : ''} data-k="inclus"> <b>${esc(p.nume)}</b></label>
       <select data-k="foaie" aria-label="Foaia din ${esc(p.nume)}" translate="no">${opt(p.foi, p.foaie)}</select><span class="dep">${p.inclus ? p.n + ' rânduri' : 'exclus'}</span></div>`).join('');
-    $('rInfo').innerHTML = `<b>${s.randuri.length}</b> rânduri de date${s.combinat ? ` din ${s.parti.filter(p => p.inclus).length} fișiere. Coloanele cu același nume se unesc, iar „Fișier” arată sursa fiecărui rând` : ''} · ${s.antete.map(a => `<span class="col" translate="no">${esc(a)}</span>`).join(' ')}`;
+    const lip = (s.lipsuri || []).map(l => `Coloana „${esc(l.coloana)}” lipsește din ${l.fara.length} ${l.fara.length === 1 ? 'fișier' : 'fișiere'} (${esc(l.fara.slice(0, 3).join(', '))}${l.fara.length > 3 ? ` + încă ${l.fara.length - 3}` : ''}); acolo rămâne goală.`);
+    $('rInfo').innerHTML = (lip.length ? `<div class="alerta">${lip.map(x => `<div>${x}</div>`).join('')}<div>Verifică dacă e aceeași coloană scrisă altfel și redenumește-o în fișier.</div></div>` : '') + `<b>${s.randuri.length}</b> rânduri de date${s.combinat ? ` din ${s.parti.filter(p => p.inclus).length} fișiere. Coloanele cu același nume se unesc, iar „Fișier” arată sursa fiecărui rând` : ''} · ${s.antete.map(a => `<span class="col" translate="no">${esc(a)}</span>`).join(' ')}`;
   }
   const cols = s ? coloaneDupaReguli(s.antete) : coloaneDupaReguli([]);
   // reguli
@@ -3277,6 +3508,7 @@ function genereaza() {
   if (!s) { stare('Încarcă întâi un fișier cu date.'); return; }
   const reguli = cfg.reguli.filter(r => String(r.formula || '').trim());
   const res = Reguli.aplica(HyperFormula, s.antete, s.randuri, reguli);
+  for (const l of s.lipsuri || []) res.erori.push({ regula: l.coloana, mesaj: `Coloana „${l.coloana}” lipsește din ${l.fara.length} ${l.fara.length === 1 ? 'fișier' : 'fișiere'} (${l.fara.slice(0, 3).join(', ')}${l.fara.length > 3 ? ` + încă ${l.fara.length - 3}` : ''}); acolo rămâne goală.` });
   let out;
   try { out = Reguli.grupeaza(res.antete, res.randuri, { ...cfg, grupare: cfg.grupare.filter(Boolean) }); }
   catch (e) { stare(e.message); return; }
@@ -3299,7 +3531,8 @@ function continutRaport(u, cuComentariu) {
     <h2 class="rp-t">${esc(cfg.titlu || 'Raport')}</h2>
     <p class="rp-m">Generat la ${esc(u.cand.toLocaleString(window.LOC ? LOC() : 'ro-RO'))} din ${esc(u.fisier)}, ${u.s.combinat ? 'foile' : 'foaia'} ${esc(u.foaie)}</p>
     <div class="rp-k">${kpi.slice(0, 6).map(([e, v]) => `<div><span>${esc(e)}</span><b>${esc(fmt(v))}</b></div>`).join('')}</div>
-    ${res.erori.length ? `<div class="alerta"><b>Probleme la reguli:</b><ul>${res.erori.map(e => `<li><b>${esc(e.regula)}</b>: ${esc(e.mesaj)}</li>`).join('')}</ul></div>` : ''}
+    ${typeof RaportHtml !== 'undefined' ? `<div class="rp-v" translate="no"><h3>Verificări automate</h3><ul>${RaportHtml.verificari(u, cfg).map(x => `<li class="${x.s}">${esc(x.t)}</li>`).join('')}</ul></div>` : ''}
+    ${res.erori.length && typeof RaportHtml === 'undefined' ? `<div class="alerta"><b>Probleme la reguli:</b><ul>${res.erori.map(e => `<li><b>${esc(e.regula)}</b>: ${esc(e.mesaj)}</li>`).join('')}</ul></div>` : ''}
     ${cuComentariu && comentariu ? `<div class="rp-c"><h3>Comentariu</h3><p>${esc(comentariu)}</p></div>` : ''}
     ${bare.length ? `<h3>${esc(out.eticheteGrafic)} pe ${esc(out.coloane[0])}</h3><div class="rp-g" translate="no">${bare.map(g => `<div class="rb"><span class="be">${esc(g.eticheta)}</span><span class="bt"><i style="width:${(Math.abs(g.valoare) / max * 100).toFixed(1)}%"></i></span><span class="bv">${esc(fmt(g.valoare))}</span></div>`).join('')}</div>` : ''}
     <div class="scroll" translate="no"><table class="rp-tab"><thead><tr>${out.coloane.map((c, i) => `<th class="${out.numeric[i] ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr></thead>
@@ -3484,12 +3717,20 @@ $('rXls').addEventListener('click', async () => {
 
 $('rHtml').addEventListener('click', async () => {
   if (!ultim) return;
-  const css = `body{font:15px/1.5 system-ui,sans-serif;color:#0a2540;max-width:1100px;margin:32px auto;padding:0 20px}h2{font-size:30px;margin:0}h3{margin:28px 0 10px}.rp-m{color:#556}.rp-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}.rp-k div{border:1px solid #dde;border-radius:10px;padding:10px 12px}.rp-k span{display:block;font-size:12px;color:#556}.rp-k b{font-size:22px;font-weight:500}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #e3e6ee;padding:7px 9px;text-align:left}.n{text-align:right;font-variant-numeric:tabular-nums}tr.subtotal td{font-weight:600;background:#f3f5f9}tr.total td{font-weight:700;border-top:2px solid #0a2540}.rb{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:4px 0}.bt{background:#eef1f6;border-radius:4px;height:14px}.bt i{display:block;height:100%;background:#ff5c8a;border-radius:4px}.alerta{background:#fff0f4;border-left:4px solid #ff5c8a;padding:10px 14px}`;
-  const doc = `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cfg.titlu || 'Raport')}</title><style>${css}</style></head><body>${continutRaport(ultim, true)}</body></html>`;
+  const doc = RaportHtml.document(ultim, cfg, comentariu, (document.getElementById('versiune') || {}).textContent);
   const nume = slug(cfg.titlu) + '.html';
   try {
     await window.ExcelCalc.descarca(nume, new TextEncoder().encode(doc), 'text/html');
-    stare('Raportul HTML a fost descărcat. Îl poți deschide în browser și tipări ca PDF.');
+    stare('Raportul HTML a fost descărcat: verificări, grafice, rezultat, pe fișiere și reguli. Îl poți deschide în browser și tipări ca PDF.');
+  } catch (e) { stare(e.message || 'Descărcarea nu a reușit.'); }
+});
+
+$('rPng').addEventListener('click', async () => {
+  if (!ultim) return;
+  try {
+    const b = await RaportHtml.png(ultim, cfg);
+    await window.ExcelCalc.descarca(slug(cfg.titlu) + '.png', b, 'image/png');
+    stare('Imaginea raportului a fost descărcată.');
   } catch (e) { stare(e.message || 'Descărcarea nu a reușit.'); }
 });
 
@@ -3674,7 +3915,7 @@ function incarcaExemplu() {
 $('rExemplu').addEventListener('click', incarcaExemplu);
 $('rExemplu2').addEventListener('click', incarcaExemplu);
 
-window.Rapoarte = { aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
+window.Rapoarte = { ultim: () => ultim, aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
 addEventListener('hashchange', () => { if (location.hash === '#rapoarte') deseneaza(); });
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', deseneaza); else deseneaza();
 (async () => {

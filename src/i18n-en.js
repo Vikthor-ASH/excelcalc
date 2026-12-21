@@ -1,5 +1,9 @@
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  'Raport HTML': 'HTML report', 'Imagine (PNG)': 'Image (PNG)', 'Verificări automate': 'Automatic checks',
+  'Imaginea raportului a fost descărcată.': 'The report image was downloaded.',
+  'Raportul HTML a fost descărcat: verificări, grafice, rezultat, pe fișiere și reguli. Îl poți deschide în browser și tipări ca PDF.': 'The HTML report was downloaded: checks, charts, result, by file and rules. Open it in a browser and print it as PDF.',
+  'Verifică dacă e aceeași coloană scrisă altfel și redenumește-o în fișier.': 'Check whether it is the same column spelled differently, and rename it in the file.',
   'Închide celelalte': 'Close the others', 'Păstrează doar fișierul activ': 'Keep only the active file',
   'Se calculează raportul…': 'Calculating the report…',
   '=ROUND(D6*CotaTVA,2)': '=ROUND(D6*VatRate,2)', 'ROUND([Valoare]*0.21,2)': 'ROUND([Amount]*0.21,2)', 'LEFT([Cont],1)="6"': 'LEFT([Account],1)="6"', '[Valoare]/SUM({Valoare})': '[Amount]/SUM({Amount})',
@@ -262,6 +266,8 @@ window.I18N_EN_TIPARE = [
   [/^Convertit în (.+?): (.+)$/, (m, f, x) => `Converted to ${_tr(f)}: ${x}`],
   [/^Am făcut câte un raport pentru (\d+) fișiere, într-un singur Excel cu o foaie pentru fiecare\.$/, 'Made one report for each of $1 files, in a single Excel file with one sheet each.'],
   [/^Gata: (\d+) (?:regulă|reguli)\. Verifică-le, apoi apasă „Generează raportul”\.$/, (m, n) => `Done: ${n} rule${n === '1' ? '' : 's'}. Check them, then click “Generate report”.`],
+  [/^(: )?Coloana „(.+)” lipsește din (\d+) (?:fișier|fișiere) \((.+)\); acolo rămâne goală\.$/, (m, p, c, n, f) => `${p || ''}Column “${c}” is missing from ${n} ${n === '1' ? 'file' : 'files'} (${f.replace(/ \+ încă (\d+)$/, ' + $1 more')}); it stays empty there.`],
+  [/^(.+): Coloana „(.+)” lipsește din (\d+) (?:fișier|fișiere) \((.+)\); acolo rămâne goală\.$/, (m, r, c, n, f) => `${r}: Column “${c}” is missing from ${n} ${n === '1' ? 'file' : 'files'} (${f.replace(/ \+ încă (\d+)$/, ' + $1 more')}); it stays empty there.`],
   [/^Generat la (.+?) din (.+), (?:foaia|foile) (.+)$/, (m, a, b, c) => `Generated on ${a} from ${b.replace(/ \+ încă (\d+) fișiere$/, ' + $1 more files')}, sheet ${c}`],
   [/^(Suma|Număr|Media|Minim|Maxim) (.+) pe (.+)$/, (m, a, b, c) => `${_ag(a + ' ' + b)} by ${c}`],
   [/^(Suma|Număr|Media|Minim|Maxim) (.+)$/, m => _ag(m)],

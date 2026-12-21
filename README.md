@@ -17,12 +17,12 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.5.1**, actualizată la 21.12.2026, 15:15.
+**Versiunea curentă: 1.6.0**, actualizată la 21.12.2026, 15:35.
 
-- Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.
-- Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.
-- Mesaj „Se calculează raportul…” cât durează calculul.
-- Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.
+- Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.
+- Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.
+- Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).
+- ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
@@ -30,7 +30,7 @@ Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 ## Ce face
 
 - **Calcul:** încarci un Excel, aplicația găsește intrările și rezultatele și recalculează pe loc. Poți adăuga sau modifica orice formulă.
-- **Rapoarte:** reguli de calcul pe fiecare rând, filtre, grupări și totaluri, pe unul sau mai multe fișiere. Regulile se pot încărca din Excel.
+- **Rapoarte:** reguli de calcul pe fiecare rând, filtre, grupări și totaluri, pe unul sau mai multe fișiere (testat cu 100 de fișiere și 100.000 de rânduri). Regulile se pot încărca din Excel. Raportul se descarcă ca Excel, **Raport HTML** (verificări automate, grafice, totaluri pe fișiere) sau **Imagine (PNG)**.
 - **Fișiere:** istoric cu etichete, re-descărcare și convertor (XLSX, XLS, ODS, CSV, TXT, HTML, JSON).
 - **Asistent de formule și reguli:** scrii în cuvinte, în română sau engleză, ori lipești o formulă din Excel; o transformă în formulă corectă, adaptată la coloanele tale. Merge și offline.
 - **Asistent AI** (opțional, cere cheie API), **Ghid** cu exemple în ambele limbi, **RO / EN** și **teme de culoare** (implicit Velvet, mov–liliac).
@@ -67,5 +67,7 @@ Actualizare:
 2. Adaugi o intrare la începutul `src/versiuni.json` (versiune, dată, ce s-a schimbat).
 3. Rulezi `python3 tools/build.py` (și `python3 tools/media.py` înainte, dacă s-a schimbat interfața).
 4. Faci commit și dai push pe `main`. GitHub Pages publică în 1–2 minute.
+
+Teste automate: `python3 tools/test_raport.py` rulează aplicația ca un utilizator, face capturi și compară sumele cu un calcul separat. Ultimul rezultat: [teste/raport-teste.html](https://vikthor-ash.github.io/excelcalc/teste/raport-teste.html).
 
 Motor de calcul: HyperFormula (GPLv3; pentru uz comercial e nevoie de licență) și SheetJS.

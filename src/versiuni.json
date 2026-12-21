@@ -1,5 +1,21 @@
 [
  {
+  "versiune": "1.6.0",
+  "data": "2026-12-21 15:35",
+  "schimbari": [
+   "Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.",
+   "Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.",
+   "Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).",
+   "ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33)."
+  ],
+  "en": [
+   "The full report is generated straight from the page: the “HTML report” button downloads a page with automatic checks, charts (as images), the result with subtotals, totals per file and the rules applied. It can be printed as PDF.",
+   "New “Image (PNG)” button: a picture of the report (title, key figures, chart), good for sending by phone or email.",
+   "Automatic checks in every report: all rows read, columns missing from some files, values written as text in number columns, rows removed by filters and the control total (sum of rows = report total).",
+   "ROUND, ROUNDUP and ROUNDDOWN now round exactly like Excel (e.g. ROUND(963.5*0.21,2) = 202.34; it used to give 202.33)."
+  ]
+ },
+ {
   "versiune": "1.5.1",
   "data": "2026-12-21 15:15",
   "schimbari": [

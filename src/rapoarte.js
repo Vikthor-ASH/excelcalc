@@ -41,9 +41,16 @@ function sursa() {
       const t = tabelDin(d.model, foaie, 0);
       const map = t.antete.map(a => { const k = Reguli.norm(a); if (!idx.has(k)) { idx.set(k, antete.length); antete.push(a); } return idx.get(k); });
       for (const r of t.randuri) { const row = []; row[0] = d.nume; r.forEach((v, i) => { row[map[i]] = v; }); randuri.push(row); }
-      parti.push({ nume: d.nume, foi: d.model.foi, foaie, inclus: true, n: t.randuri.length });
+      parti.push({ nume: d.nume, foi: d.model.foi, foaie, inclus: true, n: t.randuri.length, are: new Set(map) });
     }
-    return { combinat: true, parti, foi: [], antete, randuri: randuri.map(r => antete.map((_, i) => r[i] ?? null)) };
+    // coloane care lipsesc din unele fisiere: acolo raman goale, deci sumele ar iesi mai mici fara sa se vada
+    const incluse = parti.filter(p => p.inclus), lipsuri = [];
+    if (incluse.length > 1) antete.forEach((a, i) => {
+      if (!i) return;
+      const fara = incluse.filter(p => !p.are.has(i)).map(p => p.nume);
+      if (fara.length) lipsuri.push({ coloana: a, fara });
+    });
+    return { combinat: true, parti, foi: [], antete, lipsuri, randuri: randuri.map(r => antete.map((_, i) => r[i] ?? null)) };
   }
   if (!m.foi.includes(cfg.foaie)) cfg.foaie = m.foi[0];
   const t = tabelDin(m, cfg.foaie, cfg.antet);
@@ -71,7 +78,8 @@ function deseneaza() {
     if (!s.combinat) { $('rFoaie').innerHTML = opt(s.foi, cfg.foaie); $('rAntet').value = cfg.antet; }
     else $('rCombo').innerHTML = s.parti.map((p, i) => `<div class="cf" data-n="${esc(p.nume)}"><label class="chk"><input type="checkbox"${p.inclus ? ' checked' : ''} data-k="inclus"> <b>${esc(p.nume)}</b></label>
       <select data-k="foaie" aria-label="Foaia din ${esc(p.nume)}" translate="no">${opt(p.foi, p.foaie)}</select><span class="dep">${p.inclus ? p.n + ' rânduri' : 'exclus'}</span></div>`).join('');
-    $('rInfo').innerHTML = `<b>${s.randuri.length}</b> rânduri de date${s.combinat ? ` din ${s.parti.filter(p => p.inclus).length} fișiere. Coloanele cu același nume se unesc, iar „Fișier” arată sursa fiecărui rând` : ''} · ${s.antete.map(a => `<span class="col" translate="no">${esc(a)}</span>`).join(' ')}`;
+    const lip = (s.lipsuri || []).map(l => `Coloana „${esc(l.coloana)}” lipsește din ${l.fara.length} ${l.fara.length === 1 ? 'fișier' : 'fișiere'} (${esc(l.fara.slice(0, 3).join(', '))}${l.fara.length > 3 ? ` + încă ${l.fara.length - 3}` : ''}); acolo rămâne goală.`);
+    $('rInfo').innerHTML = (lip.length ? `<div class="alerta">${lip.map(x => `<div>${x}</div>`).join('')}<div>Verifică dacă e aceeași coloană scrisă altfel și redenumește-o în fișier.</div></div>` : '') + `<b>${s.randuri.length}</b> rânduri de date${s.combinat ? ` din ${s.parti.filter(p => p.inclus).length} fișiere. Coloanele cu același nume se unesc, iar „Fișier” arată sursa fiecărui rând` : ''} · ${s.antete.map(a => `<span class="col" translate="no">${esc(a)}</span>`).join(' ')}`;
   }
   const cols = s ? coloaneDupaReguli(s.antete) : coloaneDupaReguli([]);
   // reguli
@@ -149,6 +157,7 @@ function genereaza() {
   if (!s) { stare('Încarcă întâi un fișier cu date.'); return; }
   const reguli = cfg.reguli.filter(r => String(r.formula || '').trim());
   const res = Reguli.aplica(HyperFormula, s.antete, s.randuri, reguli);
+  for (const l of s.lipsuri || []) res.erori.push({ regula: l.coloana, mesaj: `Coloana „${l.coloana}” lipsește din ${l.fara.length} ${l.fara.length === 1 ? 'fișier' : 'fișiere'} (${l.fara.slice(0, 3).join(', ')}${l.fara.length > 3 ? ` + încă ${l.fara.length - 3}` : ''}); acolo rămâne goală.` });
   let out;
   try { out = Reguli.grupeaza(res.antete, res.randuri, { ...cfg, grupare: cfg.grupare.filter(Boolean) }); }
   catch (e) { stare(e.message); return; }
@@ -171,7 +180,8 @@ function continutRaport(u, cuComentariu) {
     <h2 class="rp-t">${esc(cfg.titlu || 'Raport')}</h2>
     <p class="rp-m">Generat la ${esc(u.cand.toLocaleString(window.LOC ? LOC() : 'ro-RO'))} din ${esc(u.fisier)}, ${u.s.combinat ? 'foile' : 'foaia'} ${esc(u.foaie)}</p>
     <div class="rp-k">${kpi.slice(0, 6).map(([e, v]) => `<div><span>${esc(e)}</span><b>${esc(fmt(v))}</b></div>`).join('')}</div>
-    ${res.erori.length ? `<div class="alerta"><b>Probleme la reguli:</b><ul>${res.erori.map(e => `<li><b>${esc(e.regula)}</b>: ${esc(e.mesaj)}</li>`).join('')}</ul></div>` : ''}
+    ${typeof RaportHtml !== 'undefined' ? `<div class="rp-v" translate="no"><h3>Verificări automate</h3><ul>${RaportHtml.verificari(u, cfg).map(x => `<li class="${x.s}">${esc(x.t)}</li>`).join('')}</ul></div>` : ''}
+    ${res.erori.length && typeof RaportHtml === 'undefined' ? `<div class="alerta"><b>Probleme la reguli:</b><ul>${res.erori.map(e => `<li><b>${esc(e.regula)}</b>: ${esc(e.mesaj)}</li>`).join('')}</ul></div>` : ''}
     ${cuComentariu && comentariu ? `<div class="rp-c"><h3>Comentariu</h3><p>${esc(comentariu)}</p></div>` : ''}
     ${bare.length ? `<h3>${esc(out.eticheteGrafic)} pe ${esc(out.coloane[0])}</h3><div class="rp-g" translate="no">${bare.map(g => `<div class="rb"><span class="be">${esc(g.eticheta)}</span><span class="bt"><i style="width:${(Math.abs(g.valoare) / max * 100).toFixed(1)}%"></i></span><span class="bv">${esc(fmt(g.valoare))}</span></div>`).join('')}</div>` : ''}
     <div class="scroll" translate="no"><table class="rp-tab"><thead><tr>${out.coloane.map((c, i) => `<th class="${out.numeric[i] ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr></thead>
@@ -356,12 +366,20 @@ $('rXls').addEventListener('click', async () => {
 
 $('rHtml').addEventListener('click', async () => {
   if (!ultim) return;
-  const css = `body{font:15px/1.5 system-ui,sans-serif;color:#0a2540;max-width:1100px;margin:32px auto;padding:0 20px}h2{font-size:30px;margin:0}h3{margin:28px 0 10px}.rp-m{color:#556}.rp-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}.rp-k div{border:1px solid #dde;border-radius:10px;padding:10px 12px}.rp-k span{display:block;font-size:12px;color:#556}.rp-k b{font-size:22px;font-weight:500}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #e3e6ee;padding:7px 9px;text-align:left}.n{text-align:right;font-variant-numeric:tabular-nums}tr.subtotal td{font-weight:600;background:#f3f5f9}tr.total td{font-weight:700;border-top:2px solid #0a2540}.rb{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:4px 0}.bt{background:#eef1f6;border-radius:4px;height:14px}.bt i{display:block;height:100%;background:#ff5c8a;border-radius:4px}.alerta{background:#fff0f4;border-left:4px solid #ff5c8a;padding:10px 14px}`;
-  const doc = `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cfg.titlu || 'Raport')}</title><style>${css}</style></head><body>${continutRaport(ultim, true)}</body></html>`;
+  const doc = RaportHtml.document(ultim, cfg, comentariu, (document.getElementById('versiune') || {}).textContent);
   const nume = slug(cfg.titlu) + '.html';
   try {
     await window.ExcelCalc.descarca(nume, new TextEncoder().encode(doc), 'text/html');
-    stare('Raportul HTML a fost descărcat. Îl poți deschide în browser și tipări ca PDF.');
+    stare('Raportul HTML a fost descărcat: verificări, grafice, rezultat, pe fișiere și reguli. Îl poți deschide în browser și tipări ca PDF.');
+  } catch (e) { stare(e.message || 'Descărcarea nu a reușit.'); }
+});
+
+$('rPng').addEventListener('click', async () => {
+  if (!ultim) return;
+  try {
+    const b = await RaportHtml.png(ultim, cfg);
+    await window.ExcelCalc.descarca(slug(cfg.titlu) + '.png', b, 'image/png');
+    stare('Imaginea raportului a fost descărcată.');
   } catch (e) { stare(e.message || 'Descărcarea nu a reușit.'); }
 });
 
@@ -546,7 +564,7 @@ function incarcaExemplu() {
 $('rExemplu').addEventListener('click', incarcaExemplu);
 $('rExemplu2').addEventListener('click', incarcaExemplu);
 
-window.Rapoarte = { aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
+window.Rapoarte = { ultim: () => ultim, aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
 addEventListener('hashchange', () => { if (location.hash === '#rapoarte') deseneaza(); });
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', deseneaza); else deseneaza();
 (async () => {
