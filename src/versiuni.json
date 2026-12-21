@@ -1,5 +1,21 @@
 [
  {
+  "versiune": "1.7.0",
+  "data": "2026-12-21 16:20",
+  "schimbari": [
+   "AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.",
+   "11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.",
+   "Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.",
+   "Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela."
+  ],
+  "en": [
+   "Free AI, with no key and no subscription: “Automatic, free” uses Chrome’s built-in AI if present, otherwise the in-browser model (Qwen2.5, downloaded once, then works offline), otherwise the ready-made models.",
+   "11 ready-made models, no AI, adapted from your words: invoice, trial balance, gross → net salary, sole trader tax, depreciation, budget, currency conversion, loan, VAT return, hourly billing, savings. They work instantly, on any device.",
+   "Claude and GPT stay optional, with each user’s own key; on the Claude link, the AI runs through the account of whoever uses it.",
+   "If the AI cannot build a model and a matching ready-made one exists, that one opens instead."
+  ]
+ },
+ {
   "versiune": "1.6.0",
   "data": "2026-12-21 15:35",
   "schimbari": [

@@ -178,6 +178,34 @@ def s_multe(n_fis, fisiere, b):
     run(b)
 
 
+@scenariu('Modele gata făcute, fără AI', 'Fiecare model gata făcut din Asistent AI se deschide, se calculează fără erori de formulă, iar câteva rezultate se compară cu valori calculate de mână.')
+def s_sabloane(r, b):
+    ctx, pg = pagina(b, viewport={'width': 1200, 'height': 860})
+    pg.evaluate("location.hash='ai'"); pg.wait_for_timeout(1200)
+    ids = pg.evaluate("Sabloane.lista().map(x => x.id)")
+    rele = []
+    for i in ids:
+        pg.evaluate("location.hash='ai'"); pg.wait_for_timeout(150)
+        pg.click(f'#sugestii button[data-s="{i}"]'); pg.wait_for_timeout(500)
+        err = pg.evaluate("ExcelCalc.model().formuleCurente().filter(f => f.eroare).length")
+        if err: rele.append(f'{i}: {err} erori')
+    verifica(r, f'{len(ids)} modele gata făcute, toate fără erori de formulă' + (f' ({"; ".join(rele)})' if rele else ''), not rele and len(ids) >= 10)
+    def gen(q):
+        pg.evaluate("location.hash='ai'"); pg.wait_for_timeout(150); pg.fill('#cerere', q); pg.click('#genereaza'); pg.wait_for_timeout(700)
+        return {x['nume'] or x['eticheta']: x['valoare'] for x in pg.evaluate('ExcelCalc.model().iesiri()')}
+    o = gen('salariu net din brut 10000')
+    verifica(r, f'Salariu brut 10.000: net {o.get("Net")} (de mână: 10.000 − 2.500 CAS − 1.000 CASS − 650 impozit = 5.850)', o.get('Net') == 5850)
+    o = gen('credit 100000 lei, dobândă 7%, 60 de luni')
+    verifica(r, f'Credit 100.000, 7%, 60 de luni: rata {o.get("Rata")} (formula anuității: 1.980,12)', abs((o.get('Rata') or 0) - 1980.12) < 0.01)
+    o = gen('balanță de verificare pentru conturile 401, 411, 5121, 707 și 4427')
+    verifica(r, f'Balanța pe 5 conturi alese: „{o.get("Verificare")}”', o.get('Verificare') == 'Echilibrată')
+    r['capturi'].append(('Model gata făcut deschis', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1200, 'height': 640})))
+    pg.evaluate("location.hash='ai'"); pg.wait_for_timeout(300)
+    r['capturi'].append(('Asistent AI: modele gata făcute și AI gratuit', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1200, 'height': 760})))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
 @scenariu('Un fișier are altă denumire de coloană', 'Într-unul din fișiere coloana „Valoare” se numește „Suma”. Aplicația trebuie să avertizeze, nu să dea sume mai mici fără să spună.')
 def s_lipsa(r, b, fisiere):
     d = tempfile.mkdtemp(); alt = os.path.join(d, 'jurnal-cu-alt-nume.xlsx')
@@ -342,6 +370,7 @@ def main():
         s_multe(30, fis[:30], b)
         if not mic:
             s_multe(100, fis[:100], b)
+        s_sabloane(b)
         s_lipsa(b, fis)
         s_html(b, fis)
         s_en(b)

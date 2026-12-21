@@ -1,5 +1,12 @@
 # Istoricul versiunilor
 
+## 1.7.0 · 21.12.2026, 16:20
+
+- AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.
+- 11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.
+- Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.
+- Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.
+
 ## 1.6.0 · 21.12.2026, 15:35
 
 - Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.

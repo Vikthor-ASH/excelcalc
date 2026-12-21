@@ -75,6 +75,10 @@ def main():
     shutil.copytree(os.path.join(SRC, 'exemple', 'ro'), os.path.join(ROOT, 'Exemple'))
     shutil.copytree(os.path.join(SRC, 'exemple', 'en'), os.path.join(ROOT, 'Examples'))
     shutil.copy(os.path.join(SRC, 'tutorial', PDF_EN), os.path.join(ROOT, PDF_EN))
+    # motorul pentru modelul AI din browser: nu intra in HTML (6 MB), se incarca doar cand e folosit
+    os.makedirs(os.path.join(ROOT, 'lib'), exist_ok=True)
+    for f in os.listdir(os.path.join(SRC, 'vendor')):
+        shutil.copy(os.path.join(SRC, 'vendor', f), os.path.join(ROOT, 'lib', f.replace('web-llm.js', 'web-llm.js')))
     shutil.copytree(os.path.join(SRC, 'icons'), os.path.join(ROOT, 'icons'))
     shutil.copy(os.path.join(SRC, 'tutorial', PDF), os.path.join(ROOT, PDF))
 

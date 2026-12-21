@@ -27,6 +27,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 .rp-v{margin:14px 0}.rp-v h3{margin:0 0 6px}.rp-v ul{list-style:none;padding:0;margin:0}.rp-v li{padding:4px 0 4px 26px;position:relative;font-size:.95em}
 .rp-v li:before{position:absolute;left:4px;font-weight:700}.rp-v li.ok:before{content:"✓";color:#1d8f4e}.rp-v li.atent:before{content:"!";color:#c27c00;left:9px}.rp-v li.eroare:before{content:"✗";color:#d1335b}
+.detectie{background:color-mix(in srgb,var(--sky) 18%,transparent);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.92em;line-height:1.6}.detectie:empty{display:none}
+.aiprog{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:var(--sea);color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:grid;gap:6px;width:min(92vw,460px);font-size:.9em}
+.aiprog progress{width:100%;accent-color:var(--pink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -294,7 +297,8 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       <div>
         <div class="card">
           <h2>Creează un model de calcul</h2>
-          <p class="sub">Descrie ce vrei să calculezi. AI-ul construiește foile cu formule, iar ExcelCalc le încarcă și le calculează. Verifică întotdeauna cotele și regulile fiscale cu contabilul.</p>
+          <p class="sub">Descrie ce vrei să calculezi. ExcelCalc construiește foile cu formule, le încarcă și le calculează. Verifică întotdeauna cotele și regulile fiscale cu contabilul.</p>
+          <label class="t">Modele gata făcute: instant, fără AI, merg oriunde</label>
           <div class="chips" id="sugestii"></div>
           <textarea id="cerere" placeholder="Ex.: balanță de verificare pentru 8 conturi, cu solduri inițiale, rulaje debit și credit și solduri finale, cu verificarea egalității totalurilor"></textarea>
           <button class="go" id="genereaza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Generează modelul</button>
@@ -312,16 +316,36 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       </div>
       <div class="card">
         <h2>Setări AI</h2>
-        <p class="sub">Fiecare utilizator folosește cheia lui. Cererile pleacă direct din acest fișier către furnizorul ales.</p>
-        <label class="t" for="furnizor">Furnizor</label>
-        <select id="furnizor"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI (GPT)</option></select>
-        <label class="t" for="cheie">Cheie API</label>
-        <input id="cheie" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
-        <label class="t" for="modelAI">Model</label>
-        <div class="row"><select id="modelAI"></select><button class="sec" id="listaModele"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Încarcă lista</button></div>
-        <label class="check"><input type="checkbox" id="tineMinte"> Ține minte cheia pe acest calculator</label>
+        <p class="sub">Merge și gratuit, fără cheie și fără abonament: cu AI-ul din Chrome, cu un model care rulează în browserul tău, sau cu modelele gata făcute. Cheia API e opțională, pentru cine vrea Claude sau GPT.</p>
+        <label class="t" for="furnizor">AI folosit</label>
+        <select id="furnizor">
+          <option value="auto">Automat, gratuit (recomandat)</option>
+          <option value="local">Model în browser (gratuit, merge offline)</option>
+          <option value="chrome">AI-ul din Chrome (gratuit, doar pe calculator)</option>
+          <option value="sabloane">Fără AI: doar modele gata făcute</option>
+          <option value="anthropic">Anthropic (Claude), cu cheie API</option>
+          <option value="openai">OpenAI (GPT), cu cheie API</option>
+        </select>
+        <div class="detectie" id="detectie"></div>
+        <div id="blocLocal">
+          <label class="t" for="marimeLocal">Modelul din browser</label>
+          <select id="marimeLocal">
+            <option value="mic">Mic, aprox. 0,4 GB (telefoane; calitate slabă)</option>
+            <option value="mediu">Mediu, aprox. 1 GB (recomandat)</option>
+            <option value="mare">Mare, aprox. 2 GB (calculatoare puternice; cel mai bun)</option>
+          </select>
+          <div class="row"><button class="sec" id="descarcaLocal" hidden>Descarcă modelul (o singură dată)</button><button class="sec" id="stergeLocal" hidden>Șterge modelul de pe dispozitiv</button></div>
+          <p class="sub">Modelul (Qwen2.5, licență Apache 2.0) rulează pe placa video a dispozitivului tău, prin WebGPU. Se descarcă o singură dată, apoi merge și fără internet. E mai slab decât Claude: bun pentru modele simple și explicații scurte; aplicația verifică formulele înainte să le folosească.</p>
+        </div>
+        <div id="blocCheie">
+          <label class="t" for="cheie">Cheie API</label>
+          <input id="cheie" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+          <label class="t" for="modelAI">Model</label>
+          <div class="row"><select id="modelAI"></select><button class="sec" id="listaModele">Încarcă lista</button></div>
+          <label class="check"><input type="checkbox" id="tineMinte"> Ține minte cheia pe acest calculator</label>
+          <p class="sub" style="margin-top:16px">Cheia se ia din <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> sau <a href="https://platform.openai.com/api-keys">platform.openai.com</a>. Fiecare utilizator folosește cheia lui; cererile pleacă direct din browser către furnizor. Dacă bifezi „Ține minte”, cheia rămâne salvată în acest browser. Nu bifa pe un calculator pe care îl folosesc și alții.</p>
+        </div>
         <div class="stare" id="stareSet" role="status"></div>
-        <p class="sub" style="margin-top:16px">Cheia se ia din <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> sau <a href="https://platform.openai.com/api-keys">platform.openai.com</a>. Dacă bifezi „Ține minte”, cheia rămâne salvată în acest browser. Nu bifa pe un calculator pe care îl folosesc și alții.</p>
       </div>
     </div>
   </section>
@@ -609,6 +633,8 @@ button.tag-f.on{background:var(--c);color:#fff}
 <script src="istoric.js"></script>
 <script src="reguli.js"></script>
 <script src="asistent.js"></script>
+<script src="sabloane.js"></script>
+<script src="ai-local.js"></script>
 <script src="ai.js"></script>
 <script src="raport-html.js"></script>
 <script src="rapoarte.js"></script>
@@ -875,5 +901,6 @@ aplica(t && t.sea ? t : { nume: 'Velvet', sea: '#2a0a40', sky: '#cfa8ff', pink: 
   document.querySelectorAll('[data-limba]').forEach(b => b.addEventListener('click', () => I18n.seteaza(b.dataset.limba)));
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(go, 0)); else setTimeout(go, 0); }
 </script>
+<div id="aiProgres" class="aiprog" hidden role="status"><span>Se pregătește modelul…</span><progress max="1" value="0"></progress></div>
 </body>
 </html>

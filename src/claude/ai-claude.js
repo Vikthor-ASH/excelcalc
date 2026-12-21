@@ -94,7 +94,11 @@ $('genereaza').addEventListener('click', async () => {
     location.hash = 'calcul';
     $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
     $('stareGen').textContent = 'Gata. Modelul e deschis la Calcul. Verifică-l la Formule înainte să te bazezi pe el.';
-  } catch (e) { $('stareGen').textContent = eroare(e); }
+  } catch (e) {
+    const x = typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
+    if (x) { deschideSablon(x); $('stareGen').textContent = `AI-ul nu a reușit (${eroare(e)}). Am deschis în schimb modelul gata făcut „${x.titlu}”.`; }
+    else $('stareGen').textContent = eroare(e);
+  }
   finally { $('genereaza').disabled = false; }
 });
 
@@ -115,8 +119,26 @@ $('intreaba').addEventListener('click', async () => {
 });
 
 window.AI = { disponibil: () => !!sample, motiv: () => 'Asistentul AI merge doar când pagina e deschisă în Claude.', intreaba: (s, m, json) => intreabaAI(s, m, json) };
-$('sugestii').innerHTML = SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('');
-$('sugestii').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('cerere').value = SUGESTII[b.dataset.i][1]; });
+// modele gata facute: instant, fara AI (acelasi generator ca pe site)
+function deschideSablon(x) {
+  const wb = construiesteWorkbook(x);
+  const nume = String(x.titlu).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-') + '.xlsx';
+  window.ExcelCalc.incarca(wb, nume);
+  try { window.Istoric?.adauga({ nume, actiune: 'Încărcat', bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
+  location.hash = 'calcul';
+  $('notaModel').textContent = x.titlu + '\n\n' + (x.nota || '');
+}
+function deseneazaSugestii() {
+  $('sugestii').innerHTML = typeof Sabloane === 'undefined' ? SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('')
+    : Sabloane.lista().map(x => `<button data-s="${x.id}" title="${x.exemplu.replace(/"/g, '&quot;')}">${x.titlu}</button>`).join('');
+}
+deseneazaSugestii();
+addEventListener('excelcalc:limba', deseneazaSugestii);
+$('sugestii').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) { const x = Sabloane.lista().find(y => y.id === b.dataset.s); $('cerere').value = x.exemplu; deschideSablon(Sabloane.genereaza(x.exemplu)); $('stareGen').textContent = 'Gata: model gata făcut, deschis la Calcul.'; }
+  else $('cerere').value = SUGESTII[b.dataset.i][1];
+});
 try { const n = localStorage.getItem('excelcalc.nivel'); if (n) $('nivel').value = n; } catch {}
 $('nivel').addEventListener('change', () => { try { localStorage.setItem('excelcalc.nivel', nivel()); } catch {} });
 

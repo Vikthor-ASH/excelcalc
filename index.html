@@ -35,6 +35,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 .rp-v{margin:14px 0}.rp-v h3{margin:0 0 6px}.rp-v ul{list-style:none;padding:0;margin:0}.rp-v li{padding:4px 0 4px 26px;position:relative;font-size:.95em}
 .rp-v li:before{position:absolute;left:4px;font-weight:700}.rp-v li.ok:before{content:"✓";color:#1d8f4e}.rp-v li.atent:before{content:"!";color:#c27c00;left:9px}.rp-v li.eroare:before{content:"✗";color:#d1335b}
+.detectie{background:color-mix(in srgb,var(--sky) 18%,transparent);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.92em;line-height:1.6}.detectie:empty{display:none}
+.aiprog{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:var(--sea);color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:grid;gap:6px;width:min(92vw,460px);font-size:.9em}
+.aiprog progress{width:100%;accent-color:var(--pink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -269,9 +272,9 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       <div class="card"><h3>Cum decide ce e intrare</h3><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div>
       <div class="card"><h3>Cum decide ce e rezultat</h3><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div>
       <div class="card"><h3>Limite</h3><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div>
-      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">1.6.0</b>, actualizată la <b>21.12.2026, 15:35</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
+      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">1.7.0</b>, actualizată la <b>21.12.2026, 16:20</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
       <div class="card online-only"><h3>Deschide pe telefon</h3><p>Scanează codul cu camera telefonului, apoi alege „Adaugă pe ecranul principal”.</p><img src="icons/qr.png" alt="Cod QR pentru vikthor-ash.github.io/excelcalc" width="180" height="180" style="border-radius:12px;background:#fff;padding:6px"></div>
-      <div class="card ce-nou"><h3>Ce e nou</h3><h4>1.6.0 <small>· 21.12.2026, 15:35</small></h4><ul><li>Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.</li><li>Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.</li><li>Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).</li><li>ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).</li></ul><h4>1.5.1 <small>· 21.12.2026, 15:15</small></h4><ul><li>Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.</li><li>Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.</li><li>Mesaj „Se calculează raportul…” cât durează calculul.</li><li>Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.</li></ul><h4>1.5.0 <small>· 21.12.2026, 15:05</small></h4><ul><li>Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.</li><li>Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.</li><li>Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).</li><li>Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).</li><li>Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.</li><li>Asistentul înțelege „month from Date” și când coloana Month există deja.</li></ul><h4>1.4.0 <small>· 21.12.2026, 14:45</small></h4><ul><li>Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).</li><li>Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.</li><li>Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.</li><li>Răspunsurile AI vin în limba aleasă.</li><li>Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.</li></ul><h4>1.3.0 <small>· 21.12.2026, 14:20</small></h4><ul><li>Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.</li><li>Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.</li><li>Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).</li><li>Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.</li></ul><h4>1.2.0 <small>· 21.12.2026, 14:07</small></h4><ul><li>Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.</li><li>Cod QR pentru deschiderea rapidă de pe telefon.</li><li>README cu linkul și pașii de folosire la vedere.</li></ul></div>
+      <div class="card ce-nou"><h3>Ce e nou</h3><h4>1.7.0 <small>· 21.12.2026, 16:20</small></h4><ul><li>AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.</li><li>11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.</li><li>Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.</li><li>Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.</li></ul><h4>1.6.0 <small>· 21.12.2026, 15:35</small></h4><ul><li>Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.</li><li>Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.</li><li>Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).</li><li>ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).</li></ul><h4>1.5.1 <small>· 21.12.2026, 15:15</small></h4><ul><li>Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.</li><li>Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.</li><li>Mesaj „Se calculează raportul…” cât durează calculul.</li><li>Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.</li></ul><h4>1.5.0 <small>· 21.12.2026, 15:05</small></h4><ul><li>Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.</li><li>Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.</li><li>Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).</li><li>Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).</li><li>Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.</li><li>Asistentul înțelege „month from Date” și când coloana Month există deja.</li></ul><h4>1.4.0 <small>· 21.12.2026, 14:45</small></h4><ul><li>Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).</li><li>Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.</li><li>Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.</li><li>Răspunsurile AI vin în limba aleasă.</li><li>Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.</li></ul><h4>1.3.0 <small>· 21.12.2026, 14:20</small></h4><ul><li>Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.</li><li>Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.</li><li>Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).</li><li>Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.</li></ul></div>
       <div class="card"><h3>Licență</h3><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div>
     </div>
   </section>
@@ -302,7 +305,8 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       <div>
         <div class="card">
           <h2>Creează un model de calcul</h2>
-          <p class="sub">Descrie ce vrei să calculezi. AI-ul construiește foile cu formule, iar ExcelCalc le încarcă și le calculează. Verifică întotdeauna cotele și regulile fiscale cu contabilul.</p>
+          <p class="sub">Descrie ce vrei să calculezi. ExcelCalc construiește foile cu formule, le încarcă și le calculează. Verifică întotdeauna cotele și regulile fiscale cu contabilul.</p>
+          <label class="t">Modele gata făcute: instant, fără AI, merg oriunde</label>
           <div class="chips" id="sugestii"></div>
           <textarea id="cerere" placeholder="Ex.: balanță de verificare pentru 8 conturi, cu solduri inițiale, rulaje debit și credit și solduri finale, cu verificarea egalității totalurilor"></textarea>
           <button class="go" id="genereaza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Generează modelul</button>
@@ -320,16 +324,36 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       </div>
       <div class="card">
         <h2>Setări AI</h2>
-        <p class="sub">Fiecare utilizator folosește cheia lui. Cererile pleacă direct din acest fișier către furnizorul ales.</p>
-        <label class="t" for="furnizor">Furnizor</label>
-        <select id="furnizor"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI (GPT)</option></select>
-        <label class="t" for="cheie">Cheie API</label>
-        <input id="cheie" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
-        <label class="t" for="modelAI">Model</label>
-        <div class="row"><select id="modelAI"></select><button class="sec" id="listaModele"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Încarcă lista</button></div>
-        <label class="check"><input type="checkbox" id="tineMinte"> Ține minte cheia pe acest calculator</label>
+        <p class="sub">Merge și gratuit, fără cheie și fără abonament: cu AI-ul din Chrome, cu un model care rulează în browserul tău, sau cu modelele gata făcute. Cheia API e opțională, pentru cine vrea Claude sau GPT.</p>
+        <label class="t" for="furnizor">AI folosit</label>
+        <select id="furnizor">
+          <option value="auto">Automat, gratuit (recomandat)</option>
+          <option value="local">Model în browser (gratuit, merge offline)</option>
+          <option value="chrome">AI-ul din Chrome (gratuit, doar pe calculator)</option>
+          <option value="sabloane">Fără AI: doar modele gata făcute</option>
+          <option value="anthropic">Anthropic (Claude), cu cheie API</option>
+          <option value="openai">OpenAI (GPT), cu cheie API</option>
+        </select>
+        <div class="detectie" id="detectie"></div>
+        <div id="blocLocal">
+          <label class="t" for="marimeLocal">Modelul din browser</label>
+          <select id="marimeLocal">
+            <option value="mic">Mic, aprox. 0,4 GB (telefoane; calitate slabă)</option>
+            <option value="mediu">Mediu, aprox. 1 GB (recomandat)</option>
+            <option value="mare">Mare, aprox. 2 GB (calculatoare puternice; cel mai bun)</option>
+          </select>
+          <div class="row"><button class="sec" id="descarcaLocal" hidden>Descarcă modelul (o singură dată)</button><button class="sec" id="stergeLocal" hidden>Șterge modelul de pe dispozitiv</button></div>
+          <p class="sub">Modelul (Qwen2.5, licență Apache 2.0) rulează pe placa video a dispozitivului tău, prin WebGPU. Se descarcă o singură dată, apoi merge și fără internet. E mai slab decât Claude: bun pentru modele simple și explicații scurte; aplicația verifică formulele înainte să le folosească.</p>
+        </div>
+        <div id="blocCheie">
+          <label class="t" for="cheie">Cheie API</label>
+          <input id="cheie" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+          <label class="t" for="modelAI">Model</label>
+          <div class="row"><select id="modelAI"></select><button class="sec" id="listaModele">Încarcă lista</button></div>
+          <label class="check"><input type="checkbox" id="tineMinte"> Ține minte cheia pe acest calculator</label>
+          <p class="sub" style="margin-top:16px">Cheia se ia din <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> sau <a href="https://platform.openai.com/api-keys">platform.openai.com</a>. Fiecare utilizator folosește cheia lui; cererile pleacă direct din browser către furnizor. Dacă bifezi „Ține minte”, cheia rămâne salvată în acest browser. Nu bifa pe un calculator pe care îl folosesc și alții.</p>
+        </div>
         <div class="stare" id="stareSet" role="status"></div>
-        <p class="sub" style="margin-top:16px">Cheia se ia din <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> sau <a href="https://platform.openai.com/api-keys">platform.openai.com</a>. Dacă bifezi „Ține minte”, cheia rămâne salvată în acest browser. Nu bifa pe un calculator pe care îl folosesc și alții.</p>
       </div>
     </div>
   </section>
@@ -1551,6 +1575,27 @@ class u extends a.FunctionPlugin{avedev(e,t){return this.runFunction(e.args,t,th
 <script>/* i18n-en.js */
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  "Descrie ce vrei să calculezi. ExcelCalc construiește foile cu formule, le încarcă și le calculează. Verifică întotdeauna cotele și regulile fiscale cu contabilul.": "Describe what you want to calculate. ExcelCalc builds the sheets with formulas, loads them and calculates them. Always check tax rates and rules with your accountant.",
+  "Modele gata făcute: instant, fără AI, merg oriunde": "Ready-made models: instant, no AI, work everywhere",
+  "Merge și gratuit, fără cheie și fără abonament: cu AI-ul din Chrome, cu un model care rulează în browserul tău, sau cu modelele gata făcute. Cheia API e opțională, pentru cine vrea Claude sau GPT.": "It also works for free, with no key and no subscription: with Chrome’s built-in AI, a model that runs in your browser, or the ready-made models. An API key is optional, for those who want Claude or GPT.",
+  "AI folosit": "AI used",
+  "Automat, gratuit (recomandat)": "Automatic, free (recommended)",
+  "Model în browser (gratuit, merge offline)": "In-browser model (free, works offline)",
+  "AI-ul din Chrome (gratuit, doar pe calculator)": "Chrome’s built-in AI (free, computers only)",
+  "Fără AI: doar modele gata făcute": "No AI: ready-made models only",
+  "Anthropic (Claude), cu cheie API": "Anthropic (Claude), with API key",
+  "OpenAI (GPT), cu cheie API": "OpenAI (GPT), with API key",
+  "Modelul din browser": "In-browser model",
+  "Mic, aprox. 0,4 GB (telefoane; calitate slabă)": "Small, about 0.4 GB (phones; low quality)",
+  "Mediu, aprox. 1 GB (recomandat)": "Medium, about 1 GB (recommended)",
+  "Mare, aprox. 2 GB (calculatoare puternice; cel mai bun)": "Large, about 2 GB (powerful computers; best)",
+  "Descarcă modelul (o singură dată)": "Download the model (once)",
+  "Șterge modelul de pe dispozitiv": "Remove the model from this device",
+  "Modelul (Qwen2.5, licență Apache 2.0) rulează pe placa video a dispozitivului tău, prin WebGPU. Se descarcă o singură dată, apoi merge și fără internet. E mai slab decât Claude: bun pentru modele simple și explicații scurte; aplicația verifică formulele înainte să le folosească.": "The model (Qwen2.5, Apache 2.0 license) runs on your device’s graphics card through WebGPU. It downloads once, then works offline too. It is weaker than Claude: good for simple models and short explanations; the app checks the formulas before using them.",
+  "Cheia se ia din <a href=\"https://console.anthropic.com/settings/keys\">console.anthropic.com</a> sau <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>. Fiecare utilizator folosește cheia lui; cererile pleacă direct din browser către furnizor. Dacă bifezi „Ține minte”, cheia rămâne salvată în acest browser. Nu bifa pe un calculator pe care îl folosesc și alții.": "Get a key from <a href=\"https://console.anthropic.com/settings/keys\">console.anthropic.com</a> or <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>. Each user uses their own key; requests go straight from the browser to the provider. If you tick “Remember”, the key stays saved in this browser. Don’t tick it on a shared computer.",
+  "Se pregătește modelul…": "Preparing the model…",
+  "Încărcat": "Uploaded",
+  "Gata: model gata făcut, deschis la Calcul.": "Done: ready-made model, open under Calculate.",
   'Raport HTML': 'HTML report', 'Imagine (PNG)': 'Image (PNG)', 'Verificări automate': 'Automatic checks',
   'Imaginea raportului a fost descărcată.': 'The report image was downloaded.',
   'Raportul HTML a fost descărcat: verificări, grafice, rezultat, pe fișiere și reguli. Îl poți deschide în browser și tipări ca PDF.': 'The HTML report was downloaded: checks, charts, result, by file and rules. Open it in a browser and print it as PDF.',
@@ -1854,7 +1899,7 @@ window.I18N_EN_TIPARE = [
   [/^grupare după (.+)$/, (m, x) => x.replace(/^(.+?)( · totaluri: (.+?))?( · sortare după (.+?) (crescător|descrescător))?( · doar primele (\d+))?$/, (q, g, t1, t, s1, sc, sd, p1, p) => `grouped by ${g}${t1 ? ' · totals: ' + t.split(', ').map(_ag).join(', ') : ''}${s1 ? ` · sorted by ${_ag(sc)} ${sd === 'crescător' ? 'ascending' : 'descending'}` : ''}${p1 ? ` · top ${p}` : ''}`)],
   [/^totaluri: (.+)$/, (m, x) => 'totals: ' + x.split(', ').map(_ag).join(', ')]
 ];
-Object.assign(window.I18N_EN, {"Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.": "The full report is generated straight from the page: the “HTML report” button downloads a page with automatic checks, charts (as images), the result with subtotals, totals per file and the rules applied. It can be printed as PDF.", "Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.": "New “Image (PNG)” button: a picture of the report (title, key figures, chart), good for sending by phone or email.", "Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).": "Automatic checks in every report: all rows read, columns missing from some files, values written as text in number columns, rows removed by filters and the control total (sum of rows = report total).", "ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).": "ROUND, ROUNDUP and ROUNDDOWN now round exactly like Excel (e.g. ROUND(963.5*0.21,2) = 202.34; it used to give 202.33).", "Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.": "Much faster reports on many rows: rules over whole columns (e.g. SUM({Amount}) for shares) are calculated only once. 30 files × 1,000 rows: about 5 seconds instead of several minutes.", "Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.": "No more 40,000-row limit in the calculation engine: tested with 100 files and 100,000 rows.", "Mesaj „Se calculează raportul…” cât durează calculul.": "A “Calculating the report…” message while it works.", "Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.": "With many files open: a “Close the others” button, the active tab stays in view, and the report header shows “+ N more files” instead of the whole list.", "Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.": "The PDF tutorial was redone, in Romanian and in English, with new screenshots in the purple theme and a new page: “What you can ask the assistant”.", "Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.": "The example files now exist in both languages (Exemple/ and Examples/). The guide and “Try it now” use the ones in the chosen language.", "Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).": "Numbers and dates are shown by language (1.046,88 in Romanian, 1,046.88 in English).", "Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).": "Rules in Excel can also be written with English words (Calc, Filter, Group by, Totals, Sum, Count).", "Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.": "The offline package has both tutorials, both example sets, CITESTE-MA.txt and README.txt.", "Asistentul înțelege „month from Date” și când coloana Month există deja.": "The assistant understands “month from Date” even when a Month column already exists.", "Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).": "New “Velvet” theme, purple and lilac, as the default (the other themes are still in the Theme menu).", "Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.": "RO / EN switch in the header: the whole interface, guide, messages and version history switch to English. The choice is remembered.", "Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.": "The formula and rule assistant also understands requests in English (“VAT 21% for Amount”, “group by Partner, sum of Amount”), offline too.", "Răspunsurile AI vin în limba aleasă.": "AI answers come in the chosen language.", "Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.": "The Claude link is rebuilt from the same source as the website, so it has the same features and version.", "Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.": "Formula assistant in Calculate: write in words (“Total EUR = Total de plata / 4.97”, “in D12 put Subtotal * 19%”) or paste a formula from Excel. It picks the cell, checks the formula and shows the result before you apply it.", "Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare > 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.": "Rule assistant in Reports: one request per line (“VAT 21% for Amount and Cost”, “month from Date”, “only rows where Amount > 1000”, “group by Month, sum of Amount”). Each rule is checked on the first rows.", "Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).": "Pasted formulas are translated automatically: semicolons and decimal commas, function names from other languages, Excel addresses (E2 → [Amount], E:E → {Amount}).", "Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.": "Works offline. When the AI is available, “Ask the AI” handles complex requests and fixes its own errors.", "Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.": "Version history in the app (About), in the README and in the CHANGELOG.", "Cod QR pentru deschiderea rapidă de pe telefon.": "QR code to open the app quickly on a phone.", "README cu linkul și pașii de folosire la vedere.": "README with the link and usage steps up front.", "Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.": "The offline version (ZIP) downloads straight from the app, under About and Guide.", "Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.": "Source code and build script in the repository, so the website, the file and the ZIP are always the same version.", "Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.": "First published version: installable web app, works offline on phones and computers.", "Calcul cu formulele din Excel și editor de formule.": "Calculation with the formulas from Excel, plus a formula editor.", "Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.": "Rules and reports on one or more files, with rules loaded from Excel.", "Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.": "File history with tags, format converter, guide with examples, AI assistant, color themes."});
+Object.assign(window.I18N_EN, {"AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.": "Free AI, with no key and no subscription: “Automatic, free” uses Chrome’s built-in AI if present, otherwise the in-browser model (Qwen2.5, downloaded once, then works offline), otherwise the ready-made models.", "11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.": "11 ready-made models, no AI, adapted from your words: invoice, trial balance, gross → net salary, sole trader tax, depreciation, budget, currency conversion, loan, VAT return, hourly billing, savings. They work instantly, on any device.", "Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.": "Claude and GPT stay optional, with each user’s own key; on the Claude link, the AI runs through the account of whoever uses it.", "Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.": "If the AI cannot build a model and a matching ready-made one exists, that one opens instead.", "Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.": "The full report is generated straight from the page: the “HTML report” button downloads a page with automatic checks, charts (as images), the result with subtotals, totals per file and the rules applied. It can be printed as PDF.", "Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.": "New “Image (PNG)” button: a picture of the report (title, key figures, chart), good for sending by phone or email.", "Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).": "Automatic checks in every report: all rows read, columns missing from some files, values written as text in number columns, rows removed by filters and the control total (sum of rows = report total).", "ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).": "ROUND, ROUNDUP and ROUNDDOWN now round exactly like Excel (e.g. ROUND(963.5*0.21,2) = 202.34; it used to give 202.33).", "Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.": "Much faster reports on many rows: rules over whole columns (e.g. SUM({Amount}) for shares) are calculated only once. 30 files × 1,000 rows: about 5 seconds instead of several minutes.", "Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.": "No more 40,000-row limit in the calculation engine: tested with 100 files and 100,000 rows.", "Mesaj „Se calculează raportul…” cât durează calculul.": "A “Calculating the report…” message while it works.", "Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.": "With many files open: a “Close the others” button, the active tab stays in view, and the report header shows “+ N more files” instead of the whole list.", "Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.": "The PDF tutorial was redone, in Romanian and in English, with new screenshots in the purple theme and a new page: “What you can ask the assistant”.", "Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.": "The example files now exist in both languages (Exemple/ and Examples/). The guide and “Try it now” use the ones in the chosen language.", "Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).": "Numbers and dates are shown by language (1.046,88 in Romanian, 1,046.88 in English).", "Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).": "Rules in Excel can also be written with English words (Calc, Filter, Group by, Totals, Sum, Count).", "Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.": "The offline package has both tutorials, both example sets, CITESTE-MA.txt and README.txt.", "Asistentul înțelege „month from Date” și când coloana Month există deja.": "The assistant understands “month from Date” even when a Month column already exists.", "Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).": "New “Velvet” theme, purple and lilac, as the default (the other themes are still in the Theme menu).", "Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.": "RO / EN switch in the header: the whole interface, guide, messages and version history switch to English. The choice is remembered.", "Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.": "The formula and rule assistant also understands requests in English (“VAT 21% for Amount”, “group by Partner, sum of Amount”), offline too.", "Răspunsurile AI vin în limba aleasă.": "AI answers come in the chosen language.", "Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.": "The Claude link is rebuilt from the same source as the website, so it has the same features and version.", "Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.": "Formula assistant in Calculate: write in words (“Total EUR = Total de plata / 4.97”, “in D12 put Subtotal * 19%”) or paste a formula from Excel. It picks the cell, checks the formula and shows the result before you apply it.", "Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare > 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.": "Rule assistant in Reports: one request per line (“VAT 21% for Amount and Cost”, “month from Date”, “only rows where Amount > 1000”, “group by Month, sum of Amount”). Each rule is checked on the first rows.", "Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).": "Pasted formulas are translated automatically: semicolons and decimal commas, function names from other languages, Excel addresses (E2 → [Amount], E:E → {Amount}).", "Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.": "Works offline. When the AI is available, “Ask the AI” handles complex requests and fixes its own errors.", "Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.": "Version history in the app (About), in the README and in the CHANGELOG.", "Cod QR pentru deschiderea rapidă de pe telefon.": "QR code to open the app quickly on a phone.", "README cu linkul și pașii de folosire la vedere.": "README with the link and usage steps up front.", "Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.": "The offline version (ZIP) downloads straight from the app, under About and Guide.", "Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.": "Source code and build script in the repository, so the website, the file and the ZIP are always the same version.", "Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.": "First published version: installable web app, works offline on phones and computers.", "Calcul cu formulele din Excel și editor de formule.": "Calculation with the formulas from Excel, plus a formula editor.", "Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.": "Rules and reports on one or more files, with rules loaded from Excel.", "Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.": "File history with tags, format converter, guide with examples, AI assistant, color themes."});
 
 // la fel, pentru elemente cu marcaje (<b>, <small> ...)
 window.I18N_EN_TIPARE_HTML = [
@@ -2967,6 +3012,311 @@ const Asistent = (() => {
 if (typeof module !== 'undefined') module.exports = { Asistent };
 
 </script>
+<script>/* sabloane.js */
+// Generator de modele fara AI: modele contabile gata facute, adaptate din cererea scrisa in cuvinte
+// (numar de linii, conturi, luni, cote). Merge oriunde, instant, fara internet si fara cheie.
+// Intoarce acelasi format ca AI-ul: { titlu, nota, foi: [{ nume, celule: [[adresa, valoare]] }], nume: [{ nume, ref }] }.
+const Sabloane = (() => {
+  const EN = () => typeof I18n !== 'undefined' && I18n.limba() === 'en';
+  const L = (ro, en) => EN() ? en : ro;
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const col = c => { let s = ''; c++; while (c > 0) { const m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); } return s; };
+  // randuri -> celule: fiecare rand e un array; valorile null/undefined se sar
+  const celule = (randuri, r0 = 1) => randuri.flatMap((r, i) => (r || []).map((v, c) => [col(c) + (r0 + i), v]).filter(([, v]) => v !== null && v !== undefined && v !== ''));
+  const VERIF = () => L('Cotele, plafoanele și regulile fiscale sunt valori exemplu: verifică-le cu contabilul pentru anul curent, pentru că se schimbă.', 'Rates, caps and tax rules are example values: check them with your accountant for the current year, as they change.');
+  const deN = (n, cuv) => `${n} ${n % 100 >= 20 || n % 100 === 0 && n > 0 ? 'de ' : ''}${cuv}`;
+  const nr = (t, re, implicit, min, max) => { const m = re.exec(t); const v = m ? Number(String(m[1]).replace(',', '.')) : implicit; return Math.min(max, Math.max(min, isFinite(v) ? v : implicit)); };
+  const procent = (t, cuvinte, implicit) => {
+    const re = new RegExp(`(?:${cuvinte})\\D{0,25}?(\\d+(?:[.,]\\d+)?)\\s*%|(\\d+(?:[.,]\\d+)?)\\s*%\\s*(?:${cuvinte})`);
+    const m = re.exec(t); return m ? Number(String(m[1] || m[2]).replace(',', '.')) / 100 : implicit;
+  };
+
+  // ---------------------------------------------------------------- sabloanele
+  const S = [];
+
+  S.push({ id: 'factura', ro: 'Factură cu TVA', en: 'Invoice with VAT', cuvinte: /factur|invoice|oferta|quote|deviz/,
+    exemplu: () => L('Factură cu 5 linii și TVA 21%', 'Invoice with 5 lines and 21% VAT'),
+    fa(t) {
+      const n = nr(t, /(\d+)\s*(?:linii|randuri|produse|pozitii|lines|rows|items|products)/, 5, 1, 50);
+      const tva = procent(t, 'tva|vat|cota|rate', 0.21);
+      const prod = L(['Consultanță', 'Licență software', 'Suport lunar', 'Instruire', 'Transport', 'Materiale', 'Mentenanță', 'Configurare'], ['Consulting', 'Software license', 'Monthly support', 'Training', 'Shipping', 'Materials', 'Maintenance', 'Setup']);
+      const r = [[L('Produs / serviciu', 'Item'), L('Cantitate', 'Quantity'), L('Preț unitar fără TVA', 'Unit price excl. VAT'), L('Valoare', 'Amount')]];
+      for (let i = 0; i < n; i++) r.push([prod[i % prod.length] + (i >= prod.length ? ' ' + (i + 1) : ''), [10, 1, 4, 2, 1, 6, 3, 1][i % 8], [250, 1200, 150, 400, 80, 35, 300, 500][i % 8], `=ROUND(B${i + 2}*C${i + 2},2)`]);
+      const s = n + 3;
+      r.push([], [L('Subtotal', 'Subtotal'), null, null, `=SUM(D2:D${n + 1})`], [L('Cota TVA', 'VAT rate'), null, null, tva], [L('TVA', 'VAT'), null, null, `=ROUND(D${s}*D${s + 1},2)`], [L('Total de plată', 'Total due'), null, null, `=D${s}+D${s + 2}`]);
+      const f = L('Factura', 'Invoice');
+      return { titlu: L(`Factură cu ${n} linii`, `Invoice with ${n} lines`), nota: L('Schimbă cantitățile, prețurile și cota de TVA; totalurile se recalculează.', 'Change quantities, prices and the VAT rate; totals recalculate.') + ' ' + VERIF(),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('CotaTVA', 'VatRate'), ref: `${f}!$D$${s + 1}` }, { nume: L('TotalPlata', 'TotalDue'), ref: `${f}!$D$${s + 3}` }] };
+    } });
+
+  S.push({ id: 'balanta', ro: 'Balanță de verificare', en: 'Trial balance', cuvinte: /balant|trial balance|verificare|conturi|accounts/,
+    exemplu: () => L('Balanță de verificare pentru 8 conturi', 'Trial balance for 8 accounts'),
+    fa(t) {
+      const lista = [...new Set((t.match(/\b\d{3,4}\b/g) || []).filter(x => !/^20\d\d$/.test(x)))];
+      const PC = { 1012: ['Capital subscris vărsat', 'Paid-in capital'], 121: ['Profit sau pierdere', 'Profit or loss'], 401: ['Furnizori', 'Suppliers'], 411: ['Clienți', 'Customers'], 4423: ['TVA de plată', 'VAT payable'],
+        4426: ['TVA deductibilă', 'Input VAT'], 4427: ['TVA colectată', 'Output VAT'], 5121: ['Conturi la bănci în lei', 'Bank accounts (RON)'], 5311: ['Casa în lei', 'Cash (RON)'], 607: ['Cheltuieli privind mărfurile', 'Cost of goods'],
+        628: ['Alte cheltuieli cu serviciile', 'Other services'], 704: ['Venituri din servicii prestate', 'Service revenue'], 707: ['Venituri din vânzarea mărfurilor', 'Sales of goods'], 371: ['Mărfuri', 'Goods'], 421: ['Personal – salarii datorate', 'Salaries payable'] };
+      const n = lista.length ? Math.min(lista.length, 40) : nr(t, /(\d+)\s*(?:conturi|accounts)/, 8, 2, 40);
+      const implicit = ['1012', '371', '401', '411', '4426', '4427', '5121', '607', '628', '707', '704', '5311', '121', '4423', '421'];
+      const conturi = (lista.length ? lista : implicit).slice(0, n);
+      while (conturi.length < n) conturi.push(String(600 + conturi.length));
+      // date exemplu echilibrate: fiecare suma apare o data pe debit si o data pe credit
+      const si = conturi.map(() => [0, 0]), rl = conturi.map(() => [0, 0]);
+      for (let i = 0; i < n; i++) { const j = (i + 1) % n, v = 1000 * (i + 2), w = 700 * (i + 3); si[i][0] += v; si[j][1] += v; rl[i][0] += w; rl[(i + 2) % n][1] += w; }
+      const r = [[L('Cont', 'Account'), L('Denumire', 'Name'), L('Sold inițial debit', 'Opening debit'), L('Sold inițial credit', 'Opening credit'), L('Rulaj debit', 'Debit turnover'), L('Rulaj credit', 'Credit turnover'), L('Sold final debit', 'Closing debit'), L('Sold final credit', 'Closing credit')]];
+      conturi.forEach((c, i) => { const k = i + 2; r.push([c, (PC[c] || [L('Cont ' + c, 'Account ' + c), 'Account ' + c])[EN() ? 1 : 0], si[i][0], si[i][1], rl[i][0], rl[i][1], `=MAX(C${k}-D${k}+E${k}-F${k},0)`, `=MAX(D${k}-C${k}+F${k}-E${k},0)`]); });
+      const tr = n + 2;
+      r.push([L('Total', 'Total'), null, `=SUM(C2:C${n + 1})`, `=SUM(D2:D${n + 1})`, `=SUM(E2:E${n + 1})`, `=SUM(F2:F${n + 1})`, `=SUM(G2:G${n + 1})`, `=SUM(H2:H${n + 1})`], [],
+        [L('Verificare', 'Check'), `=IF(AND(ROUND(C${tr}-D${tr},2)=0,ROUND(E${tr}-F${tr},2)=0,ROUND(G${tr}-H${tr},2)=0),"${L('Echilibrată', 'Balanced')}","${L('Neechilibrată', 'Not balanced')}")`]);
+      const f = L('Balanta', 'TrialBalance');
+      return { titlu: L(`Balanță de verificare, ${n} conturi`, `Trial balance, ${n} accounts`), nota: L('Pune soldurile și rulajele tale; soldurile finale, totalurile și verificarea egalității se calculează singure. Conturile de tip bifuncțional pot avea sold pe ambele părți: verifică-le.', 'Enter your balances and turnovers; closing balances, totals and the balance check calculate themselves. Dual-nature accounts may have balances on both sides: check them.'),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('Verificare', 'Check'), ref: `${f}!$B$${tr + 2}` }] };
+    } });
+
+  S.push({ id: 'salariu', ro: 'Salariu brut → net', en: 'Gross → net salary', cuvinte: /salari|leafa|brut|net pay|payroll|gross/,
+    exemplu: () => L('Salariu net din brut 8000 lei', 'Net salary from 8000 gross'),
+    fa(t) {
+      const brut = nr(t, /(\d{3,6}(?:[.,]\d+)?)\s*(?:lei|ron|brut|gross)?/, 8000, 0, 1e7);
+      const r = [[L('Intrări', 'Inputs')], [L('Salariu brut', 'Gross salary'), brut], [L('Cota CAS (pensie)', 'Pension contribution rate'), 0.25], [L('Cota CASS (sănătate)', 'Health contribution rate'), 0.10],
+        [L('Cota impozit pe venit', 'Income tax rate'), 0.10], [L('Deducere personală', 'Personal deduction'), 0], [L('Cota CAM (angajator)', 'Employer contribution rate'), 0.0225], [],
+        [L('Rezultate', 'Results')], [L('CAS', 'Pension contribution'), '=ROUND(B2*B3,0)'], [L('CASS', 'Health contribution'), '=ROUND(B2*B4,0)'],
+        [L('Baza de impozitare', 'Taxable base'), '=MAX(B2-B10-B11-B6,0)'], [L('Impozit pe venit', 'Income tax'), '=ROUND(B12*B5,0)'], [L('Salariu net', 'Net salary'), '=B2-B10-B11-B13'],
+        [L('CAM', 'Employer contribution'), '=ROUND(B2*B7,0)'], [L('Cost total angajator', 'Total employer cost'), '=B2+B15']];
+      const f = L('Salariu', 'Salary');
+      return { titlu: L('Salariu brut → net', 'Gross → net salary'), nota: L('Deducerea personală depinde de salariu și de persoanele în întreținere; pune valoarea ta. Unele categorii au scutiri (IT, construcții, agricultură etc.).', 'The personal deduction depends on salary and dependants; enter yours. Some sectors have exemptions.') + ' ' + VERIF(),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('Brut', 'Gross'), ref: `${f}!$B$2` }, { nume: 'Net', ref: `${f}!$B$14` }, { nume: L('CostTotal', 'TotalCost'), ref: `${f}!$B$16` }] };
+    } });
+
+  S.push({ id: 'pfa', ro: 'Impozit PFA, sistem real', en: 'Sole trader tax (real system)', cuvinte: /\bpfa\b|impozit|sistem real|cas\b|cass|sole trader|self.employed|freelanc/,
+    exemplu: () => L('Impozit PFA sistem real, venit 120000', 'Sole trader tax, income 120000'),
+    fa(t) {
+      const venit = nr(t, /(?:venit|venituri|income|incasari)\D{0,12}(\d{4,8})/, 120000, 0, 1e9);
+      const ch = nr(t, /(?:cheltuieli|expenses|costs)\D{0,12}(\d{3,8})/, Math.round(venit * 0.2), 0, 1e9);
+      const r = [[L('Intrări', 'Inputs')], [L('Venituri brute', 'Gross income'), venit], [L('Cheltuieli deductibile', 'Deductible expenses'), ch], [L('Salariu minim brut (anul de calcul)', 'Gross minimum wage (tax year)'), 4050],
+        [L('Cota CAS', 'Pension rate'), 0.25], [L('Cota CASS', 'Health rate'), 0.10], [L('Cota impozit', 'Income tax rate'), 0.10],
+        [L('CAS: prag 1 (nr. salarii minime)', 'Pension: threshold 1 (× min. wage)'), 12], [L('CAS: prag 2 (nr. salarii minime)', 'Pension: threshold 2 (× min. wage)'), 24],
+        [L('CASS: bază minimă (nr. salarii minime)', 'Health: minimum base (× min. wage)'), 6], [L('CASS: bază maximă (nr. salarii minime)', 'Health: maximum base (× min. wage)'), 72], [],
+        [L('Rezultate', 'Results')], [L('Venit net', 'Net income'), '=MAX(B2-B3,0)'],
+        [L('Baza CAS', 'Pension base'), '=IF(B14>=B9*B4,B9*B4,IF(B14>=B8*B4,B8*B4,0))'], [L('CAS', 'Pension contribution'), '=ROUND(B15*B5,0)'],
+        [L('Baza CASS', 'Health base'), '=MIN(MAX(B14,B10*B4),B11*B4)'], [L('CASS', 'Health contribution'), '=ROUND(B17*B6,0)'],
+        [L('Venit impozabil', 'Taxable income'), '=MAX(B14-B16-B18,0)'], [L('Impozit pe venit', 'Income tax'), '=ROUND(B19*B7,0)'],
+        [L('Total de plată la stat', 'Total payable to the state'), '=B16+B18+B20'], [L('Rămâne după taxe', 'Left after taxes'), '=B14-B21']];
+      const f = 'PFA';
+      return { titlu: L('Impozit PFA, sistem real', 'Sole trader tax, real system'), nota: L('Pragurile CAS/CASS și salariul minim sunt intrări separate. Regulile (praguri, deductibilitatea CAS/CASS din baza impozitului, plafoane) s-au schimbat des.', 'CAS/CASS thresholds and the minimum wage are separate inputs. These rules have changed often.') + ' ' + VERIF(),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('VenitNet', 'NetIncome'), ref: 'PFA!$B$14' }, { nume: L('TotalTaxe', 'TotalTaxes'), ref: 'PFA!$B$21' }] };
+    } });
+
+  S.push({ id: 'amortizare', ro: 'Amortizare liniară', en: 'Straight-line depreciation', cuvinte: /amortiz|deprecia|mijloc fix|fixed asset/,
+    exemplu: () => L('Amortizare liniară 36 de luni, valoare 24000', 'Straight-line depreciation, 36 months, value 24000'),
+    fa(t) {
+      const luni = nr(t, /(\d+)\s*(?:de\s*)?(?:luni|months)/, 36, 1, 600);
+      const ani = /(\d+)\s*(?:de\s*)?(?:ani|years)/.exec(t);
+      const durata = ani ? Math.min(600, Number(ani[1]) * 12) : luni;
+      const val = nr(t, /(?:valoare|value|cost|pret)\D{0,10}(\d{3,9})/, 24000, 1, 1e10);
+      const plan = Math.min(durata, 120);
+      const r = [[L('Valoare de intrare', 'Acquisition value'), val], [L('Durata (luni)', 'Useful life (months)'), durata], [L('Amortizare lunară', 'Monthly depreciation'), '=ROUND(B1/B2,2)'], [],
+        [L('Luna', 'Month'), L('Amortizare', 'Depreciation'), L('Amortizare cumulată', 'Accumulated'), L('Valoare rămasă', 'Net book value')]];
+      for (let i = 1; i <= plan; i++) { const k = i + 5; r.push([i, `=IF(A${k}<$B$2,$B$3,IF(A${k}=$B$2,ROUND($B$1-$B$3*($B$2-1),2),0))`, `=SUM(B$6:B${k})`, `=$B$1-C${k}`]); }
+      const f = L('Amortizare', 'Depreciation');
+      return { titlu: L(`Amortizare liniară, ${deN(durata, 'luni')}`, `Straight-line depreciation, ${durata} months`), nota: (plan < durata ? L(`Planul arată primele ${deN(plan, 'luni')}. `, `The plan shows the first ${plan} months. `) : '') + L('Ultima lună preia diferența din rotunjiri, ca valoarea rămasă să ajungă la zero. Durata normală de funcționare se ia din catalogul mijloacelor fixe.', 'The last month absorbs rounding so the net book value reaches zero.'),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('AmortizareLunara', 'MonthlyDepreciation'), ref: `${f}!$B$3` }] };
+    } });
+
+  S.push({ id: 'buget', ro: 'Buget lunar pe 12 luni', en: '12-month budget', cuvinte: /buget|budget|cheltuieli lunare|cash ?flow/,
+    exemplu: () => L('Buget lunar pe 12 luni cu 6 categorii', '12-month budget with 6 categories'),
+    fa(t) {
+      const k = nr(t, /(\d+)\s*(?:categorii|categories|cheltuieli|expenses)/, 6, 1, 20);
+      const luni = nr(t, /(\d+)\s*(?:luni|months)/, 12, 1, 36);
+      const cat = L(['Chirie', 'Utilități', 'Transport', 'Mâncare', 'Abonamente', 'Diverse', 'Asigurări', 'Educație', 'Sănătate', 'Vacanțe'], ['Rent', 'Utilities', 'Transport', 'Food', 'Subscriptions', 'Other', 'Insurance', 'Education', 'Health', 'Holidays']);
+      const LN = L(['Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun', 'Iul', 'Aug', 'Sep', 'Oct', 'Noi', 'Dec'], ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
+      const ant = [L('Categorie', 'Category'), ...Array.from({ length: luni }, (_, i) => LN[i % 12] + (luni > 12 ? ' ' + (Math.floor(i / 12) + 1) : '')), L('Total', 'Total')];
+      const C = i => col(i + 1), U = col(luni + 1);
+      const r = [ant, [L('Venituri', 'Income'), ...Array.from({ length: luni }, (_, i) => 9000 + (i % 3) * 500), `=SUM(B2:${C(luni - 1)}2)`]];
+      for (let j = 0; j < k; j++) r.push([cat[j % cat.length] + (j >= cat.length ? ' ' + (j + 1) : ''), ...Array.from({ length: luni }, (_, i) => [2500, 600, 400, 1800, 150, 300, 200, 250, 150, 500][j % 10] + ((i + j) % 4) * 25), `=SUM(B${j + 3}:${C(luni - 1)}${j + 3})`]);
+      const e = k + 2, tc = e + 1;
+      r.push([L('Total cheltuieli', 'Total expenses'), ...Array.from({ length: luni + 1 }, (_, i) => `=SUM(${C(i)}3:${C(i)}${e})`)],
+        [L('Sold lunar', 'Monthly balance'), ...Array.from({ length: luni + 1 }, (_, i) => `=${C(i)}2-${C(i)}${tc}`)],
+        [L('Sold cumulat', 'Cumulative balance'), ...Array.from({ length: luni }, (_, i) => `=SUM($B${tc + 1}:${C(i)}${tc + 1})`)]);
+      const f = L('Buget', 'Budget');
+      return { titlu: L(`Buget pe ${luni} luni, ${k} categorii`, `${luni}-month budget, ${k} categories`), nota: L('Pune sumele tale pe fiecare lună; totalurile și soldurile se calculează.', 'Enter your amounts for each month; totals and balances calculate.'),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('SoldAnual', 'YearBalance'), ref: `${f}!$${U}$${tc + 1}` }] };
+    } });
+
+  S.push({ id: 'curs', ro: 'Conversie valutară', en: 'Currency conversion', cuvinte: /curs|valut|euro|eur\b|usd|dolar|exchange|currency|convers/,
+    exemplu: () => L('Conversie în lei cu cursul EUR 4,97', 'Convert to RON at EUR rate 4.97'),
+    fa(t) {
+      const curs = nr(t, /(?:curs|rate|la)\D{0,8}(\d+[.,]\d+)/, 4.97, 0.0001, 1e6);
+      const n = nr(t, /(\d+)\s*(?:linii|sume|randuri|lines|amounts|rows)/, 6, 1, 100);
+      const r = [[L('Curs (lei pentru 1 unitate)', 'Rate (RON per 1 unit)'), curs], [], [L('Descriere', 'Description'), L('Sumă în valută', 'Foreign amount'), L('Sumă în lei', 'Amount in RON')]];
+      for (let i = 0; i < n; i++) r.push([L('Factura ', 'Invoice ') + (i + 1), [1200, 350, 980, 2500, 75, 610][i % 6], `=ROUND(B${i + 4}*$B$1,2)`]);
+      r.push([L('Total', 'Total'), `=SUM(B4:B${n + 3})`, `=SUM(C4:C${n + 3})`]);
+      const f = L('Conversie', 'Conversion');
+      return { titlu: L('Conversie valutară', 'Currency conversion'), nota: L('Pune cursul BNR din ziua tranzacției; pentru facturi cu date diferite, adaugă o coloană de curs pe fiecare rând.', 'Use the official rate of the transaction date; for different dates, add a rate column per row.'),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('Curs', 'Rate'), ref: `${f}!$B$1` }, { nume: L('TotalLei', 'TotalRON'), ref: `${f}!$C$${n + 4}` }] };
+    } });
+
+  S.push({ id: 'credit', ro: 'Credit cu rate egale', en: 'Loan with equal payments', cuvinte: /credit|imprumut|rata|rate lunare|loan|mortgage|ipotec/,
+    exemplu: () => L('Credit 100000 lei, dobândă 7%, 60 de luni', 'Loan 100000, 7% interest, 60 months'),
+    fa(t) {
+      const suma = nr(t, /(\d{4,9})/, 100000, 1, 1e10);
+      const dob = procent(t, 'dobanda|dobinda|interest|dae', 0.07);
+      const ani = /(\d+)\s*(?:de\s*)?(?:ani|years)/.exec(t);
+      const luni = ani ? Math.min(480, Number(ani[1]) * 12) : nr(t, /(\d+)\s*(?:de\s*)?(?:luni|months)/, 60, 1, 480);
+      const r = [[L('Suma împrumutată', 'Loan amount'), suma], [L('Dobânda anuală', 'Annual interest rate'), dob], [L('Număr de luni', 'Number of months'), luni],
+        [L('Rata lunară', 'Monthly payment'), '=ROUND(PMT(B2/12,B3,-B1),2)'], [L('Total plătit', 'Total paid'), '=ROUND(B4*B3,2)'], [L('Total dobândă', 'Total interest'), '=B5-B1'], [],
+        [L('Luna', 'Month'), L('Rată', 'Payment'), L('Dobândă', 'Interest'), L('Principal', 'Principal'), L('Sold rămas', 'Balance')]];
+      for (let i = 1; i <= luni; i++) { const k = i + 8, prev = i === 1 ? '$B$1' : `E${k - 1}`; r.push([i, i === luni ? `=${prev}+C${k}` : '=$B$4', `=ROUND(${prev}*$B$2/12,2)`, `=B${k}-C${k}`, `=ROUND(${prev}-D${k},2)`]); }
+      const f = 'Credit';
+      return { titlu: L(`Credit ${suma} pe ${deN(luni, 'luni')}`, `Loan ${suma} over ${luni} months`), nota: L('Rată fixă (anuitate), dobândă fixă. Comisioanele și asigurările nu sunt incluse; ultima rată preia diferențele din rotunjiri.', 'Fixed payment (annuity) and fixed rate. Fees and insurance are not included; the last payment absorbs rounding.'),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('Rata', 'Payment'), ref: 'Credit!$B$4' }, { nume: L('TotalDobanda', 'TotalInterest'), ref: 'Credit!$B$6' }] };
+    } });
+
+  S.push({ id: 'tva', ro: 'Decont TVA lunar', en: 'Monthly VAT return', cuvinte: /decont|tva de plata|tva lunar|vat return|vat payable|deductibil|colectat/,
+    exemplu: () => L('Decont TVA: colectată și deductibilă', 'VAT return: output and input VAT'),
+    fa(t) {
+      const cota = procent(t, 'tva|vat|cota', 0.21);
+      const r = [[L('Cota TVA', 'VAT rate'), cota], [], [L('Vânzări (bază impozabilă)', 'Sales (taxable base)'), L('Valoare', 'Amount')], [L('Facturi emise', 'Invoices issued'), 85000], [L('Avansuri încasate', 'Advances received'), 5000], [L('Total bază vânzări', 'Total sales base'), '=SUM(B4:B5)'], [L('TVA colectată', 'Output VAT'), '=ROUND(B6*$B$1,2)'], [],
+        [L('Achiziții (bază)', 'Purchases (base)'), L('Valoare', 'Amount')], [L('Mărfuri și materiale', 'Goods and materials'), 30000], [L('Servicii', 'Services'), 12000], [L('Mijloace fixe', 'Fixed assets'), 8000], [L('Total bază achiziții', 'Total purchases base'), '=SUM(B10:B12)'], [L('TVA deductibilă', 'Input VAT'), '=ROUND(B13*$B$1,2)'], [],
+        [L('TVA de plată', 'VAT payable'), '=MAX(B7-B14,0)'], [L('TVA de recuperat', 'VAT refundable'), '=MAX(B14-B7,0)']];
+      const f = 'TVA';
+      return { titlu: L('Decont TVA lunar', 'Monthly VAT return'), nota: L('Model simplificat, cu o singură cotă. Cotele reduse, taxarea inversă și operațiunile scutite trebuie tratate separat.', 'Simplified model with one rate. Reduced rates, reverse charge and exempt supplies need separate handling.') + ' ' + VERIF(),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('TVAdePlata', 'VatPayable'), ref: 'TVA!$B$16' }, { nume: L('TVAdeRecuperat', 'VatRefundable'), ref: 'TVA!$B$17' }] };
+    } });
+
+  S.push({ id: 'ore', ro: 'Facturare pe ore', en: 'Hourly billing', cuvinte: /\bore\b|orar|pontaj|tarif|hourly|hours|timesheet|zile lucrate/,
+    exemplu: () => L('Facturare pe ore, tarif 150 lei/oră, 8 ore pe zi', 'Hourly billing, 150/hour, 8 hours a day'),
+    fa(t) {
+      const tarif = nr(t, /(\d+(?:[.,]\d+)?)\s*(?:lei|ron|eur|€|\$)?\s*\/\s*(?:ora|h|hour)|(?:tarif|rate)\D{0,8}(\d+(?:[.,]\d+)?)/, 150, 0, 1e6);
+      const pe = nr(t, /(\d+)\s*(?:ore|h|hours)\s*(?:pe|\/|a|per)\s*(?:zi|day)/, 8, 1, 24);
+      const tva = procent(t, 'tva|vat', 0);
+      const r = [[L('Tarif pe oră', 'Hourly rate'), tarif], [L('Ore pe zi (implicit)', 'Hours per day (default)'), pe], [L('Cota TVA (0 dacă nu ești plătitor)', 'VAT rate (0 if not registered)'), tva], [],
+        [L('Data', 'Date'), L('Ore', 'Hours'), L('Valoare', 'Amount')]];
+      const zile = [2, 3, 4, 5, 6, 9, 10, 11, 12, 13];
+      zile.forEach((z, i) => { const k = i + 6; r.push([`2026-12-${String(z).padStart(2, '0')}`, '=$B$2', `=ROUND(B${k}*$B$1,2)`]); });
+      const e = zile.length + 5;
+      r.push([L('Total', 'Total'), `=SUM(B6:B${e})`, `=SUM(C6:C${e})`], [L('TVA', 'VAT'), null, `=ROUND(C${e + 1}*$B$3,2)`], [L('Total de facturat', 'Total to invoice'), null, `=C${e + 1}+C${e + 2}`]);
+      const f = L('Ore', 'Hours');
+      return { titlu: L('Facturare pe ore', 'Hourly billing'), nota: L('Pe fiecare zi poți scrie direct numărul de ore în locul formulei (de ex. 4 pentru o zi scurtă sau 8 pentru sâmbătă).', 'For each day you can type the hours instead of the formula.'),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('TotalFactura', 'InvoiceTotal'), ref: `${f}!$C$${e + 3}` }] };
+    } });
+
+  S.push({ id: 'economii', ro: 'Economii cu dobândă', en: 'Savings with interest', cuvinte: /economi|depozit|savings|deposit|dobanda compusa|compound/,
+    exemplu: () => L('Depozit 20000 lei, dobândă 5%, 3 ani', 'Deposit 20000, 5% interest, 3 years'),
+    fa(t) {
+      const suma = nr(t, /(\d{3,9})/, 20000, 0, 1e10);
+      const dob = procent(t, 'dobanda|interest|randament|yield', 0.05);
+      const ani = nr(t, /(\d+)\s*(?:de\s*)?(?:ani|years)/, 3, 1, 50);
+      const lunar = nr(t, /(?:lunar|monthly|pe luna|per month)\D{0,10}(\d{2,7})/, 0, 0, 1e8);
+      const r = [[L('Sumă inițială', 'Initial amount'), suma], [L('Dobândă anuală', 'Annual interest'), dob], [L('Depunere lunară', 'Monthly deposit'), lunar], [L('Impozit pe dobândă', 'Tax on interest'), 0.10], [],
+        [L('An', 'Year'), L('Sold la început', 'Opening balance'), L('Depuneri', 'Deposits'), L('Dobândă brută', 'Gross interest'), L('Impozit', 'Tax'), L('Sold la sfârșit', 'Closing balance')]];
+      for (let i = 1; i <= ani; i++) { const k = i + 6, s0 = i === 1 ? '$B$1' : `F${k - 1}`; r.push([i, `=${s0}`, '=$B$3*12', `=ROUND(B${k}*$B$2+C${k}*$B$2/2,2)`, `=ROUND(D${k}*$B$4,2)`, `=B${k}+C${k}+D${k}-E${k}`]); }
+      const f = L('Economii', 'Savings');
+      return { titlu: L(`Economii pe ${ani} ani`, `Savings over ${ani} years`), nota: L('Dobânda pe depunerile din an e aproximată la jumătate de an. Impozitul pe dobândă e o intrare separată.', 'Interest on deposits made during the year is approximated at half a year.') + ' ' + VERIF(),
+        foi: [{ nume: f, celule: celule(r) }], nume: [{ nume: L('SoldFinal', 'FinalBalance'), ref: `${f}!$F$${ani + 6}` }] };
+    } });
+
+  // ---------------------------------------------------------------- alegere
+  function alege(cerere) {
+    const t = norm(cerere);
+    let best = null, scor = 0;
+    for (const s of S) {
+      const m = t.match(new RegExp(s.cuvinte.source, 'g'));
+      const sc = (m ? m.length * 2 : 0) + (norm(s.ro).split(' ').concat(norm(s.en).split(' ')).filter(w => w.length > 3 && t.includes(w)).length);
+      if (sc > scor) { scor = sc; best = s; }
+    }
+    return scor > 0 ? best : null;
+  }
+
+  function genereaza(cerere) {
+    const s = alege(cerere);
+    if (!s) return null;
+    const j = s.fa(norm(cerere));
+    return { ...j, sablon: s.id };
+  }
+
+  const lista = () => S.map(s => ({ id: s.id, titlu: EN() ? s.en : s.ro, exemplu: s.exemplu() }));
+  return { genereaza, alege, lista };
+})();
+if (typeof window !== "undefined") window.Sabloane = Sabloane;
+if (typeof module !== 'undefined') module.exports = { Sabloane };
+
+</script>
+<script>/* ai-local.js */
+// AI gratuit, fara cheie si fara abonament:
+//  1. AI-ul din Chrome (Gemini Nano, Prompt API) - doar Chrome pe calculator, cu hardware suficient;
+//  2. un model deschis rulat in browser prin WebGPU (WebLLM, modele Qwen2.5 Apache-2.0) - se descarca o data,
+//     apoi merge si fara internet. Calculul se face pe placa video a utilizatorului, deci nu costa nimic.
+const AILocal = (() => {
+  const EN = () => typeof I18n !== 'undefined' && I18n.limba() === 'en';
+  const L = (ro, en) => EN() ? en : ro;
+  const MODELE = {
+    mic: { id: 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC', ro: 'Mic, aprox. 0,4 GB (telefoane; calitate slabă)', en: 'Small, about 0.4 GB (phones; low quality)' },
+    mediu: { id: 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC', ro: 'Mediu, aprox. 1 GB (recomandat)', en: 'Medium, about 1 GB (recommended)' },
+    mare: { id: 'Qwen2.5-3B-Instruct-q4f16_1-MLC', ro: 'Mare, aprox. 2 GB (calculatoare puternice; cel mai bun)', en: 'Large, about 2 GB (powerful computers; best)' }
+  };
+  const VERSIUNE_LIB = '0.2.89';
+  let lib = null, motor = null, motorId = null;
+
+  async function incarcaLib() {
+    if (lib) return lib;
+    const surse = [];
+    if (/^https?:$/.test(location.protocol)) surse.push(new URL('lib/web-llm.js', location.href).href);
+    surse.push(`https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@${VERSIUNE_LIB}/lib/index.js`);
+    let ultima;
+    for (const u of surse) { try { lib = await import(/* webpackIgnore: true */ u); return lib; } catch (e) { ultima = e; } }
+    throw new Error(L('Motorul pentru modelul local nu s-a putut încărca (prima dată e nevoie de internet).', 'The local model engine could not be loaded (internet is needed the first time).') + (ultima ? ' ' + ultima.message : ''));
+  }
+
+  async function webgpu() {
+    try { return !!(navigator.gpu && await navigator.gpu.requestAdapter()); } catch { return false; }
+  }
+
+  async function descarcat(marime) {
+    try { const l = await incarcaLib(); return await l.hasModelInCache(MODELE[marime].id); } catch { return false; }
+  }
+
+  async function pregateste(marime, progres) {
+    if (!(await webgpu())) throw new Error(L('Acest browser sau dispozitiv nu are WebGPU, deci nu poate rula modelul local. Încearcă Chrome sau Edge pe calculator, Chrome pe Android sau Safari 26 pe iPhone.', 'This browser or device has no WebGPU, so it cannot run the local model. Try Chrome or Edge on a computer, Chrome on Android or Safari 26 on iPhone.'));
+    const id = MODELE[marime].id, l = await incarcaLib();
+    if (motor && motorId === id) return;
+    if (motor) { try { await motor.unload(); } catch {} motor = null; }
+    motor = await l.CreateMLCEngine(id, { initProgressCallback: r => progres && progres(r.progress || 0, r.text || '') });
+    motorId = id;
+  }
+
+  async function intreabaLocal(marime, sistem, mesaj, maxTok, progres) {
+    await pregateste(marime, progres);
+    const r = await motor.chat.completions.create({
+      messages: [{ role: 'system', content: sistem }, { role: 'user', content: mesaj }],
+      max_tokens: Math.min(maxTok || 1500, 3000), temperature: 0.2
+    });
+    return (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || '';
+  }
+
+  async function sterge(marime) {
+    const l = await incarcaLib();
+    if (motor && motorId === MODELE[marime].id) { try { await motor.unload(); } catch {} motor = null; motorId = null; }
+    await l.deleteModelAllInfoInCache(MODELE[marime].id);
+  }
+
+  // ---------- AI-ul din Chrome ----------
+  async function chromeStare() {
+    try { return typeof LanguageModel === 'undefined' ? 'unavailable' : await LanguageModel.availability(); } catch { return 'unavailable'; }
+  }
+  async function intreabaChrome(sistem, mesaj, progres) {
+    if (typeof LanguageModel === 'undefined') throw new Error(L('AI-ul din Chrome nu există în acest browser.', 'Chrome’s built-in AI is not available in this browser.'));
+    const s = await LanguageModel.create({
+      initialPrompts: [{ role: 'system', content: sistem }],
+      monitor(m) { m.addEventListener('downloadprogress', e => progres && progres(e.loaded || 0, L('Chrome descarcă modelul…', 'Chrome is downloading the model…'))); }
+    });
+    try { return await s.prompt(mesaj); } finally { try { s.destroy(); } catch {} }
+  }
+
+  return { MODELE, webgpu, descarcat, pregateste, intreabaLocal, sterge, chromeStare, intreabaChrome };
+})();
+if (typeof window !== 'undefined') window.AILocal = AILocal;
+
+</script>
 <script>/* ai.js */
 // Asistentul AI: Anthropic sau OpenAI, cu cheia utilizatorului.
 {
@@ -3003,13 +3353,50 @@ Bazează-te pe cifrele din model. Dacă o cifră sau o regulă nu e în model, s
 Pentru cote și reguli fiscale, amintește că trebuie verificate cu contabilul.`;
 
 function furnizor() { return $('furnizor').value; }
+const CU_CHEIE = f => f === 'anthropic' || f === 'openai';
+const L = (ro, en) => (typeof I18n !== 'undefined' && I18n.limba() === 'en') ? en : ro;
+
+// ce AI gratuit exista pe acest dispozitiv (se afla asincron, la pornire si dupa descarcari)
+const stare = { chrome: 'unavailable', webgpu: false, local: false, verificat: false };
+function marime() { return $('marimeLocal').value || 'mediu'; }
+async function detecteaza() {
+  if (typeof AILocal === 'undefined') { stare.verificat = true; return; }
+  stare.chrome = await AILocal.chromeStare();
+  stare.webgpu = await AILocal.webgpu();
+  stare.local = stare.webgpu && await AILocal.descarcat(marime());
+  stare.verificat = true;
+  afiseazaStare();
+}
+function afiseazaStare() {
+  const f = furnizor();
+  $('blocCheie').hidden = !CU_CHEIE(f);
+  $('blocLocal').hidden = !(f === 'local' || f === 'auto');
+  if (!stare.verificat) return;
+  const ch = { available: L('disponibil', 'available'), downloadable: L('disponibil după o descărcare făcută de Chrome', 'available after Chrome downloads it'), downloading: L('Chrome îl descarcă acum', 'Chrome is downloading it'), unavailable: L('nu există pe acest dispozitiv', 'not on this device') }[stare.chrome] || stare.chrome;
+  const loc = !stare.webgpu ? L('nu se poate rula aici (fără WebGPU)', 'cannot run here (no WebGPU)') : stare.local ? L('descărcat, gata de folosit', 'downloaded, ready') : L('nedescărcat', 'not downloaded');
+  const folosit = f === 'auto' ? (stare.chrome === 'available' ? L('AI-ul din Chrome', 'Chrome’s AI') : stare.local ? L('modelul din browser', 'the in-browser model') : L('modelele gata făcute (fără AI)', 'ready-made models (no AI)')) : null;
+  $('detectie').innerHTML = `<div>${L('AI-ul din Chrome', 'Chrome’s built-in AI')}: <b>${ch}</b></div><div>${L('Modelul din browser', 'In-browser model')}: <b>${loc}</b></div>`
+    + (folosit ? `<div>${L('Acum se folosește', 'Currently using')}: <b>${folosit}</b></div>` : '');
+  $('descarcaLocal').hidden = !stare.webgpu || stare.local;
+  $('stergeLocal').hidden = !stare.local;
+}
+function progres(p, text) {
+  const b = $('aiProgres');
+  b.hidden = p >= 1 && !/fetch|load|desc/i.test(text || '') ? true : false;
+  b.querySelector('progress').value = Math.max(0, Math.min(1, p || 0));
+  b.querySelector('span').textContent = (text || L('Se pregătește modelul…', 'Preparing the model…')).slice(0, 140);
+  if (p >= 1) setTimeout(() => { b.hidden = true; }, 1200);
+}
 
 function incarcaSetari() {
-  const f = LS.get('furnizor') || 'anthropic';
+  const salvat = LS.get('furnizor');
+  const f = salvat && (!CU_CHEIE(salvat) || LS.get('tineMinte') === '1') ? salvat : 'auto';
+  $('marimeLocal').value = LS.get('marimeLocal') || 'mediu';
   $('furnizor').value = f;
   $('tineMinte').checked = LS.get('tineMinte') === '1';
   $('cheie').value = $('tineMinte').checked ? (LS.get('cheie.' + f) || '') : '';
-  populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  if (CU_CHEIE(f)) populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  afiseazaStare();
 }
 
 function populeazaModele(lista, ales) {
@@ -3033,9 +3420,27 @@ function salveaza() {
 $('furnizor').addEventListener('change', () => {
   const f = furnizor();
   LS.set('furnizor', f);
-  $('cheie').value = $('tineMinte').checked ? (LS.get('cheie.' + f) || '') : '';
-  populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  if (CU_CHEIE(f)) {
+    $('cheie').value = $('tineMinte').checked ? (LS.get('cheie.' + f) || '') : '';
+    populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  }
   $('stareSet').textContent = '';
+  afiseazaStare();
+});
+$('marimeLocal').addEventListener('change', () => { LS.set('marimeLocal', marime()); detecteaza(); });
+$('descarcaLocal').addEventListener('click', async () => {
+  $('descarcaLocal').disabled = true;
+  $('stareSet').textContent = L('Descarc modelul… se face o singură dată; poate dura câteva minute.', 'Downloading the model… this happens once and can take a few minutes.');
+  try {
+    await AILocal.pregateste(marime(), progres);
+    $('stareSet').textContent = L('Modelul e descărcat și pregătit. De acum merge și fără internet.', 'The model is downloaded and ready. It now works offline too.');
+  } catch (e) { $('stareSet').textContent = e.message || String(e); }
+  finally { $('descarcaLocal').disabled = false; $('aiProgres').hidden = true; detecteaza(); }
+});
+$('stergeLocal').addEventListener('click', async () => {
+  try { await AILocal.sterge(marime()); $('stareSet').textContent = L('Modelul a fost șters de pe acest dispozitiv.', 'The model was removed from this device.'); }
+  catch (e) { $('stareSet').textContent = e.message || String(e); }
+  detecteaza();
 });
 for (const id of ['cheie', 'modelAI', 'tineMinte']) $(id).addEventListener('change', salveaza);
 
@@ -3077,9 +3482,29 @@ $('listaModele').addEventListener('click', async () => {
   } catch (e) { $('stareSet').textContent = e.message; }
 });
 
+async function rezolva() {
+  const f = furnizor();
+  if (CU_CHEIE(f) || f === 'chrome' || f === 'local') return f;
+  if (f === 'sabloane') return null;
+  if (!stare.verificat) await detecteaza();
+  if (stare.chrome === 'available') return 'chrome';
+  if (stare.local) return 'local';
+  return null;
+}
+function motiv() {
+  const f = furnizor();
+  if (f === 'sabloane') return L('Ai ales „Fără AI”. Pentru asta alege un AI în Asistent AI → Setări AI.', 'You chose “No AI”. For this, pick an AI in AI assistant → AI settings.');
+  if (CU_CHEIE(f)) return 'Pune cheia API și alege modelul în Asistent AI → Setări AI.';
+  return L('Nu e niciun AI gratuit pregătit pe acest dispozitiv. În Asistent AI → Setări AI poți descărca modelul din browser (o singură dată) sau pune o cheie API.', 'No free AI is ready on this device. In AI assistant → AI settings you can download the in-browser model (once) or enter an API key.');
+}
+
 async function intreabaAI(sistem0, mesaj, maxTok) {
   const sistem = sistem0 + (typeof I18n !== 'undefined' && I18n.limba() === 'en' ? '\nWrite every human-readable text (names, labels, explanations, comments, answers) in English.' : '');
-  const cheie = cere(), f = furnizor(), model = $('modelAI').value;
+  const f = await rezolva();
+  if (!f) throw new Error(motiv());
+  if (f === 'chrome') return AILocal.intreabaChrome(sistem, mesaj, progres);
+  if (f === 'local') return AILocal.intreabaLocal(marime(), sistem + (/JSON/.test(sistem0) ? '\nMaximum 80 de celule. Răspunde scurt.' : '\nRăspunde scurt.'), mesaj, maxTok, progres);
+  const cheie = cere(), model = $('modelAI').value;
   if (!model) throw new Error('Alege un model în Setări AI (apasă „Încarcă lista”).');
   if (f === 'anthropic') {
     const d = await apel('https://api.anthropic.com/v1/messages', {
@@ -3125,23 +3550,48 @@ function construiesteWorkbook(j) {
   return XLSX.read(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }), { type: 'array', cellFormula: true, sheetStubs: true });
 }
 
-$('genereaza').addEventListener('click', async () => {
+function deschideModel(j, actiune) {
+  const wb = construiesteWorkbook(j);
+  const nume = (j.titlu ? String(j.titlu) : 'model').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-') + '.xlsx';
+  window.ExcelCalc.incarca(wb, nume);
+  try { window.Istoric?.adauga({ nume, actiune, bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
+  location.hash = 'calcul';
+  $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
+}
+const listaSabloane = () => typeof Sabloane === 'undefined' ? '' : Sabloane.lista().map(x => x.titlu).join(', ');
+
+async function genereazaModel(cerere, doarSablon) {
+  $('genereaza').disabled = true; $('notaModel').textContent = '';
+  const f = furnizor(), s = typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
+  try {
+    const ai = doarSablon ? null : await rezolva();
+    // fara AI, sau in modul automat cand exista un model gata facut: modelul gata facut (instant, fara greseli de AI)
+    if (s && (doarSablon || !ai || f === 'auto' || f === 'sabloane')) {
+      deschideModel(s, 'Încărcat');
+      $('stareGen').textContent = L('Gata: model gata făcut, adaptat după cererea ta. E deschis la Calcul. ', 'Done: a ready-made model, adapted to your request. It is open under Calculate. ')
+        + (ai ? '' : L('Pentru alt fel de model, folosește un AI (Setări AI).', 'For other kinds of models, use an AI (AI settings).'));
+      return;
+    }
+    if (!ai) { $('stareGen').textContent = L(`Nu am un model gata făcut pentru asta. Modele gata făcute: ${listaSabloane()}. Pentru orice alt model, alege un AI în Setări AI (gratuit: modelul din browser).`, `There is no ready-made model for this. Ready-made models: ${listaSabloane()}. For any other model, pick an AI in AI settings (free: the in-browser model).`); return; }
+    $('stareGen').textContent = ai === 'local' || ai === 'chrome' ? L('AI-ul de pe dispozitivul tău construiește modelul… poate dura un minut.', 'The AI on your device is building the model… this can take a minute.') : 'AI-ul construiește modelul… durează de obicei 20–60 de secunde.';
+    let j;
+    try { j = extrageJSON(await intreabaAI(SYS_MODEL, cerere, 16000)); }
+    catch (e) {
+      if (ai === 'local' || ai === 'chrome') j = extrageJSON(await intreabaAI(SYS_MODEL, cerere + '\n\nRăspunde DOAR cu JSON valid, un model mic.', 6000));
+      else throw e;
+    }
+    deschideModel(j, 'Generat AI');
+    $('stareGen').textContent = 'Gata. Modelul e deschis la Calcul. Verifică-l la Formule înainte să te bazezi pe el.';
+  } catch (e) {
+    if (s) { deschideModel(s, 'Încărcat'); $('stareGen').textContent = L(`AI-ul nu a reușit (${e.message}). Am deschis în schimb modelul gata făcut „${s.titlu}”.`, `The AI did not succeed (${e.message}). I opened the ready-made model “${s.titlu}” instead.`); }
+    else $('stareGen').textContent = e.message;
+  } finally { $('genereaza').disabled = false; }
+}
+
+$('genereaza').addEventListener('click', () => {
   const cerere = $('cerere').value.trim();
   if (!cerere) { $('stareGen').textContent = 'Scrie ce model vrei.'; return; }
-  $('genereaza').disabled = true; $('notaModel').textContent = '';
-  $('stareGen').textContent = 'AI-ul construiește modelul… durează de obicei 20–60 de secunde.';
-  try {
-    const t = await intreabaAI(SYS_MODEL, cerere, 16000);
-    const j = extrageJSON(t);
-    const wb = construiesteWorkbook(j);
-    const nume = (j.titlu ? String(j.titlu) : 'model-ai').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-') + '.xlsx';
-    window.ExcelCalc.incarca(wb, nume);
-    try { window.Istoric?.adauga({ nume, actiune: 'Generat AI', bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
-    location.hash = 'calcul';
-    $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
-    $('stareGen').textContent = 'Gata. Modelul e deschis la Calcul. Verifică-l la Formule înainte să te bazezi pe el.';
-  } catch (e) { $('stareGen').textContent = e.message; }
-  finally { $('genereaza').disabled = false; }
+  genereazaModel(cerere, false);
 });
 
 $('intreaba').addEventListener('click', async () => {
@@ -3159,11 +3609,21 @@ $('intreaba').addEventListener('click', async () => {
   finally { $('intreaba').disabled = false; }
 });
 
-window.AI = { disponibil: () => !!$('cheie').value.trim() && !!$('modelAI').value, motiv: () => 'Pune cheia API și alege modelul în Asistent AI → Setări AI.', intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
-$('sugestii').innerHTML = SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('');
-$('sugestii').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('cerere').value = SUGESTII[b.dataset.i][1]; });
+window.AI = { disponibil: () => { const f = furnizor(); if (CU_CHEIE(f)) return !!$('cheie').value.trim() && !!$('modelAI').value; if (f === 'chrome') return stare.chrome !== 'unavailable'; if (f === 'local') return stare.webgpu; if (f === 'sabloane') return false; return stare.chrome === 'available' || stare.local; }, motiv, intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
+function deseneazaSugestii() {
+  $('sugestii').innerHTML = typeof Sabloane === 'undefined' ? SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('')
+    : Sabloane.lista().map(x => `<button data-s="${x.id}" title="${x.exemplu.replace(/"/g, '&quot;')}">${x.titlu}</button>`).join('');
+}
+deseneazaSugestii();
+addEventListener('excelcalc:limba', () => { deseneazaSugestii(); afiseazaStare(); });
+$('sugestii').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) { const x = Sabloane.lista().find(y => y.id === b.dataset.s); $('cerere').value = x.exemplu; genereazaModel(x.exemplu, true); }
+  else $('cerere').value = SUGESTII[b.dataset.i][1];
+});
 
 incarcaSetari();
+detecteaza();
 }
 
 </script>
@@ -4552,6 +5012,7 @@ aplica(t && t.sea ? t : { nume: 'Velvet', sea: '#2a0a40', sky: '#cfa8ff', pink: 
   document.querySelectorAll('[data-limba]').forEach(b => b.addEventListener('click', () => I18n.seteaza(b.dataset.limba)));
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(go, 0)); else setTimeout(go, 0); }
 </script>
+<div id="aiProgres" class="aiprog" hidden role="status"><span>Se pregătește modelul…</span><progress max="1" value="0"></progress></div>
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>

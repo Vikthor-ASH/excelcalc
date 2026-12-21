@@ -33,13 +33,50 @@ Bazează-te pe cifrele din model. Dacă o cifră sau o regulă nu e în model, s
 Pentru cote și reguli fiscale, amintește că trebuie verificate cu contabilul.`;
 
 function furnizor() { return $('furnizor').value; }
+const CU_CHEIE = f => f === 'anthropic' || f === 'openai';
+const L = (ro, en) => (typeof I18n !== 'undefined' && I18n.limba() === 'en') ? en : ro;
+
+// ce AI gratuit exista pe acest dispozitiv (se afla asincron, la pornire si dupa descarcari)
+const stare = { chrome: 'unavailable', webgpu: false, local: false, verificat: false };
+function marime() { return $('marimeLocal').value || 'mediu'; }
+async function detecteaza() {
+  if (typeof AILocal === 'undefined') { stare.verificat = true; return; }
+  stare.chrome = await AILocal.chromeStare();
+  stare.webgpu = await AILocal.webgpu();
+  stare.local = stare.webgpu && await AILocal.descarcat(marime());
+  stare.verificat = true;
+  afiseazaStare();
+}
+function afiseazaStare() {
+  const f = furnizor();
+  $('blocCheie').hidden = !CU_CHEIE(f);
+  $('blocLocal').hidden = !(f === 'local' || f === 'auto');
+  if (!stare.verificat) return;
+  const ch = { available: L('disponibil', 'available'), downloadable: L('disponibil după o descărcare făcută de Chrome', 'available after Chrome downloads it'), downloading: L('Chrome îl descarcă acum', 'Chrome is downloading it'), unavailable: L('nu există pe acest dispozitiv', 'not on this device') }[stare.chrome] || stare.chrome;
+  const loc = !stare.webgpu ? L('nu se poate rula aici (fără WebGPU)', 'cannot run here (no WebGPU)') : stare.local ? L('descărcat, gata de folosit', 'downloaded, ready') : L('nedescărcat', 'not downloaded');
+  const folosit = f === 'auto' ? (stare.chrome === 'available' ? L('AI-ul din Chrome', 'Chrome’s AI') : stare.local ? L('modelul din browser', 'the in-browser model') : L('modelele gata făcute (fără AI)', 'ready-made models (no AI)')) : null;
+  $('detectie').innerHTML = `<div>${L('AI-ul din Chrome', 'Chrome’s built-in AI')}: <b>${ch}</b></div><div>${L('Modelul din browser', 'In-browser model')}: <b>${loc}</b></div>`
+    + (folosit ? `<div>${L('Acum se folosește', 'Currently using')}: <b>${folosit}</b></div>` : '');
+  $('descarcaLocal').hidden = !stare.webgpu || stare.local;
+  $('stergeLocal').hidden = !stare.local;
+}
+function progres(p, text) {
+  const b = $('aiProgres');
+  b.hidden = p >= 1 && !/fetch|load|desc/i.test(text || '') ? true : false;
+  b.querySelector('progress').value = Math.max(0, Math.min(1, p || 0));
+  b.querySelector('span').textContent = (text || L('Se pregătește modelul…', 'Preparing the model…')).slice(0, 140);
+  if (p >= 1) setTimeout(() => { b.hidden = true; }, 1200);
+}
 
 function incarcaSetari() {
-  const f = LS.get('furnizor') || 'anthropic';
+  const salvat = LS.get('furnizor');
+  const f = salvat && (!CU_CHEIE(salvat) || LS.get('tineMinte') === '1') ? salvat : 'auto';
+  $('marimeLocal').value = LS.get('marimeLocal') || 'mediu';
   $('furnizor').value = f;
   $('tineMinte').checked = LS.get('tineMinte') === '1';
   $('cheie').value = $('tineMinte').checked ? (LS.get('cheie.' + f) || '') : '';
-  populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  if (CU_CHEIE(f)) populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  afiseazaStare();
 }
 
 function populeazaModele(lista, ales) {
@@ -63,9 +100,27 @@ function salveaza() {
 $('furnizor').addEventListener('change', () => {
   const f = furnizor();
   LS.set('furnizor', f);
-  $('cheie').value = $('tineMinte').checked ? (LS.get('cheie.' + f) || '') : '';
-  populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  if (CU_CHEIE(f)) {
+    $('cheie').value = $('tineMinte').checked ? (LS.get('cheie.' + f) || '') : '';
+    populeazaModele(JSON.parse(LS.get('modele.' + f) || '[]'), LS.get('model.' + f) || IMPLICIT[f]);
+  }
   $('stareSet').textContent = '';
+  afiseazaStare();
+});
+$('marimeLocal').addEventListener('change', () => { LS.set('marimeLocal', marime()); detecteaza(); });
+$('descarcaLocal').addEventListener('click', async () => {
+  $('descarcaLocal').disabled = true;
+  $('stareSet').textContent = L('Descarc modelul… se face o singură dată; poate dura câteva minute.', 'Downloading the model… this happens once and can take a few minutes.');
+  try {
+    await AILocal.pregateste(marime(), progres);
+    $('stareSet').textContent = L('Modelul e descărcat și pregătit. De acum merge și fără internet.', 'The model is downloaded and ready. It now works offline too.');
+  } catch (e) { $('stareSet').textContent = e.message || String(e); }
+  finally { $('descarcaLocal').disabled = false; $('aiProgres').hidden = true; detecteaza(); }
+});
+$('stergeLocal').addEventListener('click', async () => {
+  try { await AILocal.sterge(marime()); $('stareSet').textContent = L('Modelul a fost șters de pe acest dispozitiv.', 'The model was removed from this device.'); }
+  catch (e) { $('stareSet').textContent = e.message || String(e); }
+  detecteaza();
 });
 for (const id of ['cheie', 'modelAI', 'tineMinte']) $(id).addEventListener('change', salveaza);
 
@@ -107,9 +162,29 @@ $('listaModele').addEventListener('click', async () => {
   } catch (e) { $('stareSet').textContent = e.message; }
 });
 
+async function rezolva() {
+  const f = furnizor();
+  if (CU_CHEIE(f) || f === 'chrome' || f === 'local') return f;
+  if (f === 'sabloane') return null;
+  if (!stare.verificat) await detecteaza();
+  if (stare.chrome === 'available') return 'chrome';
+  if (stare.local) return 'local';
+  return null;
+}
+function motiv() {
+  const f = furnizor();
+  if (f === 'sabloane') return L('Ai ales „Fără AI”. Pentru asta alege un AI în Asistent AI → Setări AI.', 'You chose “No AI”. For this, pick an AI in AI assistant → AI settings.');
+  if (CU_CHEIE(f)) return 'Pune cheia API și alege modelul în Asistent AI → Setări AI.';
+  return L('Nu e niciun AI gratuit pregătit pe acest dispozitiv. În Asistent AI → Setări AI poți descărca modelul din browser (o singură dată) sau pune o cheie API.', 'No free AI is ready on this device. In AI assistant → AI settings you can download the in-browser model (once) or enter an API key.');
+}
+
 async function intreabaAI(sistem0, mesaj, maxTok) {
   const sistem = sistem0 + (typeof I18n !== 'undefined' && I18n.limba() === 'en' ? '\nWrite every human-readable text (names, labels, explanations, comments, answers) in English.' : '');
-  const cheie = cere(), f = furnizor(), model = $('modelAI').value;
+  const f = await rezolva();
+  if (!f) throw new Error(motiv());
+  if (f === 'chrome') return AILocal.intreabaChrome(sistem, mesaj, progres);
+  if (f === 'local') return AILocal.intreabaLocal(marime(), sistem + (/JSON/.test(sistem0) ? '\nMaximum 80 de celule. Răspunde scurt.' : '\nRăspunde scurt.'), mesaj, maxTok, progres);
+  const cheie = cere(), model = $('modelAI').value;
   if (!model) throw new Error('Alege un model în Setări AI (apasă „Încarcă lista”).');
   if (f === 'anthropic') {
     const d = await apel('https://api.anthropic.com/v1/messages', {
@@ -155,23 +230,48 @@ function construiesteWorkbook(j) {
   return XLSX.read(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }), { type: 'array', cellFormula: true, sheetStubs: true });
 }
 
-$('genereaza').addEventListener('click', async () => {
+function deschideModel(j, actiune) {
+  const wb = construiesteWorkbook(j);
+  const nume = (j.titlu ? String(j.titlu) : 'model').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-') + '.xlsx';
+  window.ExcelCalc.incarca(wb, nume);
+  try { window.Istoric?.adauga({ nume, actiune, bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
+  location.hash = 'calcul';
+  $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
+}
+const listaSabloane = () => typeof Sabloane === 'undefined' ? '' : Sabloane.lista().map(x => x.titlu).join(', ');
+
+async function genereazaModel(cerere, doarSablon) {
+  $('genereaza').disabled = true; $('notaModel').textContent = '';
+  const f = furnizor(), s = typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
+  try {
+    const ai = doarSablon ? null : await rezolva();
+    // fara AI, sau in modul automat cand exista un model gata facut: modelul gata facut (instant, fara greseli de AI)
+    if (s && (doarSablon || !ai || f === 'auto' || f === 'sabloane')) {
+      deschideModel(s, 'Încărcat');
+      $('stareGen').textContent = L('Gata: model gata făcut, adaptat după cererea ta. E deschis la Calcul. ', 'Done: a ready-made model, adapted to your request. It is open under Calculate. ')
+        + (ai ? '' : L('Pentru alt fel de model, folosește un AI (Setări AI).', 'For other kinds of models, use an AI (AI settings).'));
+      return;
+    }
+    if (!ai) { $('stareGen').textContent = L(`Nu am un model gata făcut pentru asta. Modele gata făcute: ${listaSabloane()}. Pentru orice alt model, alege un AI în Setări AI (gratuit: modelul din browser).`, `There is no ready-made model for this. Ready-made models: ${listaSabloane()}. For any other model, pick an AI in AI settings (free: the in-browser model).`); return; }
+    $('stareGen').textContent = ai === 'local' || ai === 'chrome' ? L('AI-ul de pe dispozitivul tău construiește modelul… poate dura un minut.', 'The AI on your device is building the model… this can take a minute.') : 'AI-ul construiește modelul… durează de obicei 20–60 de secunde.';
+    let j;
+    try { j = extrageJSON(await intreabaAI(SYS_MODEL, cerere, 16000)); }
+    catch (e) {
+      if (ai === 'local' || ai === 'chrome') j = extrageJSON(await intreabaAI(SYS_MODEL, cerere + '\n\nRăspunde DOAR cu JSON valid, un model mic.', 6000));
+      else throw e;
+    }
+    deschideModel(j, 'Generat AI');
+    $('stareGen').textContent = 'Gata. Modelul e deschis la Calcul. Verifică-l la Formule înainte să te bazezi pe el.';
+  } catch (e) {
+    if (s) { deschideModel(s, 'Încărcat'); $('stareGen').textContent = L(`AI-ul nu a reușit (${e.message}). Am deschis în schimb modelul gata făcut „${s.titlu}”.`, `The AI did not succeed (${e.message}). I opened the ready-made model “${s.titlu}” instead.`); }
+    else $('stareGen').textContent = e.message;
+  } finally { $('genereaza').disabled = false; }
+}
+
+$('genereaza').addEventListener('click', () => {
   const cerere = $('cerere').value.trim();
   if (!cerere) { $('stareGen').textContent = 'Scrie ce model vrei.'; return; }
-  $('genereaza').disabled = true; $('notaModel').textContent = '';
-  $('stareGen').textContent = 'AI-ul construiește modelul… durează de obicei 20–60 de secunde.';
-  try {
-    const t = await intreabaAI(SYS_MODEL, cerere, 16000);
-    const j = extrageJSON(t);
-    const wb = construiesteWorkbook(j);
-    const nume = (j.titlu ? String(j.titlu) : 'model-ai').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-') + '.xlsx';
-    window.ExcelCalc.incarca(wb, nume);
-    try { window.Istoric?.adauga({ nume, actiune: 'Generat AI', bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
-    location.hash = 'calcul';
-    $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
-    $('stareGen').textContent = 'Gata. Modelul e deschis la Calcul. Verifică-l la Formule înainte să te bazezi pe el.';
-  } catch (e) { $('stareGen').textContent = e.message; }
-  finally { $('genereaza').disabled = false; }
+  genereazaModel(cerere, false);
 });
 
 $('intreaba').addEventListener('click', async () => {
@@ -189,9 +289,19 @@ $('intreaba').addEventListener('click', async () => {
   finally { $('intreaba').disabled = false; }
 });
 
-window.AI = { disponibil: () => !!$('cheie').value.trim() && !!$('modelAI').value, motiv: () => 'Pune cheia API și alege modelul în Asistent AI → Setări AI.', intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
-$('sugestii').innerHTML = SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('');
-$('sugestii').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('cerere').value = SUGESTII[b.dataset.i][1]; });
+window.AI = { disponibil: () => { const f = furnizor(); if (CU_CHEIE(f)) return !!$('cheie').value.trim() && !!$('modelAI').value; if (f === 'chrome') return stare.chrome !== 'unavailable'; if (f === 'local') return stare.webgpu; if (f === 'sabloane') return false; return stare.chrome === 'available' || stare.local; }, motiv, intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
+function deseneazaSugestii() {
+  $('sugestii').innerHTML = typeof Sabloane === 'undefined' ? SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('')
+    : Sabloane.lista().map(x => `<button data-s="${x.id}" title="${x.exemplu.replace(/"/g, '&quot;')}">${x.titlu}</button>`).join('');
+}
+deseneazaSugestii();
+addEventListener('excelcalc:limba', () => { deseneazaSugestii(); afiseazaStare(); });
+$('sugestii').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) { const x = Sabloane.lista().find(y => y.id === b.dataset.s); $('cerere').value = x.exemplu; genereazaModel(x.exemplu, true); }
+  else $('cerere').value = SUGESTII[b.dataset.i][1];
+});
 
 incarcaSetari();
+detecteaza();
 }
