@@ -1,5 +1,21 @@
 [
  {
+  "versiune": "1.5.1",
+  "data": "2026-12-21 15:15",
+  "schimbari": [
+   "Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.",
+   "Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.",
+   "Mesaj „Se calculează raportul…” cât durează calculul.",
+   "Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista."
+  ],
+  "en": [
+   "Much faster reports on many rows: rules over whole columns (e.g. SUM({Amount}) for shares) are calculated only once. 30 files × 1,000 rows: about 5 seconds instead of several minutes.",
+   "No more 40,000-row limit in the calculation engine: tested with 100 files and 100,000 rows.",
+   "A “Calculating the report…” message while it works.",
+   "With many files open: a “Close the others” button, the active tab stays in view, and the report header shows “+ N more files” instead of the whole list."
+  ]
+ },
+ {
   "versiune": "1.5.0",
   "data": "2026-12-21 15:05",
   "schimbari": [

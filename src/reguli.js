@@ -33,10 +33,23 @@ const Reguli = (() => {
       return typeof v === 'string' && /^[=+\-@']/.test(v) ? "'" + v : v;
     }));
     const erori = [];
+    // functiile pe coloane intregi (SUM({Valoare}), MAX({X})...) se calculeaza o singura data, in celule ajutatoare
+    // sub date, nu pe fiecare rand: altfel timpul creste cu patratul numarului de randuri
+    const ajut = [];
+    const scoateTotaluri = f => {
+      let g = String(f || ''), m;
+      const re = /\b([A-Za-z][A-Za-z0-9.]*)\(([^()\[\]"]*\{[^}]+\}[^()\[\]"]*)\)/;
+      while ((m = re.exec(g))) { ajut.push({ expr: m[0], celula: null }); g = g.slice(0, m.index) + `§${ajut.length - 1}§` + g.slice(m.index + m[0].length); }
+      return g;
+    };
     formule.forEach((fr, j) => {
+      const k0 = ajut.length, fr2 = scoateTotaluri(fr.formula);
+      try {
+        for (let k = k0; k < ajut.length; k++) { ajut[k].celula = `$A$${n + 1 + k}`; ajut[k].f = traduce(ajut[k].expr.replace(/§(\d+)§/g, (_, x) => ajut[x].celula), index, n, 0, afis); }
+      } catch (e) { erori.push({ regula: fr.nume, mesaj: e.message }); for (let i = 0; i < n; i++) date[i][c0 + j] = null; if (fr.nume) { index.set(norm(fr.nume), c0 + j); afis.push(fr.nume); } return; }
       for (let i = 0; i < n; i++) {
         let f;
-        try { f = traduce(fr.formula, index, n, i, afis); }
+        try { f = traduce(fr2, index, n, i, afis).replace(/§(\d+)§/g, (_, x) => ajut[x].celula); }
         catch (e) { erori.push({ regula: fr.nume, mesaj: e.message }); f = null; }
         date[i][c0 + j] = f;
         if (f === null) { for (let k = i + 1; k < n; k++) date[k][c0 + j] = null; break; }
@@ -44,8 +57,10 @@ const Reguli = (() => {
       if (fr.nume) { index.set(norm(fr.nume), c0 + j); afis.push(fr.nume); }
     });
     if (!n) return { valori: [], erori };
-    const hf = HF.HyperFormula.buildFromArray(date, { licenseKey: 'gpl-v3' });
-    const valori = hf.getSheetValues(0);
+    for (const a of ajut) { const r = new Array(c0 + formule.length).fill(null); r[0] = a.f; date.push(r); }
+    const hf = HF.HyperFormula.buildFromArray(date, { licenseKey: 'gpl-v3', maxRows: 1048576, maxColumns: 16384 });
+    const valori = hf.getSheetValues(0).slice(0, n);
+    while (valori.length < n) valori.push([]);
     hf.destroy();
     formule.forEach((fr, j) => {
       const e = valori.find(r => eroare(r[c0 + j]));

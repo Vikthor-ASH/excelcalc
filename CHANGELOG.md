@@ -1,5 +1,12 @@
 # Istoricul versiunilor
 
+## 1.5.1 · 21.12.2026, 15:15
+
+- Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.
+- Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.
+- Mesaj „Se calculează raportul…” cât durează calculul.
+- Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.
+
 ## 1.5.0 · 21.12.2026, 15:05
 
 - Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.

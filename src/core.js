@@ -1,6 +1,6 @@
 // Motorul: citeste un workbook SheetJS in HyperFormula, gaseste intrarile/iesirile, recalculeaza.
 function construiesteModel(XLSX, HF, wb) {
-  const hf = HF.HyperFormula.buildEmpty({ licenseKey: 'gpl-v3' });
+  const hf = HF.HyperFormula.buildEmpty({ licenseKey: 'gpl-v3', maxRows: 1048576, maxColumns: 16384 });
   const foi = wb.SheetNames;
   const celule = {};          // "Foaie!A1" -> {foaie, r, c, f, v}
   const continut = {};

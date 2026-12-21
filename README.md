@@ -17,14 +17,12 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.5.0**, actualizată la 21.12.2026, 15:05.
+**Versiunea curentă: 1.5.1**, actualizată la 21.12.2026, 15:15.
 
-- Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.
-- Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.
-- Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).
-- Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).
-- Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.
-- Asistentul înțelege „month from Date” și când coloana Month există deja.
+- Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.
+- Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.
+- Mesaj „Se calculează raportul…” cât durează calculul.
+- Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->

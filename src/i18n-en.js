@@ -1,5 +1,7 @@
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  'Închide celelalte': 'Close the others', 'Păstrează doar fișierul activ': 'Keep only the active file',
+  'Se calculează raportul…': 'Calculating the report…',
   '=ROUND(D6*CotaTVA,2)': '=ROUND(D6*VatRate,2)', 'ROUND([Valoare]*0.21,2)': 'ROUND([Amount]*0.21,2)', 'LEFT([Cont],1)="6"': 'LEFT([Account],1)="6"', '[Valoare]/SUM({Valoare})': '[Amount]/SUM({Amount})',
   // meniu, antet
   'Calcul': 'Calculate', 'Rapoarte': 'Reports', 'Fișiere': 'Files', 'Asistent AI': 'AI assistant', 'Ghid': 'Guide', 'Despre': 'About',
@@ -260,7 +262,7 @@ window.I18N_EN_TIPARE = [
   [/^Convertit în (.+?): (.+)$/, (m, f, x) => `Converted to ${_tr(f)}: ${x}`],
   [/^Am făcut câte un raport pentru (\d+) fișiere, într-un singur Excel cu o foaie pentru fiecare\.$/, 'Made one report for each of $1 files, in a single Excel file with one sheet each.'],
   [/^Gata: (\d+) (?:regulă|reguli)\. Verifică-le, apoi apasă „Generează raportul”\.$/, (m, n) => `Done: ${n} rule${n === '1' ? '' : 's'}. Check them, then click “Generate report”.`],
-  [/^Generat la (.+?) din (.+), (?:foaia|foile) (.+)$/, 'Generated on $1 from $2, sheet $3'],
+  [/^Generat la (.+?) din (.+), (?:foaia|foile) (.+)$/, (m, a, b, c) => `Generated on ${a} from ${b.replace(/ \+ încă (\d+) fișiere$/, ' + $1 more files')}, sheet ${c}`],
   [/^(Suma|Număr|Media|Minim|Maxim) (.+) pe (.+)$/, (m, a, b, c) => `${_ag(a + ' ' + b)} by ${c}`],
   [/^(Suma|Număr|Media|Minim|Maxim) (.+)$/, m => _ag(m)],
   [/^Grupare după (.+)$/, (m, x) => `Grouped by ${x.replace(/, apoi /g, ', then ')}`],

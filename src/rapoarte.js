@@ -152,7 +152,7 @@ function genereaza() {
   let out;
   try { out = Reguli.grupeaza(res.antete, res.randuri, { ...cfg, grupare: cfg.grupare.filter(Boolean) }); }
   catch (e) { stare(e.message); return; }
-  ultim = { s, res, out, cand: new Date(), fisier: s.combinat ? s.parti.filter(p => p.inclus).map(p => p.nume).join(', ') : window.ExcelCalc.numeFisier(), foaie: s.combinat ? s.parti.filter(p => p.inclus).map(p => p.foaie).filter((v, i, a) => a.indexOf(v) === i).join(', ') : cfg.foaie };
+  ultim = { s, res, out, cand: new Date(), fisier: s.combinat ? (n => n.length > 4 ? `${n.slice(0, 3).join(', ')} + încă ${n.length - 3} fișiere` : n.join(', '))(s.parti.filter(p => p.inclus).map(p => p.nume)) : window.ExcelCalc.numeFisier(), foaie: s.combinat ? s.parti.filter(p => p.inclus).map(p => p.foaie).filter((v, i, a) => a.indexOf(v) === i).join(', ') : cfg.foaie };
   comentariu = '';
   $('rRaport').innerHTML = continutRaport(ultim);
   $('rRaportCard').hidden = false;
@@ -183,7 +183,11 @@ function continutRaport(u, cuComentariu) {
   </div>`;
 }
 
-$('rGen').addEventListener('click', genereaza);
+$('rGen').addEventListener('click', () => {
+  stare('Se calculează raportul…'); $('rGen').disabled = true;
+  // lasa pagina sa afiseze mesajul inainte de calculul lung
+  setTimeout(() => { try { genereaza(); } finally { $('rGen').disabled = false; } }, 30);
+});
 
 // ---------- asistentul: din cuvinte sau formula lipita -> reguli verificate ----------
 let propuneri = null;

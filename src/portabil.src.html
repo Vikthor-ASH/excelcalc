@@ -635,7 +635,9 @@ addEventListener('hashchange', ruta);
 let deschise = [], activ = -1, origIn = {};
 function deseneazaTaburi() {
   $('tabs').hidden = deschise.length < 2;
-  $('tabs').innerHTML = deschise.map((d, i) => `<span class="ft${i === activ ? ' on' : ''}"><button data-i="${i}" title="${esc(d.nume)}"${i === activ ? ' aria-current="true"' : ''}>${esc(d.nume)}</button><button class="x" data-x="${i}" aria-label="Închide ${esc(d.nume)}">×</button></span>`).join('');
+  $('tabs').innerHTML = deschise.map((d, i) => `<span class="ft${i === activ ? ' on' : ''}"><button data-i="${i}" title="${esc(d.nume)}"${i === activ ? ' aria-current="true"' : ''}>${esc(d.nume)}</button><button class="x" data-x="${i}" aria-label="Închide ${esc(d.nume)}">×</button></span>`).join('')
+    + (deschise.length > 2 ? '<span class="ft"><button data-toate="1" title="Păstrează doar fișierul activ">Închide celelalte</button></span>' : '');
+  const on = $('tabs').querySelector('.ft.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 function activeaza(i) {
   if (i < 0 || i >= deschise.length) { activ = -1; model = null; numeFis = ''; $('numeFisier').textContent = ''; deseneazaTaburi(); ruta(); return; }
@@ -664,6 +666,7 @@ function incarca(buf, nume) {
 }
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.toate) { deschise.splice(0, deschise.length, deschise[activ]); activeaza(0); return; }
   if (b.dataset.x !== undefined) {
     const i = Number(b.dataset.x); deschise.splice(i, 1);
     activeaza(Math.min(i === activ ? i : (i < activ ? activ - 1 : activ), deschise.length - 1));
