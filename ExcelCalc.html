@@ -1938,7 +1938,10 @@ const I18n = (() => {
     return null;
   }
   function tradEl(el) {
-    if (el.nodeType !== 1 || exclus(el)) return;
+    if (el.nodeType !== 1) return;
+    // in campurile de text se traduce doar indiciul (placeholder), nu ce a scris utilizatorul
+    if (el.tagName === 'TEXTAREA' && !(el.closest('[translate]') && el.closest('[translate]').getAttribute('translate') === 'no')) { atrib(el); return; }
+    if (exclus(el)) return;
     if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.setAttribute('value', el.textContent);
     if (el.children.length && doarInline(el) && el.tagName !== 'OPTION' && el.tagName !== 'NAV' && !el.querySelector('a[data-v]')) {
       const k = norm(el.innerHTML);
