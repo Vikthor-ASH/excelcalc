@@ -161,6 +161,7 @@ async function descarcaFisier(nume, bytes, mime) {
     qr = base64.b64encode(open(os.path.join(SRC, 'icons', 'qr.png'), 'rb').read()).decode()
     h = h.replace('src="icons/qr.png"', f'src="data:image/png;base64,{qr}"')
     h = h.replace('<meta name="x-search"', '<meta name="claude:search"')
+    h = h.replace('\ufffd', '\\ufffd')  # caractere de inlocuire din tabelele SheetJS, scrise ca escape JS
     os.makedirs(os.path.join(ROOT, 'dist-claude'), exist_ok=True)
     with open(os.path.join(ROOT, 'dist-claude', 'index.html'), 'w', encoding='utf-8') as f:
         f.write(h)
