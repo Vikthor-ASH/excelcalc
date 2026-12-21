@@ -1,5 +1,14 @@
 # Istoricul versiunilor
 
+## 1.5.0 · 21.12.2026, 15:05
+
+- Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.
+- Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.
+- Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).
+- Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).
+- Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.
+- Asistentul înțelege „month from Date” și când coloana Month există deja.
+
 ## 1.4.0 · 21.12.2026, 14:45
 
 - Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).

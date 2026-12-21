@@ -1,5 +1,25 @@
 [
  {
+  "versiune": "1.5.0",
+  "data": "2026-12-21 15:05",
+  "schimbari": [
+   "Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.",
+   "Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.",
+   "Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).",
+   "Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).",
+   "Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.",
+   "Asistentul înțelege „month from Date” și când coloana Month există deja."
+  ],
+  "en": [
+   "The PDF tutorial was redone, in Romanian and in English, with new screenshots in the purple theme and a new page: “What you can ask the assistant”.",
+   "The example files now exist in both languages (Exemple/ and Examples/). The guide and “Try it now” use the ones in the chosen language.",
+   "Numbers and dates are shown by language (1.046,88 in Romanian, 1,046.88 in English).",
+   "Rules in Excel can also be written with English words (Calc, Filter, Group by, Totals, Sum, Count).",
+   "The offline package has both tutorials, both example sets, CITESTE-MA.txt and README.txt.",
+   "The assistant understands “month from Date” even when a Month column already exists."
+  ]
+ },
+ {
   "versiune": "1.4.0",
   "data": "2026-12-21 14:45",
   "schimbari": [

@@ -2,7 +2,7 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 });
+const nf = { format: x => new Intl.NumberFormat(window.LOC ? LOC() : 'ro-RO', { maximumFractionDigits: 2 }).format(x) };
 const fmt = v => typeof v === 'number' ? nf.format(v) : (v ?? '');
 const F = Reguli.FUNCTII;
 const CHEIE = 'excelcalc.raport';
@@ -31,7 +31,8 @@ function sursa() {
   const deschise = E.deschise ? E.deschise() : [];
   if (cfg.combina && deschise.length > 1) {
     cfg.selectie = cfg.selectie || {};
-    const antete = ['Fișier'], idx = new Map([[Reguli.norm('Fișier'), 0]]), randuri = [], parti = [];
+    const CF = typeof I18n !== 'undefined' && I18n.limba() === 'en' ? 'File' : 'Fișier';
+    const antete = [CF], idx = new Map([[Reguli.norm(CF), 0]]), randuri = [], parti = [];
     for (const d of deschise) {
       const sel = cfg.selectie[d.nume] || (cfg.selectie[d.nume] = { inclus: true, foaie: '' });
       const foaie = d.model.foi.includes(sel.foaie) ? sel.foaie : (d.model.foi.find(f => Reguli.norm(f) === Reguli.norm(cfg.foaie)) || d.model.foi[0]);
@@ -168,7 +169,7 @@ function continutRaport(u, cuComentariu) {
   const bare = out.grafic.slice(0, 12);
   return `<div class="rp">
     <h2 class="rp-t">${esc(cfg.titlu || 'Raport')}</h2>
-    <p class="rp-m">Generat la ${esc(u.cand.toLocaleString('ro-RO'))} din ${esc(u.fisier)}, ${u.s.combinat ? 'foile' : 'foaia'} ${esc(u.foaie)}</p>
+    <p class="rp-m">Generat la ${esc(u.cand.toLocaleString(window.LOC ? LOC() : 'ro-RO'))} din ${esc(u.fisier)}, ${u.s.combinat ? 'foile' : 'foaia'} ${esc(u.foaie)}</p>
     <div class="rp-k">${kpi.slice(0, 6).map(([e, v]) => `<div><span>${esc(e)}</span><b>${esc(fmt(v))}</b></div>`).join('')}</div>
     ${res.erori.length ? `<div class="alerta"><b>Probleme la reguli:</b><ul>${res.erori.map(e => `<li><b>${esc(e.regula)}</b>: ${esc(e.mesaj)}</li>`).join('')}</ul></div>` : ''}
     ${cuComentariu && comentariu ? `<div class="rp-c"><h3>Comentariu</h3><p>${esc(comentariu)}</p></div>` : ''}
@@ -300,7 +301,7 @@ $('rFiecare').addEventListener('click', async () => {
   const lista = window.ExcelCalc.deschise ? window.ExcelCalc.deschise() : [];
   if (lista.length < 2) { stare('Deschide cel puțin două fișiere.'); return; }
   const reguli = cfg.reguli.filter(r => String(r.formula || '').trim());
-  const wb = XLSX.utils.book_new(), sumar = [['Fișier', 'Foaia', 'Rânduri', 'După reguli', 'Probleme']], nume = new Set();
+  const wb = XLSX.utils.book_new(), sumar = [typeof I18n !== 'undefined' && I18n.limba() === 'en' ? ['File', 'Sheet', 'Rows', 'After rules', 'Problems'] : ['Fișier', 'Foaia', 'Rânduri', 'După reguli', 'Probleme']], nume = new Set();
   let n = 0;
   for (const d of lista) {
     const sel = (cfg.selectie || {})[d.nume];
@@ -335,7 +336,7 @@ $('rXls').addEventListener('click', async () => {
   if (!ultim) return;
   const { res, out, s } = ultim;
   const wb = XLSX.utils.book_new();
-  const r = [[cfg.titlu || 'Raport'], [`Generat la ${ultim.cand.toLocaleString('ro-RO')} din ${ultim.fisier}, foaia ${ultim.foaie}`], [], out.coloane, ...out.linii.map(l => l.celule)];
+  const r = [[cfg.titlu || 'Raport'], [`Generat la ${ultim.cand.toLocaleString(window.LOC ? LOC() : 'ro-RO')} din ${ultim.fisier}, foaia ${ultim.foaie}`], [], out.coloane, ...out.linii.map(l => l.celule)];
   if (comentariu) r.push([], ['Comentariu'], [comentariu]);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(r), 'Raport');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([res.antete, ...res.randuri]), 'Date prelucrate');
@@ -471,19 +472,20 @@ $('rExport').addEventListener('click', async () => {
 });
 function reguliDinExcel(bytes) {
   const wb = XLSX.read(bytes, { type: 'array' });
-  const nume = wb.SheetNames.find(n => Reguli.norm(n) === 'reguli') || wb.SheetNames[0];
+  const nume = wb.SheetNames.find(n => ['reguli', 'rules'].includes(Reguli.norm(n))) || wb.SheetNames[0];
   const rows = XLSX.utils.sheet_to_json(wb.Sheets[nume], { header: 1, defval: '' });
   const o = { reguli: [], grupare: [], agregari: [], sortare: {}, top: 0 };
-  const fnDin = et => Object.keys(F).find(k => Reguli.norm(et).startsWith(Reguli.norm(F[k]) + ' '));
+  const FEN = { suma: ['sum', 'total'], numar: ['count', 'number'], medie: ['average', 'avg', 'mean'], min: ['min', 'minimum'], max: ['max', 'maximum'] };
+  const fnDin = et => { const n = Reguli.norm(et); for (const k of Object.keys(F)) for (const w of [F[k], ...FEN[k]]) if (n.startsWith(Reguli.norm(w) + ' ')) return { k, l: n.indexOf(' ') }; return null; };
   for (const r of rows) {
     const t = Reguli.norm(r[0]);
-    if (['calcul', 'coloana calculata', 'formula', 'coloana'].includes(t) && String(r[2]).trim()) o.reguli.push({ tip: 'calcul', nume: String(r[1]), formula: String(r[2]) });
-    else if (t === 'filtru' && String(r[2]).trim()) o.reguli.push({ tip: 'filtru', nume: String(r[1]), formula: String(r[2]) });
-    else if (t === 'grupare') o.grupare = r.slice(1, 3).map(String).filter(Boolean);
-    else if (t === 'totaluri') o.agregari = r.slice(1).map(String).filter(Boolean).map(et => { const k = fnDin(et); return k ? { functie: k, coloana: et.slice(F[k].length).trim() } : { functie: 'suma', coloana: et }; });
-    else if (t === 'sortare') o.sortare = { coloana: String(r[1] || ''), directie: /^desc/i.test(Reguli.norm(r[2])) ? 'desc' : 'asc' };
-    else if (t === 'titlu') o.titlu = String(r[1] || '');
-    else if (t === 'doar primele' || t === 'top') o.top = Number(r[1]) || 0;
+    if (['calcul', 'coloana calculata', 'formula', 'coloana', 'calc', 'calculation', 'column', 'calculated column'].includes(t) && String(r[2]).trim()) o.reguli.push({ tip: 'calcul', nume: String(r[1]), formula: String(r[2]) });
+    else if ((t === 'filtru' || t === 'filter') && String(r[2]).trim()) o.reguli.push({ tip: 'filtru', nume: String(r[1]), formula: String(r[2]) });
+    else if (['grupare', 'group by', 'group', 'grouping'].includes(t)) o.grupare = r.slice(1, 3).map(String).filter(Boolean);
+    else if (t === 'totaluri' || t === 'totals') o.agregari = r.slice(1).map(String).filter(Boolean).map(et => { const f = fnDin(et); return f ? { functie: f.k, coloana: et.trim().slice(f.l).trim() } : { functie: 'suma', coloana: et }; });
+    else if (t === 'sortare' || t === 'sort' || t === 'sort by') o.sortare = { coloana: String(r[1] || ''), directie: /^desc/i.test(Reguli.norm(r[2])) ? 'desc' : 'asc' };
+    else if (t === 'titlu' || t === 'title') o.titlu = String(r[1] || '');
+    else if (['doar primele', 'top', 'only first', 'first'].includes(t)) o.top = Number(r[1]) || 0;
   }
   if (!o.reguli.length && !o.grupare.length && !o.agregari.length) throw new Error('Fișierul nu conține reguli ExcelCalc. Folosește modelul „Descarcă regulile (Excel)” ca exemplu.');
   return o;

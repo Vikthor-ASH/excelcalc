@@ -16,6 +16,7 @@ import datetime, hashlib, html as H, json, os, re, shutil, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 PDF = 'Tutorial ExcelCalc.pdf'
+PDF_EN = 'ExcelCalc Tutorial EN.pdf'
 
 
 def citeste(p):
@@ -69,9 +70,11 @@ def main():
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(pwa(single))
 
-    for d in ('Exemple', 'icons'):
+    for d in ('Exemple', 'Examples', 'icons'):
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
-    shutil.copytree(os.path.join(SRC, 'exemple'), os.path.join(ROOT, 'Exemple'))
+    shutil.copytree(os.path.join(SRC, 'exemple', 'ro'), os.path.join(ROOT, 'Exemple'))
+    shutil.copytree(os.path.join(SRC, 'exemple', 'en'), os.path.join(ROOT, 'Examples'))
+    shutil.copy(os.path.join(SRC, 'tutorial', PDF_EN), os.path.join(ROOT, PDF_EN))
     shutil.copytree(os.path.join(SRC, 'icons'), os.path.join(ROOT, 'icons'))
     shutil.copy(os.path.join(SRC, 'tutorial', PDF), os.path.join(ROOT, PDF))
 
@@ -90,13 +93,17 @@ def main():
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         zf.write(os.path.join(ROOT, 'ExcelCalc.html'), 'ExcelCalc/ExcelCalc.html')
         zf.write(os.path.join(ROOT, PDF), 'ExcelCalc/' + PDF)
+        zf.write(os.path.join(ROOT, PDF_EN), 'ExcelCalc/' + PDF_EN)
         zf.write(os.path.join(SRC, 'CITESTE-MA.txt'), 'ExcelCalc/CITESTE-MA.txt')
-        for e in sorted(os.listdir(os.path.join(ROOT, 'Exemple'))):
-            zf.write(os.path.join(ROOT, 'Exemple', e), 'ExcelCalc/Exemple/' + e)
+        zf.write(os.path.join(SRC, 'README.txt'), 'ExcelCalc/README.txt')
+        for d in ('Exemple', 'Examples'):
+            for e in sorted(os.listdir(os.path.join(ROOT, d))):
+                zf.write(os.path.join(ROOT, d, e), f'ExcelCalc/{d}/' + e)
 
-    fisiere = ['./', 'index.html', 'manifest.webmanifest', 'ExcelCalc-offline.zip', PDF.replace(' ', '%20')]
+    fisiere = ['./', 'index.html', 'manifest.webmanifest', 'ExcelCalc-offline.zip', PDF.replace(' ', '%20'), PDF_EN.replace(' ', '%20')]
     fisiere += ['icons/' + i for i in sorted(os.listdir(os.path.join(ROOT, 'icons')))]
-    fisiere += ['Exemple/' + e for e in sorted(os.listdir(os.path.join(ROOT, 'Exemple')))]
+    for d in ('Exemple', 'Examples'):
+        fisiere += [d + '/' + e for e in sorted(os.listdir(os.path.join(ROOT, d)))]
     sw = f"""// ExcelCalc {versiune}: merge offline. Fiecare versiune are cache-ul ei.
 const CACHE = 'excelcalc-{versiune}';
 const FISIERE = {json.dumps(fisiere)};
@@ -157,7 +164,7 @@ async function descarcaFisier(nume, bytes, mime) {
 }
 """ + h[b:]
     site = 'https://vikthor-ash.github.io/excelcalc/'
-    h = h.replace('href="ExcelCalc-offline.zip"', f'href="{site}ExcelCalc-offline.zip"').replace('href="Tutorial%20ExcelCalc.pdf"', f'href="{site}Tutorial%20ExcelCalc.pdf"')
+    h = h.replace('href="ExcelCalc-offline.zip"', f'href="{site}ExcelCalc-offline.zip"').replace('href="Tutorial%20ExcelCalc.pdf"', f'href="{site}Tutorial%20ExcelCalc.pdf"').replace('data-href-en="ExcelCalc%20Tutorial%20EN.pdf"', f'data-href-en="{site}ExcelCalc%20Tutorial%20EN.pdf"')
     qr = base64.b64encode(open(os.path.join(SRC, 'icons', 'qr.png'), 'rb').read()).decode()
     h = h.replace('src="icons/qr.png"', f'src="data:image/png;base64,{qr}"')
     h = h.replace('<meta name="x-search"', '<meta name="claude:search"')

@@ -17,7 +17,7 @@ const ACTIUNI = {
 };
 const extDin = nume => { const m = /\.([a-z0-9]+)$/i.exec(nume || ''); const e = m ? m[1].toLowerCase() : 'xlsx'; return e === 'xlsm' ? 'xlsx' : e; };
 const marime = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1).replace('.', ',') + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
-const dataRo = iso => new Date(iso).toLocaleString('ro-RO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const dataRo = iso => new Date(iso).toLocaleString(window.LOC ? LOC() : 'ro-RO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const fara = nume => String(nume || 'fisier').replace(/\.[a-z0-9]+$/i, '');
 
 // ---------- conversii ----------

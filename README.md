@@ -7,19 +7,24 @@
   &nbsp;·&nbsp;
   <a href="https://vikthor-ash.github.io/excelcalc/ExcelCalc-offline.zip">⬇ Descarcă versiunea offline (ZIP)</a>
   &nbsp;·&nbsp;
-  <a href="https://vikthor-ash.github.io/excelcalc/Tutorial%20ExcelCalc.pdf">📘 Tutorial PDF</a>
+  <a href="https://vikthor-ash.github.io/excelcalc/Tutorial%20ExcelCalc.pdf">📘 Tutorial PDF (RO)</a>
+  &nbsp;·&nbsp;
+  <a href="https://vikthor-ash.github.io/excelcalc/ExcelCalc%20Tutorial%20EN.pdf">📗 Tutorial PDF (EN)</a>
 </p>
+
+<p align="center"><sub>Interfață în română și engleză (butonul <b>RO / EN</b> din aplicație) · Romanian and English interface (<b>RO / EN</b> button in the app)</sub></p>
 
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.4.0**, actualizată la 21.12.2026, 14:45.
+**Versiunea curentă: 1.5.0**, actualizată la 21.12.2026, 15:05.
 
-- Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).
-- Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.
-- Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.
-- Răspunsurile AI vin în limba aleasă.
-- Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.
+- Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.
+- Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.
+- Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).
+- Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).
+- Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.
+- Asistentul înțelege „month from Date” și când coloana Month există deja.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
@@ -29,7 +34,8 @@ Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 - **Calcul:** încarci un Excel, aplicația găsește intrările și rezultatele și recalculează pe loc. Poți adăuga sau modifica orice formulă.
 - **Rapoarte:** reguli de calcul pe fiecare rând, filtre, grupări și totaluri, pe unul sau mai multe fișiere. Regulile se pot încărca din Excel.
 - **Fișiere:** istoric cu etichete, re-descărcare și convertor (XLSX, XLS, ODS, CSV, TXT, HTML, JSON).
-- **Asistent AI** (opțional, cere cheie API), **Ghid** cu exemple și **teme de culoare**.
+- **Asistent de formule și reguli:** scrii în cuvinte, în română sau engleză, ori lipești o formulă din Excel; o transformă în formulă corectă, adaptată la coloanele tale. Merge și offline.
+- **Asistent AI** (opțional, cere cheie API), **Ghid** cu exemple în ambele limbi, **RO / EN** și **teme de culoare** (implicit Velvet, mov–liliac).
 
 Fișierele încărcate rămân pe dispozitiv și nu se trimit nicăieri.
 
@@ -52,14 +58,16 @@ src/                  codul sursă (aici se fac modificările)
   portabil.src.html   pagina
   *.js                logica: core (motor), reguli, rapoarte, istoric, ghid, ai
   lib/                SheetJS și HyperFormula
-  exemple/, tutorial/, icons/, claude/
-tools/build.py        construiește site-ul, ExcelCalc.html, ZIP-ul, CHANGELOG.md și blocul de versiune de mai sus
+  i18n.js, i18n-en.js  comutatorul RO / EN și traducerea în engleză
+  exemple/ro, exemple/en, tutorial/, icons/, claude/
+tools/build.py        construiește site-ul, ExcelCalc.html, ZIP-ul, varianta pentru Claude, CHANGELOG.md și blocul de versiune de mai sus
+tools/media.py        regenerează fișierele exemplu și tutorialele PDF (RO + EN) cu capturi noi; rulează-l când se schimbă interfața
 ```
 
 Actualizare:
 1. Modifici `src/`.
 2. Adaugi o intrare la începutul `src/versiuni.json` (versiune, dată, ce s-a schimbat).
-3. Rulezi `python3 tools/build.py`.
-4. Faci commit, pui eticheta `vX.Y.Z` și dai push pe `main`. GitHub Pages publică în 1–2 minute.
+3. Rulezi `python3 tools/build.py` (și `python3 tools/media.py` înainte, dacă s-a schimbat interfața).
+4. Faci commit și dai push pe `main`. GitHub Pages publică în 1–2 minute.
 
 Motor de calcul: HyperFormula (GPLv3; pentru uz comercial e nevoie de licență) și SheetJS.

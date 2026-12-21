@@ -259,7 +259,13 @@ const Asistent = (() => {
     const fraze = String(text).split(/\n+/).flatMap(l => pareFormula(l) ? [l] : l.split(/;\s*|\.\s+(?=[A-ZĂÂÎȘȚa-z])|,\s*(?:apoi|si apoi|și apoi)\s+/)).map(s => s.trim()).filter(Boolean);
     let org = null;
     for (const f0 of fraze) {
-      const f = enRo(f0, col);
+      let f = enRo(f0, col);
+      // "month from Date" cand exista deja coloana Month: primul cuvant e cerere, nu coloana
+      if (!/^\s*=/.test(f0) && !oRegula(f, col) && !organizare(f, col)) {
+        const prim = norm(f0).split(/\s+/)[0];
+        const alt = enRo(f0, col.filter(c => norm(c).split(/\s+/)[0] !== prim));
+        if (alt !== f && (oRegula(alt, col) || organizare(alt, col))) f = alt;
+      }
       if (/^\s*=|[\[{]|\b[A-Z]{1,3}\$?\d+\b/.test(f) && /[(*+\/-]/.test(f) && !/^\s*[A-Za-zĂÂÎȘȚăâîșț ]+\s*=\s*[^=]/.test(f) ) {
         const c = curata(f); const r = laColoane(c.formula, coloane);
         reguli.push({ tip: 'calcul', nume: 'Calcul ' + (reguli.length + 1), formula: r.formula, explicatie: 'formula lipită, adaptată la coloane' + (r.note.length ? ': ' + r.note.join(', ') : ''), erori: r.erori, note: c.note });

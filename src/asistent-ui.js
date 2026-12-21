@@ -2,7 +2,7 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 4 });
+const nf = { format: x => new Intl.NumberFormat(window.LOC ? LOC() : 'ro-RO', { maximumFractionDigits: 4 }).format(x) };
 const fmt = v => typeof v === 'number' ? nf.format(v) : (v ?? '');
 const E = () => window.ExcelCalc;
 let prop = null;

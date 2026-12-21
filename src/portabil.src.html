@@ -577,7 +577,7 @@ button.tag-f.on{background:var(--c);color:#fff}
         <h3 style="font-size:18px">Fișiere exemplu</h3>
         <p class="sub">Descarcă-le, uită-te în ele în Excel, apoi încarcă-le aici.</p>
         <div id="gExemple"></div>
-        <div class="bara"><button class="sec2" id="gToate">Descarcă toate exemplele</button><a class="btn sec2" href="Tutorial%20ExcelCalc.pdf" target="_blank" rel="noopener">Tutorialul PDF</a><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Versiunea offline (ZIP)</a></div>
+        <div class="bara"><button class="sec2" id="gToate">Descarcă toate exemplele</button><a class="btn sec2" href="Tutorial%20ExcelCalc.pdf" data-href-en="ExcelCalc%20Tutorial%20EN.pdf" target="_blank" rel="noopener">Tutorialul PDF</a><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Versiunea offline (ZIP)</a></div>
         <p class="sub" style="margin-top:8px">Tutorialul PDF e în același folder cu aplicația sau pe site.</p>
         <div class="stare" id="gStare" role="status"></div>
       </div>
@@ -614,7 +614,7 @@ button.tag-f.on{background:var(--c);color:#fff}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 4 });
+const nf = { format: x => new Intl.NumberFormat(window.LOC ? LOC() : 'ro-RO', { maximumFractionDigits: 4 }).format(x) };
 const fmt = v => typeof v === 'number' ? nf.format(v) : (v ?? '');
 let model = null, wbSursa = null, numeFis = '', initial = {};
 
@@ -813,21 +813,10 @@ drop.addEventListener('drop', async e => {
   e.preventDefault(); const fs = [...e.dataTransfer.files]; if (fs.length) await incarcaMai(fs);
 });
 
-$('exemplu').addEventListener('click', () => {
-  const F = f => ({ t: 'n', v: 0, f });
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
-    ['Produs', 'Cantitate', 'Pret unitar', 'Valoare'],
-    ['Consultanta', 10, 250, F('B2*C2')], ['Licenta', 1, 1200, F('B3*C3')], ['Suport', 4, 150, F('B4*C4')], [],
-    ['Subtotal', null, null, F('SUM(D2:D4)')], ['Cota TVA', null, null, 0.21],
-    ['TVA', null, null, F('ROUND(D6*CotaTVA,2)')], ['Total de plata', null, null, F('D6+D8')]]), 'Factura');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
-    ['Avans 30%', F('ROUND(Factura!D9*B3,2)')], ['Rest de plata', F('Factura!D9-B1')], ['Procent avans', 0.3]]), 'Sumar');
-  wb.Workbook = { Names: [{ Name: 'CotaTVA', Ref: 'Factura!$D$7' }, { Name: 'TVA', Ref: 'Factura!$D$8' }, { Name: 'TotalPlata', Ref: 'Factura!$D$9' }] };
-  incarca(XLSX.read(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }), { type: 'array', cellFormula: true, sheetStubs: true }), 'factura-exemplu.xlsx');
-});
+$('exemplu').addEventListener('click', () => window.Ghid.deschide('factura'));
 
 ruta();
+addEventListener('excelcalc:limba', () => { if (model) { deseneazaIntrari(); deseneazaIesiri(); deseneazaFormule(); } });
 
 window.ExcelCalc = { incarca, scrieCelule: l => scrieCelule(l), activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m) };
 }

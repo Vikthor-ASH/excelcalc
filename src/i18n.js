@@ -79,10 +79,13 @@ const I18n = (() => {
     document.documentElement.lang = limba;
     if (limba === 'en') { tradEl(document.body); porneste(); }
     else { if (obs) { obs.disconnect(); obs = null; } restaurare(document.body); }
+    document.querySelectorAll('[data-href-en]').forEach(a => { if (!a.dataset.hrefRo) a.dataset.hrefRo = a.getAttribute('href'); a.setAttribute('href', limba === 'en' ? a.dataset.hrefEn : a.dataset.hrefRo); });
+    dispatchEvent(new CustomEvent('excelcalc:limba', { detail: limba }));
     document.querySelectorAll('[data-limba]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.limba === limba)));
   }
   // textul pentru AI si mesaje generate din cod: cere raspunsul in limba aleasa
   const t = s => limba === 'en' ? (tradText(s) ?? s) : s;
   window.__tr = s => tradText(s) ?? s;
+  window.LOC = () => limba === 'en' ? 'en-GB' : 'ro-RO';
   return { seteaza, limba: () => limba, t };
 })();
