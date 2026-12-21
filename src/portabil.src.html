@@ -161,6 +161,18 @@ main.wrap{padding-block:32px 56px}
 .toate table{margin-bottom:22px;width:calc(100% - 44px)}
 .fx{background:var(--bg);border-radius:14px;padding:4px 16px 14px;margin-bottom:16px}
 .fx h3{font-size:17px;margin:12px 0 4px}
+.ax textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.ax .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{min-height:30px;padding:0 10px;font-size:13px;font-weight:600;border-radius:999px;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.ax .sec2,.rap .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.axp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--card);border:1.5px solid color-mix(in srgb,#1d8f4e 50%,transparent)}
+.axp.err{border-color:var(--pink)}
+.axg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,90px) minmax(0,1.2fr) minmax(0,2fr);gap:8px}
+.axg label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.axg input,.axg select{font:inherit;font-size:15px;min-height:40px;padding:0 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.axg #axF{font-family:ui-monospace,Consolas,monospace}
+@media(max-width:760px){.axg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.axg .lat{grid-column:1/-1}}
+.axv{margin:10px 0 0}.axv small{display:block;color:var(--mute);font-size:13px}
 .fxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px) minmax(0,2.4fr) auto;gap:4px 12px;align-items:end}
 .fxg select,.fxg input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .fxg #fxFormula{font-family:ui-monospace,Consolas,monospace;font-size:15px}
@@ -192,8 +204,17 @@ main.wrap{padding-block:32px 56px}
     </div>
     <details class="card toate" id="detFormule">
       <summary><span><b id="nrFormule">Formule</b><small>Toate formulele din fișier, cu valoarea calculată și celulele de care depind</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="fx ax" id="axCalc">
+        <h3>Spune ce vrei sau lipește o formulă</h3>
+        <p class="sub">Scrie în cuvinte, cu numele din fișier, sau lipește o formulă din Excel. Merge și cu „;” și cu virgulă zecimală. Asistentul alege celula, verifică formula și îți arată rezultatul înainte să aplici. Merge și offline.</p>
+        <div class="chips" id="axChips" aria-label="Etichete din fișier"></div>
+        <textarea id="axText" rows="2" placeholder="Ex.: Total EUR = Total de plata / 4,97 · în D12 pune Subtotal * 19% · =ROUND(D9/4,97;2)"></textarea>
+        <div class="bara"><button class="go" id="axBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Propune</button><button class="sec2" id="axAI">Întreabă AI-ul</button></div>
+        <div class="stare" id="axStare" role="status"></div>
+        <div id="axRez"></div>
+      </div>
       <div class="fx" id="fx">
-        <h3>Adaugă sau modifică o formulă</h3>
+        <h3>Sau scrie direct în celulă</h3>
         <p class="sub">Alege foaia și celula, apoi scrie formula (cu =) sau o valoare. Dacă celula are deja ceva, se înlocuiește. Totul se recalculează imediat, iar fișierul descărcat conține formula nouă.</p>
         <div class="fxg">
           <div><label class="t" for="fxFoaie">Foaia</label><select id="fxFoaie"></select></div>
@@ -395,6 +416,14 @@ button.tag-f.on{background:var(--c);color:#fff}
 .ajutor summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;display:flex;align-items:center}
 .ajutor code{background:var(--bg);padding:1px 5px;border-radius:5px;color:var(--ink)}
 .ajutor li{margin:4px 0}
+.rprop{background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px;border:1.5px solid color-mix(in srgb,#1d8f4e 45%,transparent)}
+.rprop.err{border-color:var(--pink)}
+.rprop label{display:flex;gap:8px;align-items:center;font-weight:600}
+.rap .rprop input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;padding:0}
+.rprop code{display:block;overflow-wrap:anywhere;margin-top:4px}
+.rprop code{font-size:13px}
+.rprop small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.rprop .pv{font-size:13px;margin-top:4px}
 .aibox{margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--pink) 8%,var(--bg))}
 .gen{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .gen .sec2{min-height:56px;padding:0 20px;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
@@ -440,6 +469,15 @@ button.tag-f.on{background:var(--c);color:#fff}
       <div class="card">
         <div class="pas"><i>2</i><h2>Reguli</h2></div>
         <p class="sub">Se aplică în ordine pe fiecare rând. O coloană calculată adaugă un câmp nou. Un filtru păstrează doar rândurile unde formula e adevărată.</p>
+        <div class="aibox" style="margin:0 0 14px">
+          <label class="t" for="rAIcerere" style="margin-top:0">Spune ce vrei sau lipește o formulă</label>
+          <p class="sub" style="margin:0 0 8px">Câte o cerere pe rând. Asistentul găsește singur coloanele, scrie formula, o verifică pe primele rânduri și îți arată rezultatul. Merge și offline. Exemple: „TVA 21% pentru Valoare și Cost”, „luna din Data”, „dacă Cont începe cu 7 atunci Venit altfel Cheltuială”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Partener, suma Valoare, sortează descrescător după suma Valoare”, sau o formulă lipită: <code>=ROUND(E2*0,19;2)</code>.</p>
+          <div class="chips" id="rAsCol"></div>
+          <textarea id="rAIcerere" placeholder="Ex.: calculează TVA 21% din Valoare&#10;luna din Data&#10;grupează pe Luna, suma Valoare"></textarea>
+          <div class="bara"><button class="go" id="rAsBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Propune</button><button class="sec2" id="rAsAI">Întreabă AI-ul</button><button class="sec2" id="rAIbtn">AI-ul scrie tot setul</button></div>
+          <div class="stare" id="rAIstare" role="status"></div>
+          <div id="rAsRez"></div>
+        </div>
         <div id="rReguli"></div>
         <div class="bara"><button class="sec2" id="rAddCalc">+ Coloană calculată</button><button class="sec2" id="rAddFiltru">+ Filtru</button></div>
         <details class="ajutor"><summary>Cum scriu o formulă</summary>
@@ -451,12 +489,6 @@ button.tag-f.on{background:var(--c);color:#fff}
             <li>O regulă poate folosi coloanele calculate mai sus în listă.</li>
           </ul>
         </details>
-        <div class="aibox">
-          <label class="t" for="rAIcerere" style="margin-top:0">Descrie regulile, AI-ul le scrie</label>
-          <textarea id="rAIcerere" placeholder="Ex.: calculează TVA 21% și totalul cu TVA, separă veniturile (conturi 7xx) de cheltuieli (6xx), grupează pe luni și pe tip, cu suma și numărul de documente"></textarea>
-          <div class="bara"><button class="go" id="rAIbtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Scrie regulile cu AI</button></div>
-          <div class="stare" id="rAIstare" role="status"></div>
-        </div>
         <label class="t">Seturi de reguli</label>
         <div class="rgrid">
           <div><input id="rSetNume" placeholder="Numele setului (ex. Jurnal lunar)" aria-label="Numele setului"></div>
@@ -566,9 +598,11 @@ button.tag-f.on{background:var(--c);color:#fff}
 <script src="core.js"></script>
 <script src="istoric.js"></script>
 <script src="reguli.js"></script>
+<script src="asistent.js"></script>
 <script src="ai.js"></script>
 <script src="rapoarte.js"></script>
 <script src="ghid.js"></script>
+<script src="asistent-ui.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -713,27 +747,41 @@ $('tFormule').addEventListener('click', e => {
   $('fxFoaie').value = k.slice(0, i); $('fxCelula').value = k.slice(i + 1); $('fxFormula').value = f ? f.formula : '';
   $('fx').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('fxFormula').focus();
 });
-function aplicaFormula() {
-  if (!model) return;
-  const foaie = $('fxFoaie').value, cel = $('fxCelula').value.trim().toUpperCase().replace(/\$/g, ''), txt = $('fxFormula').value.trim();
-  if (!/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(cel)) { $('fxStare').textContent = 'Celula trebuie scrisă ca în Excel, de exemplu D10.'; return; }
+function scrieCelule(lista) {
+  // lista: [{ foaie, cel, text }] -> scrie in workbook si recalculeaza, pastrand intrarile modificate
   const wb = XLSX.read(model.exporta(), { type: 'array', cellFormula: true, sheetStubs: true });
-  const ws = wb.Sheets[foaie];
-  if (!ws) { $('fxStare').textContent = 'Foaia nu există.'; return; }
-  if (!txt) delete ws[cel];
-  else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
-  else { const n = Number(txt.replace(',', '.')); ws[cel] = isFinite(n) && txt !== '' ? { t: 'n', v: n } : { t: 's', v: txt }; }
-  const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);
-  r.e.r = Math.max(r.e.r, a.r); r.e.c = Math.max(r.e.c, a.c); ws['!ref'] = XLSX.utils.encode_range(r);
+  for (const { foaie, cel, text } of lista) {
+    const ws = wb.Sheets[foaie];
+    if (!ws) throw new Error(`Foaia ${foaie} nu există.`);
+    const txt = String(text ?? '').trim();
+    if (!txt) delete ws[cel];
+    else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
+    else { const n = Number(txt.replace(',', '.')); ws[cel] = isFinite(n) && txt !== '' ? { t: 'n', v: n } : { t: 's', v: txt }; }
+    const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);
+    r.e.r = Math.max(r.e.r, a.r); r.e.c = Math.max(r.e.c, a.c); ws['!ref'] = XLSX.utils.encode_range(r);
+  }
   const vechi = deschise[activ], deschis = $('detFormule').open;
-  if (!incarca(wb, numeFis)) { $('fxStare').textContent = 'Nu am putut aplica formula.'; return; }
+  if (!incarca(wb, numeFis)) throw new Error('Nu am putut recalcula fișierul.');
   const nou = deschise[activ];
   nou.origIn = { ...nou.origIn, ...Object.fromEntries(Object.entries(vechi.origIn).filter(([k]) => k in nou.origIn)) };
   nou.initial = { ...nou.initial, ...Object.fromEntries(Object.entries(vechi.initial).filter(([k]) => k in nou.initial)) };
   activeaza(activ);
   $('detFormule').open = deschis || true;
+}
+function aplicaFormula() {
+  if (!model) return;
+  const foaie = $('fxFoaie').value, cel = $('fxCelula').value.trim().toUpperCase().replace(/\$/g, '');
+  let txt = $('fxFormula').value.trim();
+  if (!/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(cel)) { $('fxStare').textContent = 'Celula trebuie scrisă ca în Excel, de exemplu D10.'; return; }
+  let note = [];
+  if (txt.startsWith('=') && typeof Asistent !== 'undefined') {
+    const r = Asistent.laCelule(txt, Asistent.etichete(model, foaie), foaie);
+    if (r.erori.length) { $('fxStare').textContent = r.erori.join(' '); return; }
+    txt = '=' + r.formula; note = r.note;
+  }
+  try { scrieCelule([{ foaie, cel, text: txt }]); } catch (e) { $('fxStare').textContent = e.message; return; }
   const v = model.formuleCurente().find(x => x.cheie === `${foaie}!${cel}`);
-  $('fxStare').textContent = !txt ? `Am golit ${foaie}!${cel}.` : v && v.eroare ? `Formula a fost pusă în ${foaie}!${cel}, dar dă eroare: ${v.valoare} ${v.eroare}` : `Gata: ${foaie}!${cel}${v ? ' = ' + fmt(v.valoare) : ''}. Descarcă fișierul ca să păstrezi modificarea.`;
+  $('fxStare').textContent = (!txt ? `Am golit ${foaie}!${cel}.` : v && v.eroare ? `Formula a fost pusă în ${foaie}!${cel}, dar dă eroare: ${v.valoare} ${v.eroare}` : `Gata: ${foaie}!${cel}${v ? ' = ' + fmt(v.valoare) : ''}. Descarcă fișierul ca să păstrezi modificarea.`) + (note.length ? ` (Am adaptat: ${note.join(', ')})` : '');
 }
 $('fxAplica').addEventListener('click', aplicaFormula);
 $('fxFormula').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicaFormula(); } });
@@ -774,7 +822,7 @@ $('exemplu').addEventListener('click', () => {
 
 ruta();
 
-window.ExcelCalc = { incarca, activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m) };
+window.ExcelCalc = { incarca, scrieCelule: l => scrieCelule(l), activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m) };
 }
 </script>
 

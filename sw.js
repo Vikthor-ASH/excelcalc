@@ -1,5 +1,5 @@
-// ExcelCalc 1.2.0-468683: merge offline. Fiecare versiune are cache-ul ei.
-const CACHE = 'excelcalc-1.2.0-468683';
+// ExcelCalc 1.3.0-fb59fa: merge offline. Fiecare versiune are cache-ul ei.
+const CACHE = 'excelcalc-1.3.0-fb59fa';
 const FISIERE = ["./", "index.html", "manifest.webmanifest", "ExcelCalc-offline.zip", "Tutorial%20ExcelCalc.pdf", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/qr.png", "Exemple/factura-exemplu.xlsx", "Exemple/jurnal-decembrie.xlsx", "Exemple/jurnal-noiembrie.xlsx", "Exemple/reguli-exemplu.xlsx"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FISIERE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

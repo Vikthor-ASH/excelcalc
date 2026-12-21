@@ -81,6 +81,7 @@ function deseneaza() {
       <span class="mut"><button class="mic" data-a="sus" aria-label="Mută mai sus">↑</button><button class="mic" data-a="jos" aria-label="Mută mai jos">↓</button><button class="mic del" data-a="x" aria-label="Șterge regula">✕</button></span>
     </div>`).join('') : '<p class="sub">Nicio regulă încă. Adaugă una sau las-o pe AI să le scrie.</p>';
   deseneazaOrg(cols);
+  if ($('rAsCol')) $('rAsCol').innerHTML = cols.map(c => `<button class="chip" data-t="${esc(c)}">${esc(c)}</button>`).join('');
 }
 
 function deseneazaOrg(cols) {
@@ -182,6 +183,119 @@ function continutRaport(u, cuComentariu) {
 }
 
 $('rGen').addEventListener('click', genereaza);
+
+// ---------- asistentul: din cuvinte sau formula lipita -> reguli verificate ----------
+let propuneri = null;
+const ASIS = () => typeof Asistent !== 'undefined';
+function verifica(lista) {
+  const s = sursa(); if (!s) return lista;
+  const prob = s.randuri.slice(0, 6), baza = cfg.reguli.filter(r => String(r.formula || '').trim());
+  const acc = [];
+  for (const r of lista) {
+    const res = Reguli.aplica(HyperFormula, s.antete, prob, [...baza, ...acc, r]);
+    const er = res.erori.find(e => e.regula === r.nume) || (r.erori && r.erori.length ? { mesaj: r.erori.join(' ') } : null);
+    const ci = res.antete.indexOf(r.nume);
+    r.eroare = er ? er.mesaj : '';
+    r.exemplu = r.tip === 'filtru' ? `păstrează ${res.randuri.length} din ${prob.length} rânduri de probă` : res.randuri.slice(0, 3).map(x => fmtv(x[ci])).join(' · ');
+    r.ales = !r.eroare;
+    acc.push(r);
+  }
+  return lista;
+}
+const fmtv = v => typeof v === 'number' ? nf.format(v) : (v === null || v === undefined || v === '' ? '—' : String(v));
+function deseneazaProp() {
+  if (!propuneri) { $('rAsRez').innerHTML = ''; return; }
+  const { reguli, organizare, neintelese, sursaP } = propuneri;
+  const F2 = { suma: 'Suma', numar: 'Număr', medie: 'Media', min: 'Minim', max: 'Maxim' };
+  $('rAsRez').innerHTML = (reguli.length ? reguli.map((r, i) => `<div class="rprop${r.eroare ? ' err' : ''}"><label><input type="checkbox" data-i="${i}"${r.ales ? ' checked' : ''}> ${r.tip === 'filtru' ? 'Filtru' : 'Coloană'}: ${esc(r.nume)}</label>
+      <code>${esc(r.formula)}</code><small>${esc(r.explicatie || '')}${r.note && r.note.length ? ' · am adaptat: ' + esc(r.note.join(', ')) : ''}</small>
+      <div class="pv">${r.eroare ? `<b>Problemă:</b> ${esc(r.eroare)}` : `Probă: ${esc(r.exemplu)}`}</div></div>`).join('') : '') +
+    (organizare ? `<div class="rprop"><label><input type="checkbox" id="rAsOrg" checked> Organizare</label><small>${[
+      organizare.grupare && organizare.grupare.length ? 'grupare după ' + organizare.grupare.map(esc).join(', ') : '',
+      organizare.agregari && organizare.agregari.length ? 'totaluri: ' + organizare.agregari.map(a => esc(F2[a.functie] + ' ' + a.coloana)).join(', ') : '',
+      organizare.sortare && organizare.sortare.coloana ? `sortare după ${esc(organizare.sortare.coloana)} ${organizare.sortare.directie === 'desc' ? 'descrescător' : 'crescător'}` : '',
+      organizare.top ? `doar primele ${organizare.top}` : ''].filter(Boolean).join(' · ')}</small></div>` : '') +
+    (neintelese.length ? `<p class="sub" style="margin-top:8px"><b>Nu am înțeles:</b> ${neintelese.map(esc).join(' · ')}.${aiDisponibil() ? ' Încearcă „Întreabă AI-ul”.' : ' Reformulează cu numele exacte ale coloanelor.'}</p>` : '') +
+    ((reguli.length || organizare) ? `<div class="bara"><button class="go" id="rAsAplica">Adaugă selectate</button><button class="mic del" id="rAsRenunt">Renunță</button><span class="dep">${esc(sursaP)}</span></div>` : '');
+}
+function coloaneActuale() { const s = sursa(); return s ? coloaneDupaReguli(s.antete) : []; }
+
+$('rAsBtn').addEventListener('click', () => {
+  const t = $('rAIcerere').value.trim();
+  if (!sursa()) { $('rAIstare').textContent = 'Încarcă întâi un fișier cu date.'; return; }
+  if (!t) { $('rAIstare').textContent = 'Scrie ce vrei sau lipește o formulă.'; return; }
+  const r = Asistent.interpreteaza(t, coloaneActuale());
+  propuneri = { reguli: verifica(r.reguli), organizare: r.organizare, neintelese: r.neintelese, sursaP: 'interpretat offline' };
+  $('rAIstare').textContent = r.reguli.length || r.organizare ? 'Verifică propunerile, apoi apasă „Adaugă selectate”.' : '';
+  deseneazaProp();
+});
+
+const SYS_AS = `Transformi cereri în reguli pentru un tabel de date contabile (România).
+Răspunde DOAR cu JSON: {"reguli":[{"tip":"calcul"|"filtru","nume":"...","formula":"...","explicatie":"..."}],"organizare":{"grupare":[],"agregari":[{"functie":"suma|numar|medie|min|max","coloana":"..."}],"sortare":{"coloana":"","directie":"asc|desc"},"top":0} sau null}
+Formulele sunt formule Excel fără „=”, funcții în engleză, virgulă ca separator. [Coloană] = valoarea de pe rândul curent, {Coloană} = toată coloana. Folosește exact numele coloanelor primite (sau ale coloanelor calculate definite mai sus în listă).`;
+async function aiPropune(t, eroriPrec) {
+  const s = sursa();
+  const ctx = JSON.stringify({ coloane: coloaneActuale(), exemple: s.randuri.slice(0, 5) });
+  const j = await window.AI.intreaba(SYS_AS, `Tabelul: ${ctx}\nCererea: ${t}` + (eroriPrec ? `\nÎncercarea anterioară a avut erorile: ${eroriPrec}. Corectează-le.` : ''), true);
+  const reguli = (j && Array.isArray(j.reguli) ? j.reguli : []).filter(r => r && r.formula).map(r => {
+    const c = Asistent.curata(String(r.formula)); const l = Asistent.laColoane(c.formula, s.antete);
+    return { tip: r.tip === 'filtru' ? 'filtru' : 'calcul', nume: String(r.nume || 'Calcul'), formula: l.formula, explicatie: String(r.explicatie || ''), note: [...c.note, ...l.note] };
+  });
+  return { reguli: verifica(reguli), organizare: j && j.organizare && typeof j.organizare === 'object' ? j.organizare : null };
+}
+$('rAsAI').addEventListener('click', async () => {
+  const t = $('rAIcerere').value.trim();
+  if (!sursa() || !t) { $('rAIstare').textContent = !t ? 'Scrie ce vrei.' : 'Încarcă întâi un fișier cu date.'; return; }
+  if (!aiDisponibil()) { $('rAIstare').textContent = (window.AI?.motiv?.() || 'Asistentul AI nu e disponibil aici.') + ' „Propune” merge și fără AI.'; return; }
+  $('rAsAI').disabled = true; $('rAIstare').textContent = 'AI-ul scrie regulile…';
+  try {
+    let r = await aiPropune(t);
+    const er = r.reguli.filter(x => x.eroare).map(x => `${x.nume}: ${x.eroare}`).join('; ');
+    if (er) { $('rAIstare').textContent = 'Corectez o eroare…'; r = await aiPropune(t, er); }
+    propuneri = { ...r, neintelese: [], sursaP: 'propus de AI' };
+    $('rAIstare').textContent = 'Verifică propunerile, apoi apasă „Adaugă selectate”.';
+    deseneazaProp();
+  } catch (e) { $('rAIstare').textContent = (e && e.message) || 'AI-ul nu a reușit.'; }
+  finally { $('rAsAI').disabled = false; }
+});
+$('rAsRez').addEventListener('change', e => { const i = e.target.dataset.i; if (i !== undefined) propuneri.reguli[i].ales = e.target.checked; });
+$('rAsRez').addEventListener('click', e => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'rAsRenunt') { propuneri = null; deseneazaProp(); $('rAIstare').textContent = ''; }
+  if (id === 'rAsAplica') {
+    const alese = propuneri.reguli.filter(r => r.ales);
+    cfg.reguli.push(...alese.map(r => ({ tip: r.tip, nume: r.nume, formula: r.formula })));
+    const o = propuneri.organizare;
+    if (o && $('rAsOrg')?.checked) {
+      if (o.grupare && o.grupare.length) cfg.grupare = [o.grupare[0] || '', o.grupare[1] || ''];
+      if (o.agregari && o.agregari.length) cfg.agregari = o.agregari.filter(a => a.coloana).map(a => ({ coloana: a.coloana, functie: F[a.functie] ? a.functie : 'suma' }));
+      if (o.sortare && o.sortare.coloana) cfg.sortare = { coloana: o.sortare.coloana, directie: o.sortare.directie === 'desc' ? 'desc' : 'asc' };
+      if (o.top) cfg.top = Number(o.top) || 0;
+    }
+    propuneri = null; deseneazaProp(); deseneaza();
+    $('rAIstare').textContent = `Am adăugat ${alese.length} ${alese.length === 1 ? 'regulă' : 'reguli'}${o && $('rAsOrg') ? ' și organizarea' : ''}. Apasă „Generează raportul”.`;
+    $('rAIcerere').value = '';
+  }
+});
+$('rAIcerere').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('rAsBtn').click(); } });
+$('rAsCol').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  const ta = $('rAIcerere'), p = ta.selectionStart ?? ta.value.length;
+  ta.value = ta.value.slice(0, p) + b.dataset.t + ta.value.slice(ta.selectionEnd ?? p); ta.focus();
+});
+
+// formula scrisa de mana: traduce ; , virgula zecimala, adrese E2 -> [Coloana]
+$('rReguli').addEventListener('focusout', e => {
+  if (e.target.dataset.k !== 'formula' || !ASIS()) return;
+  const v = e.target.value.trim(); if (!v) return;
+  const s = sursa(); if (!s) return;
+  const c = Asistent.curata(v), l = Asistent.laColoane(c.formula, s.antete);
+  if (l.formula !== v) {
+    const i = e.target.closest('.regula').dataset.i;
+    cfg.reguli[i].formula = l.formula; e.target.value = l.formula; pastreaza();
+    stare(`Am adaptat formula: ${[...c.note, ...l.note].join(', ')}${l.erori.length ? '. ' + l.erori.join(' ') : ''}`);
+  }
+});
 $('rFiecare').addEventListener('click', async () => {
   const lista = window.ExcelCalc.deschise ? window.ExcelCalc.deschise() : [];
   if (lista.length < 2) { stare('Deschide cel puțin două fișiere.'); return; }

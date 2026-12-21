@@ -169,6 +169,18 @@ main.wrap{padding-block:32px 56px}
 .toate table{margin-bottom:22px;width:calc(100% - 44px)}
 .fx{background:var(--bg);border-radius:14px;padding:4px 16px 14px;margin-bottom:16px}
 .fx h3{font-size:17px;margin:12px 0 4px}
+.ax textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.ax .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{min-height:30px;padding:0 10px;font-size:13px;font-weight:600;border-radius:999px;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.ax .sec2,.rap .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.axp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--card);border:1.5px solid color-mix(in srgb,#1d8f4e 50%,transparent)}
+.axp.err{border-color:var(--pink)}
+.axg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,90px) minmax(0,1.2fr) minmax(0,2fr);gap:8px}
+.axg label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.axg input,.axg select{font:inherit;font-size:15px;min-height:40px;padding:0 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.axg #axF{font-family:ui-monospace,Consolas,monospace}
+@media(max-width:760px){.axg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.axg .lat{grid-column:1/-1}}
+.axv{margin:10px 0 0}.axv small{display:block;color:var(--mute);font-size:13px}
 .fxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px) minmax(0,2.4fr) auto;gap:4px 12px;align-items:end}
 .fxg select,.fxg input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .fxg #fxFormula{font-family:ui-monospace,Consolas,monospace;font-size:15px}
@@ -200,8 +212,17 @@ main.wrap{padding-block:32px 56px}
     </div>
     <details class="card toate" id="detFormule">
       <summary><span><b id="nrFormule">Formule</b><small>Toate formulele din fișier, cu valoarea calculată și celulele de care depind</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="fx ax" id="axCalc">
+        <h3>Spune ce vrei sau lipește o formulă</h3>
+        <p class="sub">Scrie în cuvinte, cu numele din fișier, sau lipește o formulă din Excel. Merge și cu „;” și cu virgulă zecimală. Asistentul alege celula, verifică formula și îți arată rezultatul înainte să aplici. Merge și offline.</p>
+        <div class="chips" id="axChips" aria-label="Etichete din fișier"></div>
+        <textarea id="axText" rows="2" placeholder="Ex.: Total EUR = Total de plata / 4,97 · în D12 pune Subtotal * 19% · =ROUND(D9/4,97;2)"></textarea>
+        <div class="bara"><button class="go" id="axBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Propune</button><button class="sec2" id="axAI">Întreabă AI-ul</button></div>
+        <div class="stare" id="axStare" role="status"></div>
+        <div id="axRez"></div>
+      </div>
       <div class="fx" id="fx">
-        <h3>Adaugă sau modifică o formulă</h3>
+        <h3>Sau scrie direct în celulă</h3>
         <p class="sub">Alege foaia și celula, apoi scrie formula (cu =) sau o valoare. Dacă celula are deja ceva, se înlocuiește. Totul se recalculează imediat, iar fișierul descărcat conține formula nouă.</p>
         <div class="fxg">
           <div><label class="t" for="fxFoaie">Foaia</label><select id="fxFoaie"></select></div>
@@ -241,9 +262,9 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       <div class="card"><h3>Cum decide ce e intrare</h3><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div>
       <div class="card"><h3>Cum decide ce e rezultat</h3><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div>
       <div class="card"><h3>Limite</h3><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div>
-      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">1.2.0</b>, actualizată la <b>21.12.2026, 14:07</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
+      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">1.3.0</b>, actualizată la <b>21.12.2026, 14:20</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
       <div class="card online-only"><h3>Deschide pe telefon</h3><p>Scanează codul cu camera telefonului, apoi alege „Adaugă pe ecranul principal”.</p><img src="icons/qr.png" alt="Cod QR pentru vikthor-ash.github.io/excelcalc" width="180" height="180" style="border-radius:12px;background:#fff;padding:6px"></div>
-      <div class="card ce-nou"><h3>Ce e nou</h3><h4>1.2.0 <small>· 21.12.2026, 14:07</small></h4><ul><li>Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.</li><li>Cod QR pentru deschiderea rapidă de pe telefon.</li><li>README cu linkul și pașii de folosire la vedere.</li></ul><h4>1.1.0 <small>· 21.12.2026, 13:59</small></h4><ul><li>Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.</li><li>Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.</li></ul><h4>1.0.0 <small>· 21.12.2026, 13:51</small></h4><ul><li>Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.</li><li>Calcul cu formulele din Excel și editor de formule.</li><li>Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.</li><li>Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.</li></ul></div>
+      <div class="card ce-nou"><h3>Ce e nou</h3><h4>1.3.0 <small>· 21.12.2026, 14:20</small></h4><ul><li>Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.</li><li>Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.</li><li>Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).</li><li>Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.</li></ul><h4>1.2.0 <small>· 21.12.2026, 14:07</small></h4><ul><li>Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.</li><li>Cod QR pentru deschiderea rapidă de pe telefon.</li><li>README cu linkul și pașii de folosire la vedere.</li></ul><h4>1.1.0 <small>· 21.12.2026, 13:59</small></h4><ul><li>Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.</li><li>Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.</li></ul><h4>1.0.0 <small>· 21.12.2026, 13:51</small></h4><ul><li>Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.</li><li>Calcul cu formulele din Excel și editor de formule.</li><li>Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.</li><li>Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.</li></ul></div>
       <div class="card"><h3>Licență</h3><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div>
     </div>
   </section>
@@ -403,6 +424,14 @@ button.tag-f.on{background:var(--c);color:#fff}
 .ajutor summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;display:flex;align-items:center}
 .ajutor code{background:var(--bg);padding:1px 5px;border-radius:5px;color:var(--ink)}
 .ajutor li{margin:4px 0}
+.rprop{background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px;border:1.5px solid color-mix(in srgb,#1d8f4e 45%,transparent)}
+.rprop.err{border-color:var(--pink)}
+.rprop label{display:flex;gap:8px;align-items:center;font-weight:600}
+.rap .rprop input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;padding:0}
+.rprop code{display:block;overflow-wrap:anywhere;margin-top:4px}
+.rprop code{font-size:13px}
+.rprop small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.rprop .pv{font-size:13px;margin-top:4px}
 .aibox{margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--pink) 8%,var(--bg))}
 .gen{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .gen .sec2{min-height:56px;padding:0 20px;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
@@ -448,6 +477,15 @@ button.tag-f.on{background:var(--c);color:#fff}
       <div class="card">
         <div class="pas"><i>2</i><h2>Reguli</h2></div>
         <p class="sub">Se aplică în ordine pe fiecare rând. O coloană calculată adaugă un câmp nou. Un filtru păstrează doar rândurile unde formula e adevărată.</p>
+        <div class="aibox" style="margin:0 0 14px">
+          <label class="t" for="rAIcerere" style="margin-top:0">Spune ce vrei sau lipește o formulă</label>
+          <p class="sub" style="margin:0 0 8px">Câte o cerere pe rând. Asistentul găsește singur coloanele, scrie formula, o verifică pe primele rânduri și îți arată rezultatul. Merge și offline. Exemple: „TVA 21% pentru Valoare și Cost”, „luna din Data”, „dacă Cont începe cu 7 atunci Venit altfel Cheltuială”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Partener, suma Valoare, sortează descrescător după suma Valoare”, sau o formulă lipită: <code>=ROUND(E2*0,19;2)</code>.</p>
+          <div class="chips" id="rAsCol"></div>
+          <textarea id="rAIcerere" placeholder="Ex.: calculează TVA 21% din Valoare&#10;luna din Data&#10;grupează pe Luna, suma Valoare"></textarea>
+          <div class="bara"><button class="go" id="rAsBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Propune</button><button class="sec2" id="rAsAI">Întreabă AI-ul</button><button class="sec2" id="rAIbtn">AI-ul scrie tot setul</button></div>
+          <div class="stare" id="rAIstare" role="status"></div>
+          <div id="rAsRez"></div>
+        </div>
         <div id="rReguli"></div>
         <div class="bara"><button class="sec2" id="rAddCalc">+ Coloană calculată</button><button class="sec2" id="rAddFiltru">+ Filtru</button></div>
         <details class="ajutor"><summary>Cum scriu o formulă</summary>
@@ -459,12 +497,6 @@ button.tag-f.on{background:var(--c);color:#fff}
             <li>O regulă poate folosi coloanele calculate mai sus în listă.</li>
           </ul>
         </details>
-        <div class="aibox">
-          <label class="t" for="rAIcerere" style="margin-top:0">Descrie regulile, AI-ul le scrie</label>
-          <textarea id="rAIcerere" placeholder="Ex.: calculează TVA 21% și totalul cu TVA, separă veniturile (conturi 7xx) de cheltuieli (6xx), grupează pe luni și pe tip, cu suma și numărul de documente"></textarea>
-          <div class="bara"><button class="go" id="rAIbtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Scrie regulile cu AI</button></div>
-          <div class="stare" id="rAIstare" role="status"></div>
-        </div>
         <label class="t">Seturi de reguli</label>
         <div class="rgrid">
           <div><input id="rSetNume" placeholder="Numele setului (ex. Jurnal lunar)" aria-label="Numele setului"></div>
@@ -2111,6 +2143,316 @@ const Reguli = (() => {
 if (typeof module !== 'undefined') module.exports = { Reguli };
 
 </script>
+<script>/* asistent.js */
+// Asistent de formule: din cuvinte sau dintr-o formula lipita -> reguli corecte, fara lucru manual.
+// Merge offline (interpretor propriu) si, cand exista, foloseste si AI-ul (window.AI).
+const Asistent = (() => {
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const litera = c => { let s = ''; c++; while (c > 0) { const m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); } return s; };
+  const index = L => { let n = 0; for (const ch of L) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+
+  // ---------- 1. curatarea unei formule lipite ----------
+  // nume de functii din alte limbi ale Excel-ului (Excel in romana pastreaza de regula numele englezesti)
+  const FN = { SUMA: 'SUM', 'SUMA.DACA': 'SUMIF', DACA: 'IF', MEDIE: 'AVERAGE', ROTUNJ: 'ROUND', ROTUNJIRE: 'ROUND', CONTOR: 'COUNT',
+    'CONTOR.DACA': 'COUNTIF', MAXIM: 'MAX', MINIM: 'MIN', STANGA: 'LEFT', DREAPTA: 'RIGHT', SI: 'AND', SAU: 'OR', AZI: 'TODAY',
+    'CAUTARE.V': 'VLOOKUP', SUMME: 'SUMME', WENN: 'IF', RUNDEN: 'ROUND', SOMME: 'SUM', SI_: 'IF' };
+  function curata(text) {
+    let f = String(text || '').trim().replace(/^[„"“]|[”"]$/g, '').replace(/[\u2212\u2013]/g, '-').replace(/×/g, '*').replace(/÷/g, '/');
+    if (f.startsWith('=')) f = f.slice(1);
+    const note = [];
+    const bucati = f.split(/("(?:[^"]|"")*")/);
+    const areDouaPuncte = bucati.some((b, i) => i % 2 === 0 && b.includes(';'));
+    const out = bucati.map((b, i) => {
+      if (i % 2) return b;
+      if (areDouaPuncte) b = b.replace(/(\d),(\d)/g, '$1.$2').replace(/;/g, ',');
+      return b.replace(/\b([A-ZĂÂÎȘȚa-zăâîșț][A-Za-zĂÂÎȘȚăâîșț_.]*)\s*\(/g, (m, n) => {
+        const k = norm(n).toUpperCase();
+        if (FN[k] && FN[k] !== n.toUpperCase()) { note.push(`${n} → ${FN[k]}`); return FN[k] + '('; }
+        return n.toUpperCase() === n ? m : n.toUpperCase() + '(';
+      });
+    }).join('');
+    if (areDouaPuncte) note.unshift('separatorul „;” și virgula zecimală au fost convertite');
+    return { formula: out, note };
+  }
+
+  // ---------- 2. formula Excel cu adrese -> formula pe coloane ----------
+  // E2 -> [Valoare], E:E sau E2:E100 -> {Valoare}
+  function laColoane(formula, antete) {
+    const note = [], erori = [];
+    const numeCol = L => { const i = index(L); return antete[i] ? antete[i] : null; };
+    const bucati = formula.split(/("(?:[^"]|"")*")/);
+    const out = bucati.map((b, k) => k % 2 ? b : b
+      .replace(/(?<![\w.$\]])\$?([A-Z]{1,3})\$?\d*:\$?([A-Z]{1,3})\$?\d*(?![\w(])/g, (m, a, z) => {
+        if (a !== z) { erori.push(`Zona ${m} cuprinde mai multe coloane.`); return m; }
+        const n = numeCol(a); if (!n) { erori.push(`Coloana ${a} nu există în tabel.`); return m; }
+        note.push(`${m} → {${n}}`); return `{${n}}`;
+      })
+      .replace(/(?<![\w.:\]{])(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\w(:])/g, (m, d1, L, d2, r) => {
+        const n = numeCol(L); if (!n) { erori.push(`Coloana ${L} nu există în tabel.`); return m; }
+        if (d2) { erori.push(`${m} e o celulă fixă din afara tabelului. Scrie direct valoarea ei în formulă.`); return m; }
+        note.push(`${m} → [${n}]`); return `[${n}]`;
+      })).join('');
+    return { formula: out, note, erori };
+  }
+
+  // ---------- 3. intelegerea textului (offline) ----------
+  function gasesteColoane(text, coloane) {
+    const t = ' ' + norm(text) + ' ';
+    const gasite = [];
+    for (const c of [...coloane].sort((a, b) => b.length - a.length)) {
+      const n = norm(c);
+      if (!n) continue;
+      let i = t.indexOf(n);
+      while (i >= 0) {
+        const inainte = t[i - 1], dupa = t[i + n.length];
+        if (!/[a-z0-9]/.test(inainte || ' ') && !/[a-z0-9]/.test(dupa || ' ') && !gasite.some(g => i < g.i + g.n && g.i < i + n.length)) { gasite.push({ c, i, n: n.length }); break; }
+        i = t.indexOf(n, i + 1);
+      }
+    }
+    // [Nume] sau "Nume" scrise explicit
+    for (const m of String(text).matchAll(/[\[„"]([^\]”"]+)[\]”"]/g)) {
+      const c = coloane.find(x => norm(x) === norm(m[1]));
+      if (c && !gasite.some(g => g.c === c)) gasite.push({ c, i: t.indexOf(norm(m[1])), n: m[1].length });
+    }
+    return gasite.sort((a, b) => a.i - b.i).map(g => g.c);
+  }
+  const procent = t => { const m = norm(t).match(/(\d+(?:[.,]\d+)?)\s*(%|la suta|procent)/); return m ? Number(m[1].replace(',', '.')) / 100 : null; };
+  const numar = t => { const m = norm(t).match(/(?:^|[^\w])(-?\d+(?:[.,]\d+)?)(?![\w%])/); return m ? Number(m[1].replace(',', '.')) : null; };
+  const zecimale = t => { const m = norm(t).match(/(\d+)\s*zecimal/); return m ? Number(m[1]) : 2; };
+  const valoareText = v => isFinite(Number(v)) && String(v).trim() !== '' ? String(Number(v)) : `"${String(v).replace(/"/g, '""')}"`;
+  const OPS = [[/mai mare sau egal|>=|cel putin|minim/, '>='], [/mai mic sau egal|<=|cel mult|maxim/, '<='], [/mai mare|peste|>/, '>'], [/mai mic|sub|</, '<'],
+               [/diferit|nu este|nu e|!=|<>/, '<>'], [/egal|este|=|e /, '=']];
+  const op = t => { const n = norm(t); for (const [r, o] of OPS) if (r.test(n)) return o; return null; };
+
+  // "Valoare > 1000", "Tip este Venit" -> { o: '>', v: '1000' }
+  function conditie(fraza, c) {
+    const f = String(fraza), i = norm(f).indexOf(norm(c));
+    if (i < 0) return null;
+    const rest = f.slice(i + c.length);
+    const m = rest.match(/^\s*(?:care\s+)?(?:(>=|<=|<>|!=|>|<|=)|(este mai mare sau egal(?: cu)?|mai mare sau egal(?: cu)?|este mai mic sau egal(?: cu)?|mai mic sau egal(?: cu)?|este mai mare (?:decât|decat|ca)|mai mare (?:decât|decat|ca)|este mai mic (?:decât|decat|ca)|mai mic (?:decât|decat|ca)|peste|sub|cel puțin|cel putin|cel mult|diferit de|nu este|este egal cu|egal cu|este|e|de))\s*["„]?(.+?)["”]?\s*(?:atunci.*)?$/i);
+    if (!m) return null;
+    const o = m[1] ? (m[1] === '!=' ? '<>' : m[1]) : op(m[2]);
+    return { o, v: m[3].replace(/\s+(atunci|=>|->).*$/i, '').trim() };
+  }
+
+  function numeNou(text, implicit) {
+    const m = String(text).match(/(?:numit[aă]?|cu numele|coloana)\s+[„"]?([A-Za-zĂÂÎȘȚăâîșț0-9 _-]{2,30}?)[”"]?(?:\s*$|,|\.|\s+(?:din|ca|=|care))/i);
+    return m ? m[1].trim() : implicit;
+  }
+
+  // o propozitie -> o regula
+  function oRegula(fraza, coloane) {
+    const t = norm(fraza);
+    const C = gasesteColoane(fraza, coloane);
+    const p = procent(fraza);
+    // formula lipita sau scrisa direct
+    const eq = fraza.match(/^\s*([A-Za-zĂÂÎȘȚăâîșț0-9 _-]{1,40}?)\s*=\s*(.+)$/);
+    if (/^\s*=/.test(fraza) || (/[\[\]{}]/.test(fraza) && /[*+\/-]|\(/.test(fraza))) return null;
+    if (eq && !/[<>!]$/.test(eq[1]) && /[\[\]*+\/-]|\(/.test(eq[2])) {
+      const nume = eq[1].trim(), expr = eq[2].trim();
+      let f = expr;
+      for (const c of [...coloane].sort((a, b) => b.length - a.length)) f = f.replace(new RegExp(`(?<![\\[\\w])${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\]\\w])`, 'gi'), `[${c}]`);
+      return { tip: 'calcul', nume, formula: curata(f).formula, explicatie: `${nume} = ${f}` };
+    }
+    // filtre
+    if (/\b(doar|numai|pastreaza|filtr|exclude|elimina|scoate|fara randuri|ignora)\b/.test(t) && C.length) {
+      const c = C[0];
+      const negat = /\b(exclude|elimina|scoate|ignora)\b/.test(t);
+      if (/\b(gol|goale|lipsa|necompletat)/.test(t)) return { tip: 'filtru', nume: negat ? `Fără ${c} gol` : `Doar ${c} gol`, formula: negat ? `[${c}]<>""` : `[${c}]=""`, explicatie: (negat ? 'Elimină' : 'Păstrează') + ` rândurile cu ${c} gol` };
+      const inc = t.match(/incep[e]? cu\s+["„]?([^\s"”,.]+)/);
+      if (inc) { const v = inc[1]; const f = `LEFT([${c}],${v.length})="${v}"`; return { tip: 'filtru', nume: `${negat ? 'Fără' : 'Doar'} ${c} ${v}…`, formula: negat ? `NOT(${f})` : f, explicatie: `${negat ? 'Elimină' : 'Păstrează'} rândurile unde ${c} începe cu ${v}` }; }
+      const cont = t.match(/contine\s+["„]?([^"”,.]+?)["”]?(?:$|,|\.)/);
+      if (cont) { const f = `ISNUMBER(SEARCH("${cont[1].trim()}",[${c}]))`; return { tip: 'filtru', nume: `${negat ? 'Fără' : 'Doar'} ${c} cu „${cont[1].trim()}”`, formula: negat ? `NOT(${f})` : f, explicatie: `${negat ? 'Elimină' : 'Păstrează'} rândurile unde ${c} conține „${cont[1].trim()}”` }; }
+      const cd = conditie(fraza, c);
+      let o = cd ? cd.o : '=';
+      let v = cd ? cd.v : (/\bzero\b|\b0\b/.test(t) ? '0' : null);
+      if (v === null) return null;
+      if (/\bzero\b/.test(norm(v))) v = '0';
+      if (negat && o === '=') o = '<>'; else if (negat) o = { '>': '<=', '<': '>=', '>=': '<', '<=': '>', '<>': '=' }[o] || o;
+      return { tip: 'filtru', nume: `${c} ${o} ${v}`, formula: `[${c}]${o}${valoareText(v)}`, explicatie: `Păstrează rândurile unde ${c} ${o} ${v}` };
+    }
+    // TVA
+    if (/\btva\b/.test(t) && C.length) {
+      const c = C[0], cota = p ?? 0.21;
+      if (/\b(fara|din pretul cu|extrage|inclus|contine)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} fără TVA`), formula: `ROUND([${c}]/${1 + cota},2)`, explicatie: `${c} fără TVA (cota ${Math.round(cota * 100)}%)` };
+      if (/\b(cu tva|total|plus|adauga)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} cu TVA`), formula: `ROUND([${c}]*${1 + cota},2)`, explicatie: `${c} cu TVA (cota ${Math.round(cota * 100)}%)` };
+      return { tip: 'calcul', nume: numeNou(fraza, C.length > 1 ? `TVA ${c}` : 'TVA'), formula: `ROUND([${c}]*${cota},2)`, explicatie: `TVA ${Math.round(cota * 100)}% din ${c}` };
+    }
+    // procent / pondere din total
+    if (/\b(pondere|procent din total|% din total|cota parte|share)\b/.test(t) && C.length) {
+      const c = C[0]; return { tip: 'calcul', nume: numeNou(fraza, `Pondere ${c} %`), formula: `IF(SUM({${c}})=0,0,ROUND([${c}]/SUM({${c}})*100,2))`, explicatie: `${c} ca procent din totalul coloanei` };
+    }
+    if (p !== null && C.length && /\b(din|procent|reducere|discount|majorare|crestere|scade|adauga|comision|cota)\b/.test(t)) {
+      const c = C[0];
+      if (/\b(reducere|discount|scade|minus)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} după reducere`), formula: `ROUND([${c}]*${1 - p},2)`, explicatie: `${c} minus ${p * 100}%` };
+      if (/\b(majorare|crestere|adauga|plus)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} majorat`), formula: `ROUND([${c}]*${1 + p},2)`, explicatie: `${c} plus ${p * 100}%` };
+      return { tip: 'calcul', nume: numeNou(fraza, `${p * 100}% din ${c}`), formula: `ROUND([${c}]*${p},2)`, explicatie: `${p * 100}% din ${c}` };
+    }
+    // luna / anul / ziua
+    if (/\b(luna|anul|an|ziua|trimestru)\b/.test(t) && C.length) {
+      const c = C[0];
+      if (/trimestru/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, 'Trimestru'), formula: `IF(ISNUMBER([${c}]),"T"&ROUNDUP(MONTH([${c}])/3,0),"T"&ROUNDUP(VALUE(MID([${c}],6,2))/3,0))`, explicatie: `trimestrul din ${c}` };
+      if (/\b(anul|an)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, 'Anul'), formula: `IF(ISNUMBER([${c}]),YEAR([${c}]),LEFT([${c}],4))`, explicatie: `anul din ${c}` };
+      if (/\bziua\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, 'Ziua'), formula: `IF(ISNUMBER([${c}]),DAY([${c}]),VALUE(MID([${c}],9,2)))`, explicatie: `ziua din ${c}` };
+      return { tip: 'calcul', nume: numeNou(fraza, 'Luna'), formula: `IF(ISNUMBER([${c}]),TEXT([${c}],"yyyy-mm"),LEFT([${c}],7))`, explicatie: `luna (an-lună) din ${c}` };
+    }
+    // daca ... atunci ... altfel
+    const daca = fraza.match(/dac[aă]\s+(.+?)\s+(?:atunci|=>|->|,)\s*["„]?(.+?)["”]?\s*(?:,?\s*altfel\s*["„]?(.+?)["”]?)?\s*$/i);
+    if (daca && C.length) {
+      const c = C[0], cond = norm(daca[1]);
+      let test;
+      const inc = cond.match(/incep[e]? cu\s+["„]?([^\s"”]+)/);
+      if (inc) test = `LEFT([${c}],${inc[1].length})="${inc[1]}"`;
+      else if (/contine/.test(cond)) { const w = cond.split('contine')[1].trim().replace(/["„”]/g, ''); test = `ISNUMBER(SEARCH("${w}",[${c}]))`; }
+      else { const cd = conditie(daca[1], c); if (!cd) return null; test = `[${c}]${cd.o}${valoareText(cd.v)}`; }
+      const da = daca[2].trim(), nu = (daca[3] || '').trim();
+      const vv = x => C.slice(1).find(k => norm(k) === norm(x)) ? `[${C.slice(1).find(k => norm(k) === norm(x))}]` : valoareText(x);
+      return { tip: 'calcul', nume: numeNou(fraza, 'Categorie'), formula: `IF(${test},${vv(da)},${nu ? vv(nu) : '""'})`, explicatie: `dacă ${daca[1]} atunci ${da}${nu ? ', altfel ' + nu : ''}` };
+    }
+    // operatii intre coloane
+    if (C.length >= 2) {
+      const [a, b] = C;
+      if (/\b(diferenta|scade|minus|fara)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${a} - ${b}`), formula: `[${a}]-[${b}]`, explicatie: `${a} minus ${b}` };
+      if (/\b(inmulte|ori|produs|x)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${a} × ${b}`), formula: `[${a}]*[${b}]`, explicatie: `${a} înmulțit cu ${b}` };
+      if (/\b(impart|raport|per|la)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${a} / ${b}`), formula: `IF(OR([${b}]="",[${b}]=0),0,[${a}]/[${b}])`, explicatie: `${a} împărțit la ${b} (0 dacă ${b} e 0)` };
+      if (/\b(media|medie)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, 'Media'), formula: `AVERAGE(${C.map(c => `[${c}]`).join(',')})`, explicatie: `media dintre ${C.join(', ')}` };
+      if (/\b(concat|lipeste|uneste|combina)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, C.join(' ')), formula: C.map(c => `[${c}]`).join('&" "&'), explicatie: `textul din ${C.join(', ')} unit` };
+      if (/\b(aduna|suma|plus|total|adunat)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, 'Total'), formula: `SUM(${C.map(c => `[${c}]`).join(',')})`, explicatie: `suma dintre ${C.join(', ')}` };
+    }
+    if (C.length === 1) {
+      const c = C[0], n = numar(fraza.replace(c, ''));
+      if (/\b(rotunj)/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} rotunjit`), formula: `ROUND([${c}],${zecimale(t)})`, explicatie: `${c} rotunjit la ${zecimale(t)} zecimale` };
+      if (/\b(curs|euro|eur|lei|ron|usd)\b/.test(t) && n) {
+        const inLei = /\b(in lei|lei|ron)\b/.test(t) && !/\bin (euro|eur|usd)\b/.test(t);
+        return { tip: 'calcul', nume: numeNou(fraza, inLei ? `${c} în lei` : `${c} în valută`), formula: inLei ? `ROUND([${c}]*${n},2)` : `ROUND([${c}]/${n},2)`, explicatie: `${c} ${inLei ? 'înmulțit' : 'împărțit'} la cursul ${n}` };
+      }
+      if (n !== null && /\b(inmulte|ori)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} × ${n}`), formula: `[${c}]*${n}`, explicatie: `${c} × ${n}` };
+      if (n !== null && /\b(imparte|impartit)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} / ${n}`), formula: `[${c}]/${n}`, explicatie: `${c} / ${n}` };
+      if (n !== null && /\b(adauga|plus|aduna)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} + ${n}`), formula: `[${c}]+${n}`, explicatie: `${c} + ${n}` };
+      if (n !== null && /\b(scade|minus)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} - ${n}`), formula: `[${c}]-${n}`, explicatie: `${c} - ${n}` };
+      if (/\b(absolut|pozitiv)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} absolut`), formula: `ABS([${c}])`, explicatie: `valoarea absolută a lui ${c}` };
+      if (/\b(majuscul|litere mari)\b/.test(t)) return { tip: 'calcul', nume: numeNou(fraza, `${c} MAJUSCULE`), formula: `UPPER([${c}])`, explicatie: `${c} cu litere mari` };
+      if (/\b(primele|primii)\s+(\d+)/.test(t)) { const k = t.match(/\b(primele|primii)\s+(\d+)/)[2]; return { tip: 'calcul', nume: numeNou(fraza, `${c} (primele ${k})`), formula: `LEFT([${c}],${k})`, explicatie: `primele ${k} caractere din ${c}` }; }
+    }
+    return null;
+  }
+
+  // organizare: "grupeaza pe Luna si Tip, suma Valoare si numar, sorteaza descrescator dupa Suma Valoare"
+  function organizare(text, coloane) {
+    const t = norm(text), o = {};
+    const g = t.match(/grupeaz\w*\s+(?:pe|dupa|după)\s+(.+?)(?:[,.;]|\s+(?:cu|si fa|apoi suma|suma|numar|media|sorteaz)|$)/);
+    if (g) o.grupare = gasesteColoane(g[1], coloane).slice(0, 2);
+    const ag = [], tAg = t.replace(/sorteaz.*$/, '');
+    const F = { suma: /\b(suma|totalul|total|adun)\w*\s+(?:pe\s+|din\s+|lui\s+)?/, numar: /\b(numar|numarul|cate|count)\w*\s+(?:de\s+)?/, medie: /\b(media|medie)\s+(?:pe\s+|lui\s+)?/, min: /\b(minim|minimul|cel mai mic)\s+/, max: /\b(maxim|maximul|cel mai mare)\s+/ };
+    for (const [fn, r] of Object.entries(F)) {
+      const re = new RegExp(r.source + '([a-z0-9 _%-]+?)(?=[,.;]|\\s+si\\s|\\s+(?:suma|numar|media|minim|maxim|sorteaz)|$)', 'g');
+      for (const m of tAg.matchAll(re)) { const c = gasesteColoane(m[2] || m[1], coloane)[0]; if (c && !ag.some(x => x.functie === fn && x.coloana === c)) ag.push({ functie: fn, coloana: c }); }
+    }
+    if (ag.length) o.agregari = ag;
+    const s = t.match(/sorteaz\w*\s+(?:(descrescator|crescator)\s+)?(?:dupa|după|pe)\s+(.+?)(?:\s+(descrescator|crescator))?(?:[,.;]|$)/);
+    if (s) {
+      const dir = (s[1] || s[3] || 'crescator') === 'descrescator' ? 'desc' : 'asc';
+      const tinta = s[2].trim();
+      const F2 = { suma: 'Suma', numar: 'Număr', medie: 'Media', min: 'Minim', max: 'Maxim' };
+      const a = ag.find(x => norm(tinta).includes(norm(x.coloana)) && norm(tinta).includes(norm(F2[x.functie]).slice(0, 4)));
+      o.sortare = { coloana: a ? `${F2[a.functie]} ${a.coloana}` : (gasesteColoane(tinta, coloane)[0] || ''), directie: dir };
+    }
+    const top = t.match(/\b(?:primele|top)\s+(\d+)/); if (top && /grup|top/.test(t)) o.top = Number(top[1]);
+    return Object.keys(o).length ? o : null;
+  }
+
+  // textul utilizatorului -> propunere completa (offline)
+  function interpreteaza(text, coloane) {
+    const reguli = [], neintelese = [];
+    let col = [...coloane];
+    const pareFormula = l => /^\s*=/.test(l) || (/\b[A-Z]{1,3}\$?\d+\b/.test(l) && /\(/.test(l));
+    const fraze = String(text).split(/\n+/).flatMap(l => pareFormula(l) ? [l] : l.split(/;\s*|\.\s+(?=[A-ZĂÂÎȘȚa-z])|,\s*(?:apoi|si apoi|și apoi)\s+/)).map(s => s.trim()).filter(Boolean);
+    let org = null;
+    for (const f of fraze) {
+      if (/^\s*=|[\[{]|\b[A-Z]{1,3}\$?\d+\b/.test(f) && /[(*+\/-]/.test(f) && !/^\s*[A-Za-zĂÂÎȘȚăâîșț ]+\s*=\s*[^=]/.test(f) ) {
+        const c = curata(f); const r = laColoane(c.formula, coloane);
+        reguli.push({ tip: 'calcul', nume: 'Calcul ' + (reguli.length + 1), formula: r.formula, explicatie: 'formula lipită, adaptată la coloane' + (r.note.length ? ': ' + r.note.join(', ') : ''), erori: r.erori, note: c.note });
+        continue;
+      }
+      if (/grupeaz|sorteaz|\btop\b/.test(norm(f))) { org = { ...(org || {}), ...organizare(f, col) }; continue; }
+      // aceeasi operatie pe mai multe coloane: "TVA 21% pentru Valoare si Cost"
+      const C = gasesteColoane(f, col);
+      const r = oRegula(f, col);
+      if (r && r.tip === 'calcul' && C.length > 1 && /\b(pentru|la|pe)\b/.test(norm(f)) && /( si |,)/.test(' ' + norm(f) + ' ') && !/\b(diferenta|inmulte|imparte|aduna|suma|media|concat|daca)\b/.test(norm(f)) && !/=/.test(f)) {
+        for (const c of C) { const x = oRegula(f.replace(/\b(pentru|la|pe)\b.*$/i, `pentru ${c}`), [c, ...col.filter(k => k !== c)]); if (x) { x.nume = `${x.nume.replace(new RegExp(c, 'i'), '').trim() || x.nume} ${c}`.trim(); reguli.push(x); } }
+        col = col.concat(reguli.map(x => x.nume)); continue;
+      }
+      if (r) { reguli.push(r); if (r.tip === 'calcul') col = col.concat(r.nume); continue; }
+      const o = organizare(f, col);
+      if (o) { org = { ...(org || {}), ...o }; continue; }
+      neintelese.push(f);
+    }
+    return { reguli, organizare: org, neintelese };
+  }
+
+  // ---------- 4. pentru foile de calcul (Calcul): etichete -> celule ----------
+  function etichete(model, foaiePref) {
+    const harta = new Map();
+    for (const foaie of model.foi) {
+      const id = model.hf.getSheetId(foaie);
+      const vals = model.hf.getSheetValues(id);
+      vals.forEach((row, r) => row.forEach((v, c) => {
+        if (typeof v !== 'string' || !v.trim() || v.length > 60) return;
+        for (let k = c + 1; k < Math.min(row.length, c + 8); k++) {
+          const w = row[k];
+          const formula = model.hf.doesCellHaveFormula({ sheet: id, row: r, col: k });
+          if (typeof w === 'number' || formula) {
+            const adr = litera(k) + (r + 1), cheie = norm(v);
+            if (!harta.has(cheie) || foaie === foaiePref) harta.set(cheie, { foaie, adr, eticheta: v.trim() });
+            break;
+          }
+          if (w !== null && w !== '' && typeof w === 'string') break;
+        }
+      }));
+    }
+    for (const n of model.nume || []) if (n.cheie) { const i = n.cheie.lastIndexOf('!'); harta.set(norm(n.nume), { foaie: n.cheie.slice(0, i), adr: n.cheie.slice(i + 1), eticheta: n.nume, definit: true }); }
+    return harta;
+  }
+  // [Subtotal]*19% -> D6*0.19 (pe foaia data)
+  function laCelule(text, harta, foaie) {
+    let { formula, note } = curata(text);
+    const erori = [];
+    formula = formula.replace(/(\d+(?:\.\d+)?)\s*%/g, (m, n) => { note.push(`${m} → ${Number(n) / 100}`); return String(Number(n) / 100); });
+    formula = formula.replace(/\[([^\]]+)\]/g, (m, n) => {
+      const x = harta.get(norm(n));
+      if (!x) { erori.push(`Nu găsesc eticheta „${n}”.`); return m; }
+      const ref = x.definit ? x.eticheta : (x.foaie === foaie ? x.adr : `'${x.foaie}'!${x.adr}`.replace(/^'([A-Za-z_]\w*)'!/, '$1!'));
+      note.push(`[${n}] → ${ref}`); return ref;
+    });
+    return { formula, note, erori };
+  }
+  // "TVA = Subtotal * 19%" sau "in D12 pune Total * 2" -> {celula?, eticheta?, formula}
+  function frazaCalcul(text, harta) {
+    let t = String(text).trim(), celula = null, eticheta = null;
+    const inCel = t.match(/(?:^|\s)(?:în|in)\s+(?:celula\s+)?\$?([A-Z]{1,3})\$?(\d+)\b/i);
+    if (inCel) { celula = (inCel[1] + inCel[2]).toUpperCase(); t = t.replace(inCel[0], '').replace(/^\s*(pune|scrie|calculeaza|calculează)\s*/i, '').trim(); }
+    const eq = t.match(/^([A-Za-zĂÂÎȘȚăâîșț0-9 _%().-]{1,40}?)\s*=\s*(.+)$/);
+    let expr = t;
+    if (eq && !/^=/.test(t)) { eticheta = eq[1].trim(); expr = eq[2]; }
+    expr = expr.replace(/^(pune|scrie|calculeaza|calculează)\s+/i, '');
+    if (!/^=/.test(expr.trim())) {
+      // etichete scrise fara paranteze -> [eticheta]
+      const etich = [...harta.values()].map(x => x.eticheta).sort((a, b) => b.length - a.length);
+      for (const e of etich) {
+        const re = new RegExp(`(?<![\\[\\w])${e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\]\\w])`, 'gi');
+        expr = expr.replace(re, `[${e}]`);
+      }
+      let d = 0; expr = [...expr].map((ch, i, a) => { if (ch === '(') d++; if (ch === ')') d--; return ch === ',' && d === 0 && /\d/.test(a[i - 1] || '') && /\d/.test(a[i + 1] || '') ? '.' : ch; }).join('');
+      expr = expr.replace(/\bori\b|×|\bx\b/gi, '*').replace(/\bplus\b/gi, '+').replace(/\bminus\b/gi, '-').replace(/\bîmpărțit la\b|\bimpartit la\b/gi, '/');
+    }
+    return { celula, eticheta, expr };
+  }
+
+  return { curata, laColoane, interpreteaza, etichete, laCelule, frazaCalcul, norm, litera };
+})();
+if (typeof module !== 'undefined') module.exports = { Asistent };
+
+</script>
 <script>/* ai.js */
 // Asistentul AI: Anthropic sau OpenAI, cu cheia utilizatorului.
 {
@@ -2394,6 +2736,7 @@ function deseneaza() {
       <span class="mut"><button class="mic" data-a="sus" aria-label="Mută mai sus">↑</button><button class="mic" data-a="jos" aria-label="Mută mai jos">↓</button><button class="mic del" data-a="x" aria-label="Șterge regula">✕</button></span>
     </div>`).join('') : '<p class="sub">Nicio regulă încă. Adaugă una sau las-o pe AI să le scrie.</p>';
   deseneazaOrg(cols);
+  if ($('rAsCol')) $('rAsCol').innerHTML = cols.map(c => `<button class="chip" data-t="${esc(c)}">${esc(c)}</button>`).join('');
 }
 
 function deseneazaOrg(cols) {
@@ -2495,6 +2838,119 @@ function continutRaport(u, cuComentariu) {
 }
 
 $('rGen').addEventListener('click', genereaza);
+
+// ---------- asistentul: din cuvinte sau formula lipita -> reguli verificate ----------
+let propuneri = null;
+const ASIS = () => typeof Asistent !== 'undefined';
+function verifica(lista) {
+  const s = sursa(); if (!s) return lista;
+  const prob = s.randuri.slice(0, 6), baza = cfg.reguli.filter(r => String(r.formula || '').trim());
+  const acc = [];
+  for (const r of lista) {
+    const res = Reguli.aplica(HyperFormula, s.antete, prob, [...baza, ...acc, r]);
+    const er = res.erori.find(e => e.regula === r.nume) || (r.erori && r.erori.length ? { mesaj: r.erori.join(' ') } : null);
+    const ci = res.antete.indexOf(r.nume);
+    r.eroare = er ? er.mesaj : '';
+    r.exemplu = r.tip === 'filtru' ? `păstrează ${res.randuri.length} din ${prob.length} rânduri de probă` : res.randuri.slice(0, 3).map(x => fmtv(x[ci])).join(' · ');
+    r.ales = !r.eroare;
+    acc.push(r);
+  }
+  return lista;
+}
+const fmtv = v => typeof v === 'number' ? nf.format(v) : (v === null || v === undefined || v === '' ? '—' : String(v));
+function deseneazaProp() {
+  if (!propuneri) { $('rAsRez').innerHTML = ''; return; }
+  const { reguli, organizare, neintelese, sursaP } = propuneri;
+  const F2 = { suma: 'Suma', numar: 'Număr', medie: 'Media', min: 'Minim', max: 'Maxim' };
+  $('rAsRez').innerHTML = (reguli.length ? reguli.map((r, i) => `<div class="rprop${r.eroare ? ' err' : ''}"><label><input type="checkbox" data-i="${i}"${r.ales ? ' checked' : ''}> ${r.tip === 'filtru' ? 'Filtru' : 'Coloană'}: ${esc(r.nume)}</label>
+      <code>${esc(r.formula)}</code><small>${esc(r.explicatie || '')}${r.note && r.note.length ? ' · am adaptat: ' + esc(r.note.join(', ')) : ''}</small>
+      <div class="pv">${r.eroare ? `<b>Problemă:</b> ${esc(r.eroare)}` : `Probă: ${esc(r.exemplu)}`}</div></div>`).join('') : '') +
+    (organizare ? `<div class="rprop"><label><input type="checkbox" id="rAsOrg" checked> Organizare</label><small>${[
+      organizare.grupare && organizare.grupare.length ? 'grupare după ' + organizare.grupare.map(esc).join(', ') : '',
+      organizare.agregari && organizare.agregari.length ? 'totaluri: ' + organizare.agregari.map(a => esc(F2[a.functie] + ' ' + a.coloana)).join(', ') : '',
+      organizare.sortare && organizare.sortare.coloana ? `sortare după ${esc(organizare.sortare.coloana)} ${organizare.sortare.directie === 'desc' ? 'descrescător' : 'crescător'}` : '',
+      organizare.top ? `doar primele ${organizare.top}` : ''].filter(Boolean).join(' · ')}</small></div>` : '') +
+    (neintelese.length ? `<p class="sub" style="margin-top:8px"><b>Nu am înțeles:</b> ${neintelese.map(esc).join(' · ')}.${aiDisponibil() ? ' Încearcă „Întreabă AI-ul”.' : ' Reformulează cu numele exacte ale coloanelor.'}</p>` : '') +
+    ((reguli.length || organizare) ? `<div class="bara"><button class="go" id="rAsAplica">Adaugă selectate</button><button class="mic del" id="rAsRenunt">Renunță</button><span class="dep">${esc(sursaP)}</span></div>` : '');
+}
+function coloaneActuale() { const s = sursa(); return s ? coloaneDupaReguli(s.antete) : []; }
+
+$('rAsBtn').addEventListener('click', () => {
+  const t = $('rAIcerere').value.trim();
+  if (!sursa()) { $('rAIstare').textContent = 'Încarcă întâi un fișier cu date.'; return; }
+  if (!t) { $('rAIstare').textContent = 'Scrie ce vrei sau lipește o formulă.'; return; }
+  const r = Asistent.interpreteaza(t, coloaneActuale());
+  propuneri = { reguli: verifica(r.reguli), organizare: r.organizare, neintelese: r.neintelese, sursaP: 'interpretat offline' };
+  $('rAIstare').textContent = r.reguli.length || r.organizare ? 'Verifică propunerile, apoi apasă „Adaugă selectate”.' : '';
+  deseneazaProp();
+});
+
+const SYS_AS = `Transformi cereri în reguli pentru un tabel de date contabile (România).
+Răspunde DOAR cu JSON: {"reguli":[{"tip":"calcul"|"filtru","nume":"...","formula":"...","explicatie":"..."}],"organizare":{"grupare":[],"agregari":[{"functie":"suma|numar|medie|min|max","coloana":"..."}],"sortare":{"coloana":"","directie":"asc|desc"},"top":0} sau null}
+Formulele sunt formule Excel fără „=”, funcții în engleză, virgulă ca separator. [Coloană] = valoarea de pe rândul curent, {Coloană} = toată coloana. Folosește exact numele coloanelor primite (sau ale coloanelor calculate definite mai sus în listă).`;
+async function aiPropune(t, eroriPrec) {
+  const s = sursa();
+  const ctx = JSON.stringify({ coloane: coloaneActuale(), exemple: s.randuri.slice(0, 5) });
+  const j = await window.AI.intreaba(SYS_AS, `Tabelul: ${ctx}\nCererea: ${t}` + (eroriPrec ? `\nÎncercarea anterioară a avut erorile: ${eroriPrec}. Corectează-le.` : ''), true);
+  const reguli = (j && Array.isArray(j.reguli) ? j.reguli : []).filter(r => r && r.formula).map(r => {
+    const c = Asistent.curata(String(r.formula)); const l = Asistent.laColoane(c.formula, s.antete);
+    return { tip: r.tip === 'filtru' ? 'filtru' : 'calcul', nume: String(r.nume || 'Calcul'), formula: l.formula, explicatie: String(r.explicatie || ''), note: [...c.note, ...l.note] };
+  });
+  return { reguli: verifica(reguli), organizare: j && j.organizare && typeof j.organizare === 'object' ? j.organizare : null };
+}
+$('rAsAI').addEventListener('click', async () => {
+  const t = $('rAIcerere').value.trim();
+  if (!sursa() || !t) { $('rAIstare').textContent = !t ? 'Scrie ce vrei.' : 'Încarcă întâi un fișier cu date.'; return; }
+  if (!aiDisponibil()) { $('rAIstare').textContent = (window.AI?.motiv?.() || 'Asistentul AI nu e disponibil aici.') + ' „Propune” merge și fără AI.'; return; }
+  $('rAsAI').disabled = true; $('rAIstare').textContent = 'AI-ul scrie regulile…';
+  try {
+    let r = await aiPropune(t);
+    const er = r.reguli.filter(x => x.eroare).map(x => `${x.nume}: ${x.eroare}`).join('; ');
+    if (er) { $('rAIstare').textContent = 'Corectez o eroare…'; r = await aiPropune(t, er); }
+    propuneri = { ...r, neintelese: [], sursaP: 'propus de AI' };
+    $('rAIstare').textContent = 'Verifică propunerile, apoi apasă „Adaugă selectate”.';
+    deseneazaProp();
+  } catch (e) { $('rAIstare').textContent = (e && e.message) || 'AI-ul nu a reușit.'; }
+  finally { $('rAsAI').disabled = false; }
+});
+$('rAsRez').addEventListener('change', e => { const i = e.target.dataset.i; if (i !== undefined) propuneri.reguli[i].ales = e.target.checked; });
+$('rAsRez').addEventListener('click', e => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'rAsRenunt') { propuneri = null; deseneazaProp(); $('rAIstare').textContent = ''; }
+  if (id === 'rAsAplica') {
+    const alese = propuneri.reguli.filter(r => r.ales);
+    cfg.reguli.push(...alese.map(r => ({ tip: r.tip, nume: r.nume, formula: r.formula })));
+    const o = propuneri.organizare;
+    if (o && $('rAsOrg')?.checked) {
+      if (o.grupare && o.grupare.length) cfg.grupare = [o.grupare[0] || '', o.grupare[1] || ''];
+      if (o.agregari && o.agregari.length) cfg.agregari = o.agregari.filter(a => a.coloana).map(a => ({ coloana: a.coloana, functie: F[a.functie] ? a.functie : 'suma' }));
+      if (o.sortare && o.sortare.coloana) cfg.sortare = { coloana: o.sortare.coloana, directie: o.sortare.directie === 'desc' ? 'desc' : 'asc' };
+      if (o.top) cfg.top = Number(o.top) || 0;
+    }
+    propuneri = null; deseneazaProp(); deseneaza();
+    $('rAIstare').textContent = `Am adăugat ${alese.length} ${alese.length === 1 ? 'regulă' : 'reguli'}${o && $('rAsOrg') ? ' și organizarea' : ''}. Apasă „Generează raportul”.`;
+    $('rAIcerere').value = '';
+  }
+});
+$('rAIcerere').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('rAsBtn').click(); } });
+$('rAsCol').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  const ta = $('rAIcerere'), p = ta.selectionStart ?? ta.value.length;
+  ta.value = ta.value.slice(0, p) + b.dataset.t + ta.value.slice(ta.selectionEnd ?? p); ta.focus();
+});
+
+// formula scrisa de mana: traduce ; , virgula zecimala, adrese E2 -> [Coloana]
+$('rReguli').addEventListener('focusout', e => {
+  if (e.target.dataset.k !== 'formula' || !ASIS()) return;
+  const v = e.target.value.trim(); if (!v) return;
+  const s = sursa(); if (!s) return;
+  const c = Asistent.curata(v), l = Asistent.laColoane(c.formula, s.antete);
+  if (l.formula !== v) {
+    const i = e.target.closest('.regula').dataset.i;
+    cfg.reguli[i].formula = l.formula; e.target.value = l.formula; pastreaza();
+    stare(`Am adaptat formula: ${[...c.note, ...l.note].join(', ')}${l.erori.length ? '. ' + l.erori.join(' ') : ''}`);
+  }
+});
 $('rFiecare').addEventListener('click', async () => {
   const lista = window.ExcelCalc.deschise ? window.ExcelCalc.deschise() : [];
   if (lista.length < 2) { stare('Deschide cel puțin două fișiere.'); return; }
@@ -2862,7 +3318,7 @@ const INCEARCA = {
   calcul() { deschide('factura'); location.hash = 'calcul'; },
   formula() {
     deschide('factura'); location.hash = 'calcul';
-    setTimeout(() => { $('detFormule').open = true; $('fxFoaie').value = 'Factura'; $('fxCelula').value = 'D11'; $('fxFormula').value = '=ROUND(D9/5,2)'; $('fx').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+    setTimeout(() => { $('detFormule').open = true; $('axText').value = 'Total EUR = Total de plata / 4,97'; $('axCalc').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('axBtn').click(); }, 120);
   },
   raport() { deschide('noiembrie'); window.Rapoarte.aplicaSet(window.Rapoarte.reguliDinExcel(xlsx(exReguli()))); window.Rapoarte.combina(false); location.hash = 'rapoarte'; },
   combina() { deschide('noiembrie'); deschide('decembrie'); window.Rapoarte.aplicaSet(window.Rapoarte.reguliDinExcel(xlsx(exReguli()))); window.Rapoarte.combina(true, [EXEMPLE.noiembrie.nume, EXEMPLE.decembrie.nume]); location.hash = 'rapoarte'; },
@@ -2876,9 +3332,9 @@ const CAZURI = [
   { id: 'calcul', icon: 'calc', titlu: 'Am un Excel cu formule și vreau să schimb cifrele', cand: 'Facturi, oferte, calcule de impozit, orice foaie unde câteva cifre dau un rezultat.',
     pasi: [['upload', 'Apasă <b>Încarcă Excel</b> sus sau trage fișierul pe pagină.'], ['edit', 'La <b>Calcul</b>, schimbă cifrele din <b>Intrări</b>.'], ['check', 'Rezultatele se recalculează pe loc, cu diferența față de valorile inițiale.'], ['down', 'Apasă <b>Descarcă Excel recalculat</b>.']], ex: ['factura'] },
   { id: 'formula', icon: 'fx', titlu: 'Vreau să adaug sau să modific o formulă', cand: 'Lipsește un calcul, o cotă s-a schimbat sau vrei un rezultat în plus.',
-    pasi: [['upload', 'Încarcă fișierul.'], ['fx', 'La <b>Calcul</b>, deschide <b>Formule</b> și apasă <b>Editează</b> pe o formulă, sau scrie foaia, celula și formula nouă.'], ['check', 'Apasă <b>Aplică</b>. Totul se recalculează.'], ['down', 'Descarcă fișierul. Formula nouă e în el.']], ex: ['factura'] },
+    pasi: [['upload', 'Încarcă fișierul.'], ['spark', 'La <b>Calcul → Formule</b>, scrie la <b>Spune ce vrei</b>, de exemplu „Total EUR = Total de plata / 4,97”, sau lipește o formulă din Excel (merge și cu „;”).'], ['check', 'Apasă <b>Propune</b>: vezi celula, formula și rezultatul. Apoi <b>Aplică</b>.'], ['fx', 'Sau apasă <b>Editează</b> pe o formulă existentă și modific-o direct.'], ['down', 'Descarcă fișierul. Formula nouă e în el.']], ex: ['factura'] },
   { id: 'raport', icon: 'chart', titlu: 'Am un tabel cu date și vreau un raport', cand: 'Jurnale, extrase, liste de facturi, vânzări: un rând pe fiecare înregistrare.',
-    pasi: [['upload', 'Încarcă tabelul.'], ['rules', 'La <b>Rapoarte</b>, adaugă <b>reguli</b>: coloane calculate (TVA, lună, tip) și filtre.'], ['group', 'La <b>Organizare</b>, alege gruparea și totalurile.'], ['chart', 'Apasă <b>Generează raportul</b>.'], ['down', 'Descarcă raportul ca <b>Excel</b> sau <b>HTML</b> (pentru PDF).']], ex: ['noiembrie'] },
+    pasi: [['upload', 'Încarcă tabelul.'], ['spark', 'La <b>Rapoarte</b>, scrie la <b>Spune ce vrei</b>, câte o cerere pe rând („luna din Data”, „TVA 21% pentru Valoare”, „doar rândurile unde Valoare > 1000”) și apasă <b>Propune</b> → <b>Adaugă selectate</b>.'], ['group', 'La <b>Organizare</b>, alege gruparea și totalurile.'], ['chart', 'Apasă <b>Generează raportul</b>.'], ['down', 'Descarcă raportul ca <b>Excel</b> sau <b>HTML</b> (pentru PDF).']], ex: ['noiembrie'] },
   { id: 'combina', icon: 'merge', titlu: 'Am mai multe fișiere, de exemplu unul pe lună', cand: 'Vrei un singur raport din toate, sau câte un raport pentru fiecare.',
     pasi: [['files', 'Încarcă toate fișierele odată (selectează-le cu Ctrl sau Shift).'], ['merge', 'La <b>Rapoarte</b>, alege <b>Combină fișierele deschise</b> și bifează ce intră.'], ['rules', 'Regulile se aplică pe toate. Coloana <b>Fișier</b> arată sursa fiecărui rând.'], ['chart', '<b>Generează raportul</b> sau <b>Un raport pentru fiecare fișier</b>.']], ex: ['noiembrie', 'decembrie'] },
   { id: 'reguli', icon: 'excel', titlu: 'Am deja logica de calcul într-un Excel', cand: 'Vrei să scrii sau să păstrezi regulile în Excel și să le refolosești lunar.',
@@ -2905,6 +3361,149 @@ document.getElementById('v-ghid').addEventListener('click', e => {
   const t = e.target.closest('[data-try]'); if (t) { try { INCEARCA[t.dataset.try](); } catch (err) { stare('Exemplul nu a putut fi deschis: ' + err.message); } }
 });
 $('gToate').addEventListener('click', async () => { for (const k of Object.keys(EXEMPLE)) await descarcaEx(k); stare('Am descărcat toate exemplele.'); });
+}
+
+</script>
+<script>/* asistent-ui.js */
+// Asistentul din Calcul: "spune ce vrei" sau "lipeste o formula" -> propunere verificata -> Aplica.
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 4 });
+const fmt = v => typeof v === 'number' ? nf.format(v) : (v ?? '');
+const E = () => window.ExcelCalc;
+let prop = null;
+
+function foaieCurenta() { const m = E().model(); return ($('fxFoaie').value && m.foi.includes($('fxFoaie').value)) ? $('fxFoaie').value : m.foi[0]; }
+
+function pozitieNoua(m, foaie) {
+  const id = m.hf.getSheetId(foaie), vals = m.hf.getSheetValues(id);
+  const cnt = {};
+  for (const f of m.formule) if (f.cheie.startsWith(foaie + '!')) { const L = f.cheie.slice(foaie.length + 1).match(/^[A-Z]+/)[0]; cnt[L] = (cnt[L] || 0) + 1; }
+  const col = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]?.[0] || 'B';
+  return { cel: col + (vals.length + 1), etichetaCel: col !== 'A' ? 'A' + (vals.length + 1) : null };
+}
+
+function previzualizare(m, foaie, formula) {
+  try {
+    const v = m.hf.calculateFormula('=' + formula, m.hf.getSheetId(foaie));
+    if (v && typeof v === 'object' && 'type' in v) return { eroare: `${v.value}${v.message ? ' – ' + v.message : ''}` };
+    if (Array.isArray(v)) return { eroare: 'Formula întoarce mai multe valori; folosește o singură celulă.' };
+    return { valoare: v };
+  } catch (e) { return { eroare: e.message }; }
+}
+
+function construieste(text, sursa) {
+  const m = E().model(), foaie = foaieCurenta();
+  const harta = Asistent.etichete(m, foaie);
+  const f = Asistent.frazaCalcul(text, harta);
+  const r = Asistent.laCelule(f.expr, harta, foaie);
+  let cel = f.celula, etCel = null;
+  if (!cel) { const p = pozitieNoua(m, foaie); cel = p.cel; etCel = f.eticheta ? p.etichetaCel : null; }
+  else if (f.eticheta) { const a = XLSX.utils.decode_cell(cel); if (a.c > 0) etCel = XLSX.utils.encode_cell({ r: a.r, c: a.c - 1 }); }
+  const pv = r.erori.length ? { eroare: r.erori.join(' ') } : previzualizare(m, foaie, r.formula);
+  return { foaie, cel, etCel, eticheta: f.eticheta, formula: r.formula, note: r.note, sursa, ...pv };
+}
+
+function deseneaza() {
+  if (!prop) { $('axRez').innerHTML = ''; return; }
+  const p = prop;
+  $('axRez').innerHTML = `<div class="axp${p.eroare ? ' err' : ''}">
+    <div class="axg">
+      <label>Foaia<select id="axFoaie">${E().model().foi.map(n => `<option${n === p.foaie ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <label>Celula<input id="axCel" value="${esc(p.cel)}" spellcheck="false"></label>
+      <label>Etichetă (opțional)<input id="axEt" value="${esc(p.eticheta || '')}" placeholder="ex. Total EUR"></label>
+      <label class="lat">Formula<input id="axF" value="${esc('=' + p.formula)}" spellcheck="false"></label>
+    </div>
+    <p class="axv">${p.eroare ? `<b>Nu merge încă:</b> ${esc(p.eroare)}` : `Rezultat: <b>${esc(fmt(p.valoare))}</b>`}
+      <small>${esc(p.sursa)}${p.note && p.note.length ? ' · am adaptat: ' + esc(p.note.join(', ')) : ''}${p.etCel && p.eticheta ? ` · eticheta merge în ${esc(p.etCel)}` : ''}</small></p>
+    <div class="bara"><button class="go" id="axAplica"${p.eroare ? ' disabled' : ''}>Aplică</button><button class="sec2" id="axVerif">Verifică din nou</button><button class="mic del" id="axRenunt">Renunță</button></div>
+  </div>`;
+}
+
+function recitesteFormular() {
+  const m = E().model();
+  prop.foaie = $('axFoaie').value; prop.cel = $('axCel').value.trim().toUpperCase().replace(/\$/g, '');
+  prop.eticheta = $('axEt').value.trim();
+  const r = Asistent.laCelule($('axF').value, Asistent.etichete(m, prop.foaie), prop.foaie);
+  prop.formula = r.formula; prop.note = r.note;
+  const a = /^[A-Z]{1,3}[1-9]\d*$/.test(prop.cel) ? XLSX.utils.decode_cell(prop.cel) : null;
+  prop.etCel = prop.eticheta && a && a.c > 0 ? XLSX.utils.encode_cell({ r: a.r, c: a.c - 1 }) : null;
+  Object.assign(prop, { eroare: undefined, valoare: undefined }, !a ? { eroare: 'Celula trebuie scrisă ca în Excel, de exemplu D12.' } : r.erori.length ? { eroare: r.erori.join(' ') } : previzualizare(m, prop.foaie, prop.formula));
+  deseneaza();
+}
+
+const SYS = `Ești un asistent care scrie formule Excel pentru o foaie de calcul contabilă (România).
+Primești etichetele din fișier cu celula și valoarea lor, și cererea utilizatorului.
+Răspunde DOAR cu JSON: {"eticheta":"nume scurt pentru rezultat sau gol","celula":"adresa unde se pune (ex. D12) sau gol dacă nu a spus","formula":"formula Excel FĂRĂ semnul =, funcții în engleză, virgulă ca separator, punct zecimal","explicatie":"o propoziție"}.
+În formulă poți folosi adresele celulelor (D9, Sumar!B3) sau etichetele între paranteze drepte, exact ca în listă: [Total de plata]. Nu inventa celule care nu sunt în listă.`;
+
+async function intreabaAI(text, eroarePrec) {
+  if (!(window.AI && window.AI.disponibil && window.AI.disponibil())) throw new Error(window.AI?.motiv?.() || 'Asistentul AI nu e disponibil aici. Varianta offline funcționează în continuare.');
+  const m = E().model(), foaie = foaieCurenta();
+  const L = [...Asistent.etichete(m, foaie).values()].map(x => {
+    let v; try { v = m.hf.getCellValue({ sheet: m.hf.getSheetId(x.foaie), ...(() => { const a = XLSX.utils.decode_cell(x.adr); return { row: a.r, col: a.c }; })() }); } catch { v = null; }
+    return { eticheta: x.eticheta, celula: `${x.foaie}!${x.adr}`, valoare: v && typeof v === 'object' ? null : v };
+  }).slice(0, 300);
+  const msg = `Foaia activă: ${foaie}. Foi: ${m.foi.join(', ')}.\nEtichete: ${JSON.stringify(L)}\nCererea: ${text}` + (eroarePrec ? `\n\nÎncercarea anterioară a dat eroarea: ${eroarePrec}. Corecteaz-o.` : '');
+  const j = await window.AI.intreaba(SYS, msg, true);
+  if (!j || !j.formula) throw new Error('AI-ul nu a trimis o formulă.');
+  const t = `${j.celula ? 'în ' + j.celula + ' ' : ''}${j.eticheta ? j.eticheta + ' = ' : ''}=${String(j.formula).replace(/^=/, '')}`;
+  return { p: construieste(t, 'propus de AI' + (j.explicatie ? ': ' + j.explicatie : '')), j };
+}
+
+$('axBtn').addEventListener('click', () => {
+  const t = $('axText').value.trim();
+  if (!E().model()) { $('axStare').textContent = 'Încarcă întâi un fișier.'; return; }
+  if (!t) { $('axStare').textContent = 'Scrie ce vrei să calculezi sau lipește o formulă.'; return; }
+  prop = construieste(t, 'interpretat offline');
+  $('axStare').textContent = prop.eroare && window.AI?.disponibil?.() ? 'Varianta offline nu a reușit. Poți încerca „Întreabă AI-ul”.' : '';
+  deseneaza();
+});
+$('axAI').addEventListener('click', async () => {
+  const t = $('axText').value.trim();
+  if (!E().model() || !t) { $('axStare').textContent = !t ? 'Scrie ce vrei să calculezi.' : 'Încarcă întâi un fișier.'; return; }
+  $('axAI').disabled = true; $('axStare').textContent = 'AI-ul scrie formula…';
+  try {
+    let { p } = await intreabaAI(t);
+    if (p.eroare) { $('axStare').textContent = 'Prima variantă avea o eroare, o corectez…'; ({ p } = await intreabaAI(t, p.eroare)); }
+    prop = p; $('axStare').textContent = ''; deseneaza();
+  } catch (e) { $('axStare').textContent = e.message || 'AI-ul nu a reușit.'; }
+  finally { $('axAI').disabled = false; }
+});
+$('axRez').addEventListener('click', e => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'axRenunt') { prop = null; deseneaza(); $('axStare').textContent = ''; }
+  if (id === 'axVerif') recitesteFormular();
+  if (id === 'axAplica') {
+    recitesteFormular(); if (prop.eroare) return;
+    const lista = [{ foaie: prop.foaie, cel: prop.cel, text: '=' + prop.formula }];
+    if (prop.eticheta && prop.etCel) lista.unshift({ foaie: prop.foaie, cel: prop.etCel, text: prop.eticheta });
+    try {
+      E().scrieCelule(lista);
+      $('axStare').textContent = `Gata: ${prop.foaie}!${prop.cel} = ${fmt(prop.valoare)}${prop.eticheta ? ` (${prop.eticheta})` : ''}. Descarcă fișierul ca să păstrezi modificarea.`;
+      prop = null; deseneaza(); $('axText').value = '';
+    } catch (err) { $('axStare').textContent = err.message; }
+  }
+});
+$('axRez').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); recitesteFormular(); } });
+$('axText').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('axBtn').click(); } });
+
+// etichetele disponibile, ca sugestii pe care dai click
+function etichete() {
+  const m = E() && E().model();
+  if (!m) { $('axChips').innerHTML = ''; return; }
+  const L = [...new Map([...Asistent.etichete(m, foaieCurenta()).values()].map(x => [x.eticheta, x])).values()].slice(0, 40);
+  $('axChips').innerHTML = L.map(x => `<button class="chip" data-t="${esc(x.eticheta)}" title="${esc(x.foaie + '!' + x.adr)}">${esc(x.eticheta)}</button>`).join('');
+}
+$('axChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  const ta = $('axText'), s = ta.selectionStart ?? ta.value.length;
+  ta.value = ta.value.slice(0, s) + b.dataset.t + ta.value.slice(ta.selectionEnd ?? s); ta.focus();
+});
+$('detFormule').addEventListener('toggle', etichete);
+addEventListener('hashchange', () => setTimeout(etichete, 50));
+new MutationObserver(etichete).observe($('numeFisier'), { childList: true, characterData: true, subtree: true });
 }
 
 </script>
@@ -3052,27 +3651,41 @@ $('tFormule').addEventListener('click', e => {
   $('fxFoaie').value = k.slice(0, i); $('fxCelula').value = k.slice(i + 1); $('fxFormula').value = f ? f.formula : '';
   $('fx').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('fxFormula').focus();
 });
-function aplicaFormula() {
-  if (!model) return;
-  const foaie = $('fxFoaie').value, cel = $('fxCelula').value.trim().toUpperCase().replace(/\$/g, ''), txt = $('fxFormula').value.trim();
-  if (!/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(cel)) { $('fxStare').textContent = 'Celula trebuie scrisă ca în Excel, de exemplu D10.'; return; }
+function scrieCelule(lista) {
+  // lista: [{ foaie, cel, text }] -> scrie in workbook si recalculeaza, pastrand intrarile modificate
   const wb = XLSX.read(model.exporta(), { type: 'array', cellFormula: true, sheetStubs: true });
-  const ws = wb.Sheets[foaie];
-  if (!ws) { $('fxStare').textContent = 'Foaia nu există.'; return; }
-  if (!txt) delete ws[cel];
-  else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
-  else { const n = Number(txt.replace(',', '.')); ws[cel] = isFinite(n) && txt !== '' ? { t: 'n', v: n } : { t: 's', v: txt }; }
-  const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);
-  r.e.r = Math.max(r.e.r, a.r); r.e.c = Math.max(r.e.c, a.c); ws['!ref'] = XLSX.utils.encode_range(r);
+  for (const { foaie, cel, text } of lista) {
+    const ws = wb.Sheets[foaie];
+    if (!ws) throw new Error(`Foaia ${foaie} nu există.`);
+    const txt = String(text ?? '').trim();
+    if (!txt) delete ws[cel];
+    else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
+    else { const n = Number(txt.replace(',', '.')); ws[cel] = isFinite(n) && txt !== '' ? { t: 'n', v: n } : { t: 's', v: txt }; }
+    const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);
+    r.e.r = Math.max(r.e.r, a.r); r.e.c = Math.max(r.e.c, a.c); ws['!ref'] = XLSX.utils.encode_range(r);
+  }
   const vechi = deschise[activ], deschis = $('detFormule').open;
-  if (!incarca(wb, numeFis)) { $('fxStare').textContent = 'Nu am putut aplica formula.'; return; }
+  if (!incarca(wb, numeFis)) throw new Error('Nu am putut recalcula fișierul.');
   const nou = deschise[activ];
   nou.origIn = { ...nou.origIn, ...Object.fromEntries(Object.entries(vechi.origIn).filter(([k]) => k in nou.origIn)) };
   nou.initial = { ...nou.initial, ...Object.fromEntries(Object.entries(vechi.initial).filter(([k]) => k in nou.initial)) };
   activeaza(activ);
   $('detFormule').open = deschis || true;
+}
+function aplicaFormula() {
+  if (!model) return;
+  const foaie = $('fxFoaie').value, cel = $('fxCelula').value.trim().toUpperCase().replace(/\$/g, '');
+  let txt = $('fxFormula').value.trim();
+  if (!/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(cel)) { $('fxStare').textContent = 'Celula trebuie scrisă ca în Excel, de exemplu D10.'; return; }
+  let note = [];
+  if (txt.startsWith('=') && typeof Asistent !== 'undefined') {
+    const r = Asistent.laCelule(txt, Asistent.etichete(model, foaie), foaie);
+    if (r.erori.length) { $('fxStare').textContent = r.erori.join(' '); return; }
+    txt = '=' + r.formula; note = r.note;
+  }
+  try { scrieCelule([{ foaie, cel, text: txt }]); } catch (e) { $('fxStare').textContent = e.message; return; }
   const v = model.formuleCurente().find(x => x.cheie === `${foaie}!${cel}`);
-  $('fxStare').textContent = !txt ? `Am golit ${foaie}!${cel}.` : v && v.eroare ? `Formula a fost pusă în ${foaie}!${cel}, dar dă eroare: ${v.valoare} ${v.eroare}` : `Gata: ${foaie}!${cel}${v ? ' = ' + fmt(v.valoare) : ''}. Descarcă fișierul ca să păstrezi modificarea.`;
+  $('fxStare').textContent = (!txt ? `Am golit ${foaie}!${cel}.` : v && v.eroare ? `Formula a fost pusă în ${foaie}!${cel}, dar dă eroare: ${v.valoare} ${v.eroare}` : `Gata: ${foaie}!${cel}${v ? ' = ' + fmt(v.valoare) : ''}. Descarcă fișierul ca să păstrezi modificarea.`) + (note.length ? ` (Am adaptat: ${note.join(', ')})` : '');
 }
 $('fxAplica').addEventListener('click', aplicaFormula);
 $('fxFormula').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicaFormula(); } });
@@ -3113,7 +3726,7 @@ $('exemplu').addEventListener('click', () => {
 
 ruta();
 
-window.ExcelCalc = { incarca, activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m) };
+window.ExcelCalc = { incarca, scrieCelule: l => scrieCelule(l), activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m) };
 }
 </script>
 
