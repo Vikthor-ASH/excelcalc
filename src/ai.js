@@ -107,7 +107,8 @@ $('listaModele').addEventListener('click', async () => {
   } catch (e) { $('stareSet').textContent = e.message; }
 });
 
-async function intreabaAI(sistem, mesaj, maxTok) {
+async function intreabaAI(sistem0, mesaj, maxTok) {
+  const sistem = sistem0 + (typeof I18n !== 'undefined' && I18n.limba() === 'en' ? '\nWrite every human-readable text (names, labels, explanations, comments, answers) in English.' : '');
   const cheie = cere(), f = furnizor(), model = $('modelAI').value;
   if (!model) throw new Error('Alege un model în Setări AI (apasă „Încarcă lista”).');
   if (f === 'anthropic') {

@@ -43,7 +43,7 @@ function deseneaza() {
   const p = prop;
   $('axRez').innerHTML = `<div class="axp${p.eroare ? ' err' : ''}">
     <div class="axg">
-      <label>Foaia<select id="axFoaie">${E().model().foi.map(n => `<option${n === p.foaie ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <label>Foaia<select id="axFoaie" translate="no">${E().model().foi.map(n => `<option${n === p.foaie ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <label>Celula<input id="axCel" value="${esc(p.cel)}" spellcheck="false"></label>
       <label>Etichetă (opțional)<input id="axEt" value="${esc(p.eticheta || '')}" placeholder="ex. Total EUR"></label>
       <label class="lat">Formula<input id="axF" value="${esc('=' + p.formula)}" spellcheck="false"></label>

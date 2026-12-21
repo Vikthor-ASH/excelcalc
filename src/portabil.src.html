@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--bg:light-dark(color-mix(in srgb,var(--sea) 5%,#fff),color-mix(in srgb,var(--sea) 70%,#000));--card:light-dark(#fff,color-mix(in srgb,var(--sea) 88%,#fff));--ink:light-dark(var(--sea),#eef5fb);--mute:light-dark(color-mix(in srgb,var(--sea) 70%,#fff),color-mix(in srgb,var(--sky) 55%,#fff));--line:light-dark(color-mix(in srgb,var(--sea) 14%,#fff),color-mix(in srgb,var(--sea) 70%,#fff))}
+:root{color-scheme:light dark;--sea:#2a0a40;--sky:#cfa8ff;--pink:#e94fd4;--bg:light-dark(color-mix(in srgb,var(--sea) 5%,#fff),color-mix(in srgb,var(--sea) 70%,#000));--card:light-dark(#fff,color-mix(in srgb,var(--sea) 88%,#fff));--ink:light-dark(var(--sea),#eef5fb);--mute:light-dark(color-mix(in srgb,var(--sea) 70%,#fff),color-mix(in srgb,var(--sky) 55%,#fff));--line:light-dark(color-mix(in srgb,var(--sea) 14%,#fff),color-mix(in srgb,var(--sea) 70%,#fff))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -36,19 +36,23 @@ header{background:var(--sea);color:#fff}
 .logo{font-weight:700;font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 .logo i{width:26px;height:26px;border-radius:6px;background:var(--sky);display:grid;place-items:center;color:var(--sea);font-style:normal;font-size:15px}
 nav{display:flex;gap:4px;flex:1}
-nav a{color:#cfe6f7;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
-nav a[aria-current=page]{background:rgba(143,211,255,.16);color:#fff}
+nav a{color:color-mix(in srgb,var(--sky) 40%,#fff);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:color-mix(in srgb,var(--sky) 20%,transparent);color:#fff}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .b-sky{background:var(--sky);color:var(--sea)}
 .b-pink{background:var(--pink);color:#fff}
 .b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .fname{color:var(--sky);font-size:14px;padding-bottom:12px}
 .ftabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
-.ft{flex:none;display:inline-flex;align-items:center;border-radius:10px;background:rgba(255,255,255,.08);color:#dbe9f5;max-width:260px}
+.ft{flex:none;display:inline-flex;align-items:center;border-radius:10px;background:rgba(255,255,255,.08);color:color-mix(in srgb,var(--sky) 30%,#fff);max-width:260px}
 .ft.on{background:var(--sky);color:var(--sea)}
 .ft button{background:transparent;color:inherit;min-height:38px;font-size:14px;padding:0 4px 0 12px;border-radius:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:220px}
 .ft button.x{padding:0 10px;font-size:16px;max-width:none}
 .ft button:hover{transform:none;box-shadow:none}
+.limba{display:inline-flex;border-radius:12px;box-shadow:inset 0 0 0 1.5px currentColor;padding:3px;gap:2px}
+.limba button{min-height:38px;padding:0 10px;border-radius:9px;background:transparent;color:inherit;font-size:14px}
+.limba button[aria-pressed=true]{background:var(--sky);color:var(--sea)}
+.limba button:hover{transform:none;box-shadow:none}
 .tema{position:relative}
 .tema summary{list-style:none}.tema summary::-webkit-details-marker{display:none}
 .panou{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(300px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 50px -15px rgba(0,0,0,.45)}
@@ -76,7 +80,8 @@ nav a[aria-current=page]{background:rgba(143,211,255,.16);color:#fff}
       <a href="#despre" data-v="despre">Despre</a>
     </nav>
     <div class="acts">
-            <details class="tema" id="tema">
+            <div class="limba" role="group" aria-label="Limba / Language"><button data-limba="ro" aria-pressed="true">RO</button><button data-limba="en" aria-pressed="false">EN</button></div>
+      <details class="tema" id="tema">
         <summary class="btn b-ghost" aria-label="Schimbă culorile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Temă</summary>
         <div class="panou">
           <h3>Culorile aplicației</h3>
@@ -87,19 +92,19 @@ nav a[aria-current=page]{background:rgba(143,211,255,.16);color:#fff}
       <label class="btn b-sky" for="fisier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Încarcă Excel<input id="fisier" type="file" accept=".xlsx,.xlsm,.xls,.ods,.csv" multiple hidden></label>
     </div>
   </div>
-  <div class="wrap ftabs" id="tabs" hidden></div>
+  <div class="wrap ftabs" id="tabs" translate="no" hidden></div>
   <div class="wrap fname" id="numeFisier"></div>
 </header>
 
 <style>
 .hero{background:var(--sea);color:#fff;padding:48px 0 72px}
 .hero h1{font-weight:300;font-size:clamp(34px,5.5vw,56px);max-width:16ch}
-.hero p{color:#cfe6f7;max-width:58ch;font-size:17px;margin:18px 0 28px}
-.drop{border:2px dashed rgba(143,211,255,.55);border-radius:18px;padding:40px 24px;text-align:center;display:grid;gap:14px;justify-items:center;transition:background .15s}
-.drop.peste{background:rgba(143,211,255,.12)}
+.hero p{color:color-mix(in srgb,var(--sky) 40%,#fff);max-width:58ch;font-size:17px;margin:18px 0 28px}
+.drop{border:2px dashed color-mix(in srgb,var(--sky) 60%,transparent);border-radius:18px;padding:40px 24px;text-align:center;display:grid;gap:14px;justify-items:center;transition:background .15s}
+.drop.peste{background:color-mix(in srgb,var(--sky) 14%,transparent)}
 .drop strong{font-size:20px}
 .flux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
-.flux div{border-top:3px solid var(--sky);padding-top:10px;color:#cfe6f7;font-size:15px}
+.flux div{border-top:3px solid var(--sky);padding-top:10px;color:color-mix(in srgb,var(--sky) 40%,#fff);font-size:15px}
 .flux b{color:#fff;display:block}
 </style>
 <section class="hero" id="gol">
@@ -188,12 +193,12 @@ main.wrap{padding-block:32px 56px}
       <div class="card">
         <h2>Intrări</h2>
         <p class="sub">Cifrele pe care le folosesc formulele. Schimbă-le și rezultatele se actualizează imediat.</p>
-        <div id="intrari"></div>
+        <div id="intrari" translate="no"></div>
       </div>
       <div class="card">
         <h2>Rezultate</h2>
         <p class="sub">Formulele finale și cele cu nume definit în Excel.</p>
-        <div class="out" id="iesiri"></div>
+        <div class="out" id="iesiri" translate="no"></div>
         <div class="tools">
           <button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Resetează valorile</button>
           <button id="copiaza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copiază rezultatele</button>
@@ -207,7 +212,7 @@ main.wrap{padding-block:32px 56px}
       <div class="fx ax" id="axCalc">
         <h3>Spune ce vrei sau lipește o formulă</h3>
         <p class="sub">Scrie în cuvinte, cu numele din fișier, sau lipește o formulă din Excel. Merge și cu „;” și cu virgulă zecimală. Asistentul alege celula, verifică formula și îți arată rezultatul înainte să aplici. Merge și offline.</p>
-        <div class="chips" id="axChips" aria-label="Etichete din fișier"></div>
+        <div class="chips" id="axChips" translate="no" aria-label="Etichete din fișier"></div>
         <textarea id="axText" rows="2" placeholder="Ex.: Total EUR = Total de plata / 4,97 · în D12 pune Subtotal * 19% · =ROUND(D9/4,97;2)"></textarea>
         <div class="bara"><button class="go" id="axBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Propune</button><button class="sec2" id="axAI">Întreabă AI-ul</button></div>
         <div class="stare" id="axStare" role="status"></div>
@@ -217,7 +222,7 @@ main.wrap{padding-block:32px 56px}
         <h3>Sau scrie direct în celulă</h3>
         <p class="sub">Alege foaia și celula, apoi scrie formula (cu =) sau o valoare. Dacă celula are deja ceva, se înlocuiește. Totul se recalculează imediat, iar fișierul descărcat conține formula nouă.</p>
         <div class="fxg">
-          <div><label class="t" for="fxFoaie">Foaia</label><select id="fxFoaie"></select></div>
+          <div><label class="t" for="fxFoaie">Foaia</label><select id="fxFoaie" translate="no"></select></div>
           <div><label class="t" for="fxCelula">Celula</label><input id="fxCelula" placeholder="ex. D10" autocomplete="off" spellcheck="false"></div>
           <div class="lat"><label class="t" for="fxFormula">Formula sau valoarea</label><input id="fxFormula" placeholder="=ROUND(D6*CotaTVA,2)" autocomplete="off" spellcheck="false"></div>
           <div class="fxb"><button class="go" id="fxAplica"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Aplică</button></div>
@@ -226,7 +231,7 @@ main.wrap{padding-block:32px 56px}
       </div>
       <p class="sub">Rândurile roz sunt formule pe care motorul nu le poate calcula. Cu „Editează” încarci formula în formularul de mai sus.</p>
       <input class="cauta" id="cauta" type="search" placeholder="Caută celulă, nume sau funcție" aria-label="Caută formule">
-      <table class="stack"><thead><tr><th>Celulă</th><th>Etichetă</th><th>Formulă</th><th>Valoare</th><th>Depinde de</th><th></th></tr></thead><tbody id="tFormule"></tbody></table>
+      <table class="stack"><thead><tr><th>Celulă</th><th>Etichetă</th><th>Formulă</th><th>Valoare</th><th>Depinde de</th><th></th></tr></thead><tbody id="tFormule" translate="no"></tbody></table>
     </details>
   </section>
 
@@ -378,7 +383,7 @@ button.tag-f.on{background:var(--c);color:#fff}
       </div>
       <div class="card">
         <div class="cap"><h2>Istoric <span class="dep" id="nrIst"></span></h2>
-          <div class="filtre"><input type="search" id="cautaIst" placeholder="Caută fișier sau etichetă" aria-label="Caută în istoric"><select id="filtruEt" aria-label="Filtrează după etichetă"></select><select id="filtruAct" aria-label="Filtrează după acțiune"></select></div></div>
+          <div class="filtre"><input type="search" id="cautaIst" placeholder="Caută fișier sau etichetă" aria-label="Caută în istoric"><select id="filtruEt" translate="no" aria-label="Filtrează după etichetă"></select><select id="filtruAct" aria-label="Filtrează după acțiune"></select></div></div>
         <datalist id="sugEt"></datalist>
         <p class="sub" id="undeIst">Pregătesc istoricul…</p>
         <div class="legenda" id="legenda" aria-label="Legendă"></div>
@@ -458,7 +463,7 @@ button.tag-f.on{background:var(--c);color:#fff}
           <div id="rModRand" hidden><label class="t" for="rMod">Sursa datelor</label><select id="rMod"></select></div>
           <div id="rCombo" class="combo" hidden></div>
           <div class="rgrid" id="rUnul">
-            <div><label class="t" for="rFoaie">Foaia</label><select id="rFoaie"></select></div>
+            <div><label class="t" for="rFoaie">Foaia</label><select id="rFoaie" translate="no"></select></div>
             <div><label class="t" for="rAntet">Rândul cu antete</label><input id="rAntet" type="number" min="1" inputmode="numeric"></div>
           </div>
           <p class="sub" style="margin-top:12px" id="rInfo"></p>
@@ -472,7 +477,7 @@ button.tag-f.on{background:var(--c);color:#fff}
         <div class="aibox" style="margin:0 0 14px">
           <label class="t" for="rAIcerere" style="margin-top:0">Spune ce vrei sau lipește o formulă</label>
           <p class="sub" style="margin:0 0 8px">Câte o cerere pe rând. Asistentul găsește singur coloanele, scrie formula, o verifică pe primele rânduri și îți arată rezultatul. Merge și offline. Exemple: „TVA 21% pentru Valoare și Cost”, „luna din Data”, „dacă Cont începe cu 7 atunci Venit altfel Cheltuială”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Partener, suma Valoare, sortează descrescător după suma Valoare”, sau o formulă lipită: <code>=ROUND(E2*0,19;2)</code>.</p>
-          <div class="chips" id="rAsCol"></div>
+          <div class="chips" id="rAsCol" translate="no"></div>
           <textarea id="rAIcerere" placeholder="Ex.: calculează TVA 21% din Valoare&#10;luna din Data&#10;grupează pe Luna, suma Valoare"></textarea>
           <div class="bara"><button class="go" id="rAsBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Propune</button><button class="sec2" id="rAsAI">Întreabă AI-ul</button><button class="sec2" id="rAIbtn">AI-ul scrie tot setul</button></div>
           <div class="stare" id="rAIstare" role="status"></div>
@@ -504,9 +509,9 @@ button.tag-f.on{background:var(--c);color:#fff}
       <div class="card">
         <div class="pas"><i>3</i><h2>Organizare</h2></div>
         <div class="rgrid">
-          <div><label class="t" for="rG1">Grupează după</label><select id="rG1"></select></div>
-          <div><label class="t" for="rG2">Apoi după</label><select id="rG2"></select></div>
-          <div><label class="t" for="rSort">Sortează după</label><select id="rSort"></select></div>
+          <div><label class="t" for="rG1">Grupează după</label><select id="rG1" translate="no"></select></div>
+          <div><label class="t" for="rG2">Apoi după</label><select id="rG2" translate="no"></select></div>
+          <div><label class="t" for="rSort">Sortează după</label><select id="rSort" translate="no"></select></div>
           <div><label class="t" for="rDir">Ordine</label><select id="rDir"><option value="asc">Crescător</option><option value="desc">Descrescător</option></select></div>
           <div><label class="t" for="rTop">Doar primele (opțional)</label><input id="rTop" type="number" min="0" inputmode="numeric" placeholder="toate"></div>
           <div><label class="t" for="rTitlu">Titlul raportului</label><input id="rTitlu"></div>
@@ -595,6 +600,8 @@ button.tag-f.on{background:var(--c);color:#fff}
 
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/hyperformula.full.min.js"></script>
+<script src="i18n-en.js"></script>
+<script src="i18n.js"></script>
 <script src="core.js"></script>
 <script src="istoric.js"></script>
 <script src="reguli.js"></script>
@@ -665,7 +672,7 @@ $('tabs').addEventListener('click', e => {
 
 function deseneazaIntrari() {
   const l = model.intrari();
-  if (!l.length) { $('intrari').innerHTML = model.formule.length ? '<p class="sub">Nu am găsit cifre folosite de formule.</p>' : '<div class="alerta">Fișierul conține doar date, fără formule. Ca să faci calcule pe rânduri, grupări și totaluri, mergi la <a href="#rapoarte">Rapoarte</a>.</div>'; return; }
+  if (!l.length) { $('intrari').innerHTML = model.formule.length ? '<p class="sub" translate="yes">Nu am găsit cifre folosite de formule.</p>' : '<div class="alerta" translate="yes">Fișierul conține doar date, fără formule. Ca să faci calcule pe rânduri, grupări și totaluri, mergi la <a href="#rapoarte">Rapoarte</a>.</div>'; return; }
   let foaie = '', h = '';
   l.forEach((i, n) => {
     const f = i.cheie.slice(0, i.cheie.lastIndexOf('!'));
@@ -683,7 +690,7 @@ function deseneazaIesiri() {
     return `<div class="rez${o.eroare ? ' err' : ''}"><div class="lbl">${esc(o.nume || o.eticheta || o.cheie)}<small>${esc(o.cheie)} · ${esc(o.formula)}</small></div>
       <div class="val">${o.eroare ? esc(o.valoare + ' ' + o.eroare) : esc(fmt(o.valoare))}</div>
       <div class="dif">${Math.abs(d) > 1e-9 ? (d > 0 ? '+' : '') + esc(fmt(d)) : ''}</div></div>`;
-  }).join('') : '<p class="sub">Nu am găsit formule finale.</p>';
+  }).join('') : '<p class="sub" translate="yes">Nu am găsit formule finale.</p>';
 }
 
 function deseneazaFormule() {
@@ -829,7 +836,7 @@ window.ExcelCalc = { incarca, scrieCelule: l => scrieCelule(l), activeaza: i => 
 <script>
 {
 const PALETE = [
-  ['Ocean', '#0a2540', '#8fd3ff', '#ff5c8a'], ['Smarald', '#0b3b2e', '#7ee0b5', '#ffab3d'],
+  ['Velvet', '#2a0a40', '#cfa8ff', '#e94fd4'], ['Ocean', '#0a2540', '#8fd3ff', '#ff5c8a'], ['Smarald', '#0b3b2e', '#7ee0b5', '#ffab3d'],
   ['Violet', '#2a1650', '#c4a8ff', '#ff6b9d'], ['Apus', '#4a1621', '#ffb199', '#ffc93d'],
   ['Grafit', '#1d1f24', '#b8c4d6', '#3d9bff'], ['Cobalt', '#0f2d8a', '#9db8ff', '#ffd23f']
 ];
@@ -862,10 +869,15 @@ $('culoare').addEventListener('input', e => {
 document.addEventListener('click', e => { const d = $('tema'); if (d.open && !d.contains(e.target)) d.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('tema').open = false; });
 
-let t = null; try { t = JSON.parse(localStorage.getItem('excelcalc.tema')); } catch {}
-aplica(t && t.sea ? t : { nume: 'Ocean', sea: '#0a2540', sky: '#8fd3ff', pink: '#ff5c8a' });
+let t = null; try { t = JSON.parse(localStorage.getItem('excelcalc.tema')); if (localStorage.getItem('excelcalc.tema.v') !== '2') { t = null; localStorage.setItem('excelcalc.tema.v', '2'); } } catch {}
+aplica(t && t.sea ? t : { nume: 'Velvet', sea: '#2a0a40', sky: '#cfa8ff', pink: '#e94fd4' });
 }
 </script>
 <script>if (!/^https?:$/.test(location.protocol)) document.querySelectorAll('.online-only').forEach(a => a.hidden = true);</script>
+<script>
+{ const go = () => I18n.seteaza(I18n.limba());
+  document.querySelectorAll('[data-limba]').forEach(b => b.addEventListener('click', () => I18n.seteaza(b.dataset.limba)));
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(go, 0)); else setTimeout(go, 0); }
+</script>
 </body>
 </html>

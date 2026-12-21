@@ -1,5 +1,13 @@
 # Istoricul versiunilor
 
+## 1.4.0 · 21.12.2026, 14:45
+
+- Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).
+- Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.
+- Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.
+- Răspunsurile AI vin în limba aleasă.
+- Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.
+
 ## 1.3.0 · 21.12.2026, 14:20
 
 - Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.

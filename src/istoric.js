@@ -182,8 +182,8 @@ function deseneaza() {
   $('nrIst').textContent = intrari.length ? `${intrari.length} ${intrari.length === 1 ? 'fișier' : 'fișiere'}` : '';
   $('tIst').innerHTML = l.length ? l.map(e => `<tr data-id="${esc(e.id)}">
     <td class="num">${esc(dataRo(e.data))}</td>
-    <td><b>${esc(e.nume)}</b>${e.foi ? `<div class="dep">${e.foi} ${e.foi === 1 ? 'foaie' : 'foi'}</div>` : ''}
-      <div class="tags">${(e.etichete || []).map(t => et(t, true)).join('')}${editId === e.id
+    <td><b translate="no">${esc(e.nume)}</b>${e.foi ? `<div class="dep">${e.foi} ${e.foi === 1 ? 'foaie' : 'foi'}</div>` : ''}
+      <div class="tags" translate="no">${(e.etichete || []).map(t => et(t, true)).join('')}${editId === e.id
         ? `<input class="tag-in" list="sugEt" placeholder="Etichetă nouă, apoi Enter" aria-label="Etichetă nouă pentru ${esc(e.nume)}" maxlength="30">`
         : `<button class="tag-add" data-a="eticheta" aria-label="Adaugă etichetă la ${esc(e.nume)}">+ Etichetă</button>`}</div></td>
     <td>${badge(e.format)}</td><td>${chip(e.actiune)}</td><td class="num">${esc(marime(e.marime || 0))}</td>

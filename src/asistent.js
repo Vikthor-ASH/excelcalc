@@ -49,6 +49,42 @@ const Asistent = (() => {
     return { formula: out, note, erori };
   }
 
+  // ---------- 3a. engleza -> cuvintele cheie romanesti (ca interpretorul sa inteleaga ambele limbi) ----------
+  const EN = [
+    ['starts with|begins with', 'incepe cu'], ['contains|includes', 'contine'],
+    ['greater than or equal to|at least', 'cel putin'], ['less than or equal to|at most', 'cel mult'],
+    ['is greater than|greater than|more than|bigger than|above|over', 'mai mare decat'], ['is less than|less than|smaller than|below|under', 'mai mic decat'],
+    ['is not equal to|not equal to|is different from|different from|is not', 'diferit de'], ['is equal to|equal to|equals', 'egal cu'],
+    ['without vat|excluding vat|excl\\.? vat|net of vat|ex vat', 'fara tva'], ['with vat|including vat|incl\\.? vat|gross', 'cu tva'], ['vat', 'tva'],
+    ['share of total|percent of total|percentage of total|% of total', 'pondere'], ['discount', 'reducere'], ['increase|markup|mark up', 'majorare'], ['commission', 'comision'],
+    ['difference between|difference', 'diferenta'], ['subtract', 'scade'], ['multiplied by|multiply|times', 'ori'], ['divided by|divide', 'impartit la'], ['ratio', 'raport'],
+    ['average|mean', 'media'], ['sum of|total of|sum', 'suma'], ['count of|number of|count', 'numar'], ['minimum', 'minim'], ['maximum', 'maxim'],
+    ['group by|group on|grouped by', 'grupeaza pe'], ['sort by|order by|sorted by', 'sorteaza dupa'], ['descending|desc', 'descrescator'], ['ascending|asc', 'crescator'],
+    ['first', 'primele'], ['round', 'rotunjeste'], ['decimal places|decimals', 'zecimale'], ['exchange rate|rate', 'curs'],
+    ['month', 'luna'], ['year', 'anul'], ['day', 'ziua'], ['quarter', 'trimestru'], ['concatenate|join|combine', 'concat'], ['absolute', 'absolut'], ['uppercase', 'majuscule'],
+    ['only|keep', 'doar'], ['remove|exclude|drop|delete|ignore', 'elimina'], ['rows|lines', 'randurile'], ['where', 'unde'], ['empty|blank', 'gol'],
+    ['if', 'daca'], ['then', 'atunci'], ['else|otherwise', 'altfel'], ['for', 'pentru'], ['from|of', 'din'], ['and', 'si'], ['add', 'aduna'],
+    ['calculate|compute', 'calculeaza'], ['put', 'pune'], ['in cell', 'in celula'], ['named|called', 'numita']
+  ].map(([en, ro]) => [new RegExp(`(^|[^\\p{L}\\d])(?:${en})(?=$|[^\\p{L}\\d])`, 'giu'), `$1${ro}`]);
+  function enRo(text, protejate) {
+    let t = String(text);
+    const scut = [];
+    const pune = x => { scut.push(x); return `\u0001${scut.length - 1}\u0002`; };
+    t = t.replace(/"[^"]*"|„[^”]*”|\[[^\]]*\]|\{[^}]*\}/g, pune);
+    for (const c of [...(protejate || [])].sort((a, b) => b.length - a.length)) {
+      if (!c) continue;
+      t = t.replace(new RegExp(`(^|[^\\p{L}\\d])(${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^\\p{L}\\d])`, 'giu'), (m, a, x) => a + pune(x));
+    }
+    for (const [re, r] of EN) t = t.replace(re, r);
+    return t.replace(/\u0001(\d+)\u0002/g, (m, i) => scut[i]);
+  }
+  const NUME_EN = [[/^TVA$/, 'VAT'], [/^TVA (.+)$/, 'VAT $1'], [/^Luna$/, 'Month'], [/^Anul$/, 'Year'], [/^Ziua$/, 'Day'], [/^Trimestru$/, 'Quarter'], [/^Categorie$/, 'Category'],
+    [/^Media$/, 'Average'], [/^(.+) fără TVA$/, '$1 excl. VAT'], [/^(.+) cu TVA$/, '$1 incl. VAT'], [/^Pondere (.+) %$/, '$1 share %'], [/^(.+) după reducere$/, '$1 after discount'],
+    [/^(.+) majorat$/, '$1 increased'], [/^(.+) rotunjit$/, '$1 rounded'], [/^(.+) în valută$/, '$1 in currency'], [/^(.+) în lei$/, '$1 in RON'], [/^Calcul (\d+)$/, 'Calculation $1'],
+    [/^Doar (.+)$/, 'Only $1'], [/^Fără (.+)$/, 'No $1'], [/^(.+) absolut$/, '$1 absolute'], [/^(.+) MAJUSCULE$/, '$1 UPPERCASE']];
+  const enUI = () => typeof I18n !== 'undefined' && I18n.limba() === 'en';
+  const numeLimba = n => { if (!enUI()) return n; for (const [re, r] of NUME_EN) if (re.test(n)) return n.replace(re, r); return n; };
+
   // ---------- 3. intelegerea textului (offline) ----------
   function gasesteColoane(text, coloane) {
     const t = ' ' + norm(text) + ' ';
@@ -222,7 +258,8 @@ const Asistent = (() => {
     const pareFormula = l => /^\s*=/.test(l) || (/\b[A-Z]{1,3}\$?\d+\b/.test(l) && /\(/.test(l));
     const fraze = String(text).split(/\n+/).flatMap(l => pareFormula(l) ? [l] : l.split(/;\s*|\.\s+(?=[A-ZĂÂÎȘȚa-z])|,\s*(?:apoi|si apoi|și apoi)\s+/)).map(s => s.trim()).filter(Boolean);
     let org = null;
-    for (const f of fraze) {
+    for (const f0 of fraze) {
+      const f = enRo(f0, col);
       if (/^\s*=|[\[{]|\b[A-Z]{1,3}\$?\d+\b/.test(f) && /[(*+\/-]/.test(f) && !/^\s*[A-Za-zĂÂÎȘȚăâîșț ]+\s*=\s*[^=]/.test(f) ) {
         const c = curata(f); const r = laColoane(c.formula, coloane);
         reguli.push({ tip: 'calcul', nume: 'Calcul ' + (reguli.length + 1), formula: r.formula, explicatie: 'formula lipită, adaptată la coloane' + (r.note.length ? ': ' + r.note.join(', ') : ''), erori: r.erori, note: c.note });
@@ -239,8 +276,9 @@ const Asistent = (() => {
       if (r) { reguli.push(r); if (r.tip === 'calcul') col = col.concat(r.nume); continue; }
       const o = organizare(f, col);
       if (o) { org = { ...(org || {}), ...o }; continue; }
-      neintelese.push(f);
+      neintelese.push(f0);
     }
+    for (const r of reguli) if (!/=/.test(String(r.explicatie || '').slice(0, 3))) r.nume = numeLimba(r.nume);
     return { reguli, organizare: org, neintelese };
   }
 
@@ -282,7 +320,7 @@ const Asistent = (() => {
   }
   // "TVA = Subtotal * 19%" sau "in D12 pune Total * 2" -> {celula?, eticheta?, formula}
   function frazaCalcul(text, harta) {
-    let t = String(text).trim(), celula = null, eticheta = null;
+    let t = enRo(String(text).trim(), [...harta.values()].map(x => x.eticheta)), celula = null, eticheta = null;
     const inCel = t.match(/(?:^|\s)(?:în|in)\s+(?:celula\s+)?\$?([A-Z]{1,3})\$?(\d+)\b/i);
     if (inCel) { celula = (inCel[1] + inCel[2]).toUpperCase(); t = t.replace(inCel[0], '').replace(/^\s*(pune|scrie|calculeaza|calculează)\s*/i, '').trim(); }
     const eq = t.match(/^([A-Za-zĂÂÎȘȚăâîșț0-9 _%().-]{1,40}?)\s*=\s*(.+)$/);

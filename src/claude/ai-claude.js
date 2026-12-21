@@ -42,7 +42,8 @@ const MESAJ = {
 const eroare = e => (e && MESAJ[e.code] !== undefined) ? MESAJ[e.code] : (e && e.message) || 'A apărut o eroare. Încearcă din nou.';
 const nivel = () => $('nivel').value;
 
-async function intreabaAI(sistem, mesaj, json, onText) {
+async function intreabaAI(sistem0, mesaj, json, onText) {
+  const sistem = sistem0 + (typeof I18n !== 'undefined' && I18n.limba() === 'en' ? '\nWrite every human-readable text (names, labels, explanations, comments, answers) in English.' : '');
   if (!sample) throw { code: 'x', message: 'Asistentul AI merge doar când pagina e deschisă în Claude (claude.ai sau aplicația Claude).' };
   const input = sistem + '\n\n' + mesaj;
   if (json) return sample.json(input, { modelTier: nivel(), cache: false, onText });

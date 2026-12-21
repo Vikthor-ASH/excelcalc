@@ -69,8 +69,8 @@ function deseneaza() {
     $('rUnul').hidden = !!s.combinat; $('rCombo').hidden = !s.combinat;
     if (!s.combinat) { $('rFoaie').innerHTML = opt(s.foi, cfg.foaie); $('rAntet').value = cfg.antet; }
     else $('rCombo').innerHTML = s.parti.map((p, i) => `<div class="cf" data-n="${esc(p.nume)}"><label class="chk"><input type="checkbox"${p.inclus ? ' checked' : ''} data-k="inclus"> <b>${esc(p.nume)}</b></label>
-      <select data-k="foaie" aria-label="Foaia din ${esc(p.nume)}">${opt(p.foi, p.foaie)}</select><span class="dep">${p.inclus ? p.n + ' rânduri' : 'exclus'}</span></div>`).join('');
-    $('rInfo').innerHTML = `<b>${s.randuri.length}</b> rânduri de date${s.combinat ? ` din ${s.parti.filter(p => p.inclus).length} fișiere. Coloanele cu același nume se unesc, iar „Fișier” arată sursa fiecărui rând` : ''} · ${s.antete.map(a => `<span class="col">${esc(a)}</span>`).join(' ')}`;
+      <select data-k="foaie" aria-label="Foaia din ${esc(p.nume)}" translate="no">${opt(p.foi, p.foaie)}</select><span class="dep">${p.inclus ? p.n + ' rânduri' : 'exclus'}</span></div>`).join('');
+    $('rInfo').innerHTML = `<b>${s.randuri.length}</b> rânduri de date${s.combinat ? ` din ${s.parti.filter(p => p.inclus).length} fișiere. Coloanele cu același nume se unesc, iar „Fișier” arată sursa fiecărui rând` : ''} · ${s.antete.map(a => `<span class="col" translate="no">${esc(a)}</span>`).join(' ')}`;
   }
   const cols = s ? coloaneDupaReguli(s.antete) : coloaneDupaReguli([]);
   // reguli
@@ -91,7 +91,7 @@ function deseneazaOrg(cols) {
   $('rG2').innerHTML = opt(cols, cfg.grupare[1], 'Fără al doilea nivel');
   $('rAg').innerHTML = cfg.agregari.map((a, i) => `<div class="ag" data-i="${i}">
       <select data-k="functie" aria-label="Funcția">${Object.entries(F).map(([k, v]) => `<option value="${k}"${k === a.functie ? ' selected' : ''}>${v}</option>`).join('')}</select>
-      <select data-k="coloana" aria-label="Coloana">${opt(cols, a.coloana, 'Alege coloana')}</select>
+      <select data-k="coloana" aria-label="Coloana" translate="no">${opt(cols, a.coloana, 'Alege coloana')}</select>
       <button class="mic del" data-a="x" aria-label="Șterge totalul">✕</button></div>`).join('');
   const etAg = cfg.agregari.filter(a => a.coloana).map(a => `${F[a.functie || 'suma']} ${a.coloana}`);
   $('rSort').innerHTML = opt([...new Set(cols.concat(etAg))], cfg.sortare.coloana, 'Ordinea implicită');
@@ -172,8 +172,8 @@ function continutRaport(u, cuComentariu) {
     <div class="rp-k">${kpi.slice(0, 6).map(([e, v]) => `<div><span>${esc(e)}</span><b>${esc(fmt(v))}</b></div>`).join('')}</div>
     ${res.erori.length ? `<div class="alerta"><b>Probleme la reguli:</b><ul>${res.erori.map(e => `<li><b>${esc(e.regula)}</b>: ${esc(e.mesaj)}</li>`).join('')}</ul></div>` : ''}
     ${cuComentariu && comentariu ? `<div class="rp-c"><h3>Comentariu</h3><p>${esc(comentariu)}</p></div>` : ''}
-    ${bare.length ? `<h3>${esc(out.eticheteGrafic)} pe ${esc(out.coloane[0])}</h3><div class="rp-g">${bare.map(g => `<div class="rb"><span class="be">${esc(g.eticheta)}</span><span class="bt"><i style="width:${(Math.abs(g.valoare) / max * 100).toFixed(1)}%"></i></span><span class="bv">${esc(fmt(g.valoare))}</span></div>`).join('')}</div>` : ''}
-    <div class="scroll"><table class="rp-tab"><thead><tr>${out.coloane.map((c, i) => `<th class="${out.numeric[i] ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr></thead>
+    ${bare.length ? `<h3>${esc(out.eticheteGrafic)} pe ${esc(out.coloane[0])}</h3><div class="rp-g" translate="no">${bare.map(g => `<div class="rb"><span class="be">${esc(g.eticheta)}</span><span class="bt"><i style="width:${(Math.abs(g.valoare) / max * 100).toFixed(1)}%"></i></span><span class="bv">${esc(fmt(g.valoare))}</span></div>`).join('')}</div>` : ''}
+    <div class="scroll" translate="no"><table class="rp-tab"><thead><tr>${out.coloane.map((c, i) => `<th class="${out.numeric[i] ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr></thead>
     <tbody>${out.linii.slice(0, 2000).map(l => `<tr class="${l.tip}">${l.celule.map((v, i) => `<td class="${out.numeric[i] ? 'n' : ''}">${esc(fmt(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     ${out.linii.length > 2000 ? `<p class="rp-m">Afișez primele 2000 de rânduri din ${out.linii.length}. Exportul Excel le conține pe toate.</p>` : ''}
     <h3>Pașii aplicați</h3>

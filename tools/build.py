@@ -36,15 +36,19 @@ def standalone(vs):
     s = (citeste('portabil.src.html').replace('__VERSIUNE__', vs[0]['versiune'])
          .replace('__DATA__', data_ro(vs[0]['data'])).replace('__ISTORIC__', istoric_html(vs)))
 
+    cl_en = {x: y for v in vs for x, y in zip(v['schimbari'], v.get('en', []))}
+
     def inl(m):
         c = citeste(m.group(1))
+        if m.group(1) == 'i18n-en.js':
+            c = c.replace('/*__CHANGELOG_EN__*/', 'Object.assign(window.I18N_EN, ' + json.dumps(cl_en, ensure_ascii=False) + ');')
         assert '</script' not in c.lower(), m.group(1)
         return '<script>/* ' + m.group(1) + ' */\n' + c.replace('<!--', '<\\!--') + '\n</script>'
     return re.sub(r'<script src="([\w/.\-]+\.js)"></script>', inl, s)
 
 
 def pwa(html):
-    head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0a2540">\n'
+    head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2a0a40">\n'
             '<link rel="icon" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="ExcelCalc">\n')
@@ -58,6 +62,7 @@ def pwa(html):
 def main():
     vs = json.loads(citeste('versiuni.json'))
     single = standalone(vs)
+    claude(single)
     versiune = vs[0]['versiune'] + '-' + hashlib.sha1(single.encode()).hexdigest()[:6]
     with open(os.path.join(ROOT, 'ExcelCalc.html'), 'w', encoding='utf-8') as f:
         f.write(single)
@@ -73,7 +78,7 @@ def main():
     manifest = {"name": "ExcelCalc", "short_name": "ExcelCalc",
                 "description": "Calcule, formule, reguli și rapoarte din fișiere Excel. Merge și offline.",
                 "start_url": "./", "scope": "./", "display": "standalone",
-                "background_color": "#0a2540", "theme_color": "#0a2540", "lang": "ro",
+                "background_color": "#2a0a40", "theme_color": "#2a0a40", "lang": "ro",
                 "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                           {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
                           {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
@@ -125,6 +130,40 @@ self.addEventListener('fetch', e => {{
     with open(rp, 'w', encoding='utf-8') as f:
         f.write(r)
     print('Versiune', vs[0]['versiune'], '| tag: v' + vs[0]['versiune'])
+
+
+def claude(single):
+    """Varianta pentru linkul din Claude: AI prin contul Claude, descarcari prin Claude, fara service worker."""
+    import base64
+    h = single
+    i = h.index('<script>/* ai.js */'); j = h.index('</script>', i) + 9
+    c = citeste('claude/ai-claude.js')
+    h = h[:i] + '<script>/* claude/ai-claude.js */\n' + c.replace('<!--', '<\\!--') + '\n</script>' + h[j:]
+    a = h.index('      <div class="card">\n        <h2>Setări AI</h2>'); b = h.index('    </div>\n  </section>', a)
+    h = h[:a] + """      <div class="card">
+        <h2>Claude, din contul tău</h2>
+        <p class="sub">Asistentul folosește Claude prin contul tău de claude.ai, deci nu ai nevoie de cheie API. La prima folosire, Claude îți cere permisiunea. Consumul intră în limitele contului tău.</p>
+        <label class="t" for="nivel">Model</label>
+        <select id="nivel"><option value="default">Echilibrat (recomandat)</option><option value="complex">Cel mai capabil, pentru modele complicate</option></select>
+        <div class="stare" id="stareSet" role="status"></div>
+      </div>
+""" + h[b:]
+    a = h.index('function descarcaFisier(nume, bytes, mime) {'); b = h.index('\n}\n', a) + 3
+    h = h[:a] + """let downloads = null;
+(async () => { try { downloads = await window.claude?.use?.('downloads'); } catch {} })();
+async function descarcaFisier(nume, bytes, mime) {
+  if (!downloads) throw new Error('Descărcarea nu e disponibilă aici.');
+  await downloads.save({ filename: nume, data: bytes });
+}
+""" + h[b:]
+    site = 'https://vikthor-ash.github.io/excelcalc/'
+    h = h.replace('href="ExcelCalc-offline.zip"', f'href="{site}ExcelCalc-offline.zip"').replace('href="Tutorial%20ExcelCalc.pdf"', f'href="{site}Tutorial%20ExcelCalc.pdf"')
+    qr = base64.b64encode(open(os.path.join(SRC, 'icons', 'qr.png'), 'rb').read()).decode()
+    h = h.replace('src="icons/qr.png"', f'src="data:image/png;base64,{qr}"')
+    h = h.replace('<meta name="x-search"', '<meta name="claude:search"')
+    os.makedirs(os.path.join(ROOT, 'dist-claude'), exist_ok=True)
+    with open(os.path.join(ROOT, 'dist-claude', 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(h)
 
 
 if __name__ == '__main__':
