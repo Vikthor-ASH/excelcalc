@@ -1,5 +1,12 @@
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  "Raportează o problemă": "Report a problem",
+  "Dă click dreapta pe locul cu problema. Pe telefon, apasă butonul „Notițe” din colț, apoi locul.": "Right-click the place with the problem. On a phone, tap the “Notes” button in the corner, then the place.",
+  "Alege „Raportează o problemă” și scrie ce ai făcut, ce te așteptai și ce s-a întâmplat. Captura se atașează singură, cu cifrele ascunse.": "Choose “Report a problem” and write what you did, what you expected and what happened. The screenshot is attached by itself, with the numbers hidden.",
+  "În lista de notițe, descarcă raportul de depanare și trimite-l dezvoltatorului sau deschide raportarea pe GitHub, care e publică.": "In the list of notes, download the debug report and send it to the developer, or open the report on GitHub, which is public.",
+  "La fel poți pune și notițe pentru tine, pe orice pagină. Rămân la tine până le trimiți.": "You can add notes for yourself the same way, on any page. They stay with you until you send them.",
+  "Vezi notițele": "See the notes",
+  "Cum notezi și trimiți ce nu merge, cu captură.": "How to note and send what does not work, with a screenshot.",
   "Folosește formulele în alt fișier": "Use the formulas in another file",
   "Bifează formulele din lista de mai jos. Fără nicio bifă, se iau toate. Se copiază și celulele de care depind, cu etichetele lor.": "Tick the formulas in the list below. With nothing ticked, all of them are used. The cells they depend on are copied too, with their labels.",
   "Fișierul nou are intrările goale, fără cifrele de acum": "The new file has empty inputs, without the current numbers",

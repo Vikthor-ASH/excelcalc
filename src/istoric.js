@@ -298,7 +298,8 @@ $('filtruAct').innerHTML = '<option value="">Toate acțiunile</option>' + Object
 deseneaza();
 
 const gata = porneste();
-window.Istoric = { adauga };
+// contul Claude, pentru alte date ale aceluiasi utilizator (notite)
+window.Istoric = { adauga, nor: async nume => { await gata; return mod === 'cont' ? { col: db.doc(`data/users/${uid}/${nume}`).collection('lista'), assets } : null; } };
 (async () => {
   await gata;
   $('undeIst').textContent = mod === 'cont' ? 'Istoricul e salvat în contul tău Claude: îl vezi pe telefon și pe PC. E privat, doar tu îl vezi.'
