@@ -92,6 +92,10 @@ def main():
     os.makedirs(os.path.join(ROOT, 'lib'), exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'vendor')):
         shutil.copy(os.path.join(SRC, 'vendor', f), os.path.join(ROOT, 'lib', f.replace('web-llm.js', 'web-llm.js')))
+    # corectorul in fundal: nspell + corector.js + mesajele; dictionarele stau langa el, in lib/
+    with open(os.path.join(ROOT, 'lib', 'corector-worker.js'), 'w', encoding='utf-8') as f:
+        f.write('// generat de tools/build.py din src/vendor/nspell.js, src/corector.js si src/corector-worker.src.js\n'
+                + citeste('vendor/nspell.js') + '\n' + citeste('corector.js') + '\n' + citeste('corector-worker.src.js'))
     shutil.copytree(os.path.join(SRC, 'icons'), os.path.join(ROOT, 'icons'))
     shutil.copy(os.path.join(SRC, 'confidentialitate.html'), os.path.join(ROOT, 'confidentialitate.html'))
     shutil.copy(os.path.join(SRC, 'tutorial', PDF), os.path.join(ROOT, PDF))
