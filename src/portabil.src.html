@@ -266,7 +266,7 @@ main.wrap{padding-block:32px 56px}
         <dl><div><dt>Android</dt><dd>Aplicația, ca fișier APK.</dd></div><div><dt>iPhone și iPad</dt><dd>Linkul și pașii pentru ecranul principal.</dd></div><div><dt>Calculator</dt><dd>Instalare din browser sau arhiva pentru lucru fără internet.</dd></div></dl>
       </details>
       <details class="pagina" id="p-despre"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><b>Despre</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <dl><div><dt>Versiune</dt><dd>Numărul versiunii și ce s-a schimbat.</dd></div><div><dt>Datele tale</dt><dd>Ce rămâne pe dispozitiv și ce primește un AI online.</dd></div><div><dt>Limite și licență</dt><dd>Ce nu știe să calculeze și cum poate fi folosit codul.</dd></div></dl>
+        <dl><div><dt>Versiune</dt><dd>Numărul versiunii și ce s-a schimbat.</dd></div><div><dt>Raportează o problemă</dt><dd>Cum notezi și trimiți ce nu merge, cu captură.</dd></div><div><dt>Datele tale</dt><dd>Ce rămâne pe dispozitiv și ce primește un AI online.</dd></div><div><dt>Limite și licență</dt><dd>Ce nu știe să calculeze și cum poate fi folosit codul.</dd></div></dl>
       </details>
     </section>
     <section aria-labelledby="acSemne" id="p-semne">
@@ -364,7 +364,8 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
 .cap-despre h1{font-size:clamp(26px,4vw,38px);font-weight:600}.cap-despre p{margin:6px 0 0;color:var(--mute)}
 .despre{margin-top:44px;scroll-margin-top:12px}.despre h2{font-size:clamp(24px,3.4vw,32px);font-weight:600;margin-bottom:10px}
 .despre p,.despre li{color:var(--mute);font-size:15px;max-width:80ch}
-.btn.sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.despre ol{margin:0 0 12px;padding-left:20px}.despre .bara{display:flex;flex-wrap:wrap;gap:8px}
+.btn.sec2,.despre .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
 .ce-nou .v{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
 .ce-nou h4{font-size:18px;margin:0;color:var(--ink)}.ce-nou h4 small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .ce-nou>details>summary{cursor:pointer;font-weight:600;min-height:44px;padding:12px 0;border-top:1px solid var(--line)}
@@ -387,6 +388,16 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
           <div class="gacts"><a class="btn sec2 online-only" href="https://vikthor-ash.github.io/excelcalc/ExcelCalc-offline.zip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Descarcă arhiva</a></div></div>
       </div>
       <p class="sinc" id="acSinc">Calculele și versiunea sunt aceleași peste tot. Fișierele și istoricul rămân separate pe fiecare dispozitiv: sincronizarea nu este gata încă.</p>
+    </section>
+    <section class="despre" id="raportare" aria-labelledby="dRap">
+      <h2 id="dRap">Raportează o problemă</h2>
+      <ol>
+        <li>Dă click dreapta pe locul cu problema. Pe telefon, apasă butonul „Notițe” din colț, apoi locul.</li>
+        <li>Alege „Raportează o problemă” și scrie ce ai făcut, ce te așteptai și ce s-a întâmplat. Captura se atașează singură, cu cifrele ascunse.</li>
+        <li>În lista de notițe, descarcă raportul de depanare și trimite-l dezvoltatorului sau deschide raportarea pe GitHub, care e publică.</li>
+      </ol>
+      <p>La fel poți pune și notițe pentru tine, pe orice pagină. Rămân la tine până le trimiți.</p>
+      <div class="bara"><button class="go" data-nt="problema">Raportează o problemă</button><button class="sec2" data-nt="lista">Vezi notițele</button></div>
     </section>
     <section class="despre" id="istoricVersiuni" aria-labelledby="dIst">
       <h2 id="dIst">Istoricul versiunilor</h2>
@@ -798,10 +809,10 @@ function arata(v) {
 const ruta = () => {
   let v = (location.hash.slice(1) || 'acasa').replace(/[^a-z]/g, '') || 'acasa';
   if (v === 'formule') { v = 'calcul'; arata(v); const d = $('detFormule'); d.open = true; setTimeout(() => d.scrollIntoView({ behavior: 'smooth' }), 50); return; }
-  if (v === 'descarcari') { arata('despre'); setTimeout(() => $('descarcari').scrollIntoView(), 0); return; }
+  if (v === 'descarcari' || v === 'raportare') { arata('despre'); setTimeout(() => $(v).scrollIntoView(), 0); return; }
   arata(v);
 };
-addEventListener('hashchange', () => { ruta(); if (!['#formule', '#descarcari'].includes(location.hash)) scrollTo(0, 0); });
+addEventListener('hashchange', () => { ruta(); if (!['#formule', '#descarcari', '#raportare'].includes(location.hash)) scrollTo(0, 0); });
 // logo-ul duce mereu pe Acasa, sus, si cand esti deja acolo
 document.querySelector('.logo').addEventListener('click', () => { if (location.hash === '#acasa') { ruta(); scrollTo(0, 0); } });
 document.querySelector('.meniu').addEventListener('click', e => { const b = e.target.closest('[data-sari]'); if (b) $(b.dataset.sari).scrollIntoView({ behavior: 'smooth' }); });
@@ -1121,6 +1132,26 @@ aplica(t && t.sea ? t : { nume: 'Velvet', sea: '#2a0a40', sky: '#cfa8ff', pink: 
   document.querySelectorAll('[data-limba]').forEach(b => b.addEventListener('click', () => I18n.seteaza(b.dataset.limba)));
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(go, 0)); else setTimeout(go, 0); }
 </script>
+<style>
+#ntBtn{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 26px -10px #000a;border:1px solid color-mix(in srgb,var(--sea) 25%,transparent)}
+#ntBtn b{background:var(--sea);color:#fff;border-radius:999px;min-width:22px;padding:0 6px;font-size:13px;line-height:22px;text-align:center}
+#ntMeniu{position:fixed;z-index:70;width:300px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 20px 50px -15px #0009;display:grid}
+#ntMeniu button{white-space:nowrap;background:transparent;color:inherit;justify-content:flex-start;font-weight:600;border-radius:9px;padding:0 12px}#ntMeniu button:hover{transform:none;box-shadow:none;background:color-mix(in srgb,var(--sky) 25%,transparent)}
+#ntMeniu i{width:19px;text-align:center;font-style:normal;font-weight:800;color:var(--pink)}#ntMeniu small{color:var(--mute);font-size:12px;padding:6px 12px}
+.nt-pin{position:absolute;z-index:30;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:var(--sky);color:var(--sea);border:2px solid var(--card);font-weight:800;box-shadow:0 3px 8px #0005}.nt-pin.problema{background:light-dark(#c02a55,#ff8fab);color:light-dark(#fff,#2a0a14)}.nt-pin .ic{width:14px;height:14px}
+#ntAlege{position:fixed;z-index:70;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);color:var(--ink);border:2px solid var(--pink);border-radius:14px;padding:10px 14px;font-weight:600;box-shadow:0 14px 34px -12px #0009}
+.nt-tinta,.nt-tinta *{cursor:crosshair!important}.nt-tinta main :hover,.nt-tinta header :hover{outline:2px dashed var(--pink);outline-offset:1px}
+.nt dialog{border:0;border-radius:18px;padding:22px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #000a}.nt dialog::backdrop{background:#1a0528aa}
+.nt h2{font-size:23px;font-weight:600}.nt .sub{color:var(--mute);font-size:14px;margin:6px 0 10px;overflow-wrap:anywhere}.nt textarea{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.nt label.t{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}.nt-tip{display:flex;gap:20px}.nt-tip label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}.nt-tip input,.nt .check input{width:20px;height:20px;accent-color:var(--pink);flex:none}
+.nt .check{display:flex;gap:10px;align-items:center;font-size:14px;margin:8px 0}.nt-poza img{display:block;max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line);margin-top:14px}.nt .bara{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.nt-jos{border-top:1px solid var(--line);padding-top:16px;margin-top:18px!important}
+.nt .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}.nt a.mic{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px;background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
+.nt-cap{display:flex;justify-content:space-between;gap:12px;align-items:center}.nt-n{border-top:1px solid var(--line);padding:16px 0}.nt-n header{background:none;color:inherit;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.nt-n small{color:var(--mute);overflow-wrap:anywhere}.nt-n p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.nt-n img{max-width:100%;max-height:180px;border-radius:8px;border:1px solid var(--line)}.nt-n.gata p{color:var(--mute)}
+.nt-e{font-size:13px;border-radius:7px;padding:2px 9px;background:color-mix(in srgb,var(--sky) 35%,transparent)}.nt-e.problema{background:light-dark(#c02a55,#ff8fab);color:light-dark(#fff,#2a0a14)}
+.nt-aici{outline:4px solid var(--pink)!important;outline-offset:4px;border-radius:6px}main.wrap{padding-bottom:96px}
+@media(max-width:640px){#ntBtn span{display:none}#ntBtn{padding:0 14px}}@media print{.nt{display:none}}
+</style>
 <div id="aiProgres" class="aiprog" hidden role="status"><span>Se pregătește modelul…</span><progress max="1" value="0"></progress></div>
+<script src="notite.js"></script>
 </body>
 </html>

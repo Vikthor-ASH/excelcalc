@@ -202,6 +202,66 @@ def s_refolosite(r, b):
     ctx.close()
 
 
+@scenariu('Notițe și probleme', 'Click dreapta pe un loc, scrii ce ai observat, captura se atașează, notița rămâne după reîncărcare și se descarcă raportul.')
+def s_notite(r, b):
+    ctx, pg = pagina(b, viewport={'width': 1200, 'height': 900})
+    pg.click('#exemplu'); pg.wait_for_timeout(500)
+    lipsa = []
+    for v in ['acasa', 'calcul', 'rapoarte', 'fisiere', 'ai', 'ghid', 'despre']:
+        pg.evaluate(f"location.hash='{v}'"); pg.wait_for_timeout(200)
+        t = pg.locator(f'#v-{v} h2:visible, #v-{v} h1:visible').first; t.scroll_into_view_if_needed(); pg.wait_for_timeout(150); t.click(button='right')
+        if not pg.is_visible('#ntMeniu'): lipsa.append(v)
+        pg.keyboard.press('Escape')
+    verifica(r, 'Click dreapta deschide meniul pe fiecare pagină' + (f'; lipsă: {lipsa}' if lipsa else ''), not lipsa)
+    pg.evaluate("location.hash='ai'"); pg.wait_for_timeout(200); pg.select_option('#furnizor', 'anthropic'); pg.fill('#cheie', 'sk-secret-123')
+    pg.evaluate("setTimeout(() => { throw new Error('eroare de proba') }, 0)"); pg.wait_for_timeout(100); pg.erori.clear()
+    pg.locator('#v-ai h2').last.click(button='right'); pg.click('[data-m=problema]'); pg.wait_for_selector('#ntImg:visible', timeout=8000)
+    r['capturi'].append(('Formularul', jpg(pg)))
+    pg.click('#ntSalveaza'); verifica(r, 'Fără text nu se salvează', pg.is_visible('#ntForm'))
+    pg.fill('#ntText', 'Nu merge <b>AI</b>'); pg.click('#ntSalveaza'); pg.wait_for_timeout(300)
+    pg.evaluate("location.hash='calcul'"); pg.wait_for_timeout(300)
+    pg.locator('#iesiri .rez', has_text='TVA').first.click(button='right'); pg.click('[data-m=notita]'); pg.wait_for_selector('#ntImg:visible', timeout=8000)
+    ascuns = pg.get_attribute('#ntImg', 'src'); pg.uncheck('#ntAsc'); pg.wait_for_timeout(900); arata = pg.get_attribute('#ntImg', 'src')
+    pix = pg.evaluate("""async u => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let k = 0; k < d.length; k += 4004) s.add(d[k] + ',' + d[k + 1] + ',' + d[k + 2]); return [i.width, i.height, s.size]; }""", ascuns)
+    verifica(r, f'Captura are {pix[0]} × {pix[1]} px și conținut', pix[0] == 1200 and pix[1] == 900 and pix[2] > 20)
+    verifica(r, 'Cifrele se ascund sau se arată, după bifă', ascuns != arata)
+    r['capturi'].append(('Captura cu cifrele ascunse', ascuns.split(',')[1])); pg.check('#ntAsc'); pg.wait_for_timeout(900)
+    pg.fill('#ntText', 'De verificat cu contabila'); pg.click('#ntSalveaza'); pg.wait_for_timeout(400)
+    verifica(r, 'Semnul apare lângă loc', pg.locator('.nt-pin:visible').count() == 1); r['capturi'].append(('Semnul din pagină', jpg(pg)))
+    pg.reload(); pg.wait_for_timeout(900)
+    verifica(r, 'După reîncărcare sunt 2 notițe, iar cea din factură nu apare fără fișierul ei', pg.evaluate('Notite.lista().length') == 2 and pg.locator('.nt-pin:visible').count() == 0)
+    pg.click('#exemplu') if pg.is_visible('#exemplu') else pg.evaluate("document.getElementById('exemplu').click()"); pg.wait_for_timeout(600)
+    pg.click('#ntBtn'); pg.click('[data-m=lista]'); r['capturi'].append(('Lista', jpg(pg)))
+    pg.locator('.nt-n', has_text='contabila').locator('[data-l=mergi]').click(); pg.wait_for_timeout(500)
+    verifica(r, '„Mergi la loc” găsește rezultatul', pg.locator('.nt-aici', has_text='TVA').count() == 1)
+    pg.click('#ntBtn'); pg.click('[data-m=lista]')
+    with pg.expect_download() as x: pg.click('[data-l=raport]')
+    p = os.path.join(tempfile.mkdtemp(), 'r.html'); x.value.save_as(p); h = open(p, encoding='utf-8').read(); j = json.loads(h.split('id="date">')[1].split('</script>')[0])
+    verifica(r, 'Raportul are textul, eroarea, versiunea și 2 capturi', len(j) == 2 and 'eroare de proba' in h and j[0]['tehnic']['versiune'] in h and h.count('data:image/jpeg') == 2 and '&lt;b&gt;AI&lt;/b&gt;' in h)
+    verifica(r, 'Cheia API nu apare în raport, nici suma ascunsă în captură', 'sk-secret' not in h and '903' not in j[0]['loc']['eticheta'] and 'TVA' in j[0]['loc']['eticheta'])
+    u = pg.locator('.nt-n a[href*="github.com"]').first.get_attribute('href')
+    verifica(r, 'Raportarea GitHub are textul și versiunea, fără numele fișierului sau captură', 'Nu%20merge' in u and 'factura' not in u and 'data%3Aimage' not in u and pg.locator('.nt-n a[href*="github.com"]').count() == 1)
+    pg.locator('.nt-n', has_text='contabila').locator('[data-l=stare]').click(); pg.wait_for_timeout(200)
+    b1 = pg.locator('.nt-n', has_text='Nu merge').locator('[data-l=sterge]'); b1.click(); b1.click(); pg.wait_for_timeout(300)
+    verifica(r, 'Rezolvată și ștearsă', [n['stare'] for n in pg.evaluate('Notite.lista()')] == ['rezolvata']); pg.click('[data-l=inchide]')
+    verifica(r, 'Fără erori în pagină', not pg.erori); ctx.close()
+    ctx, pg = pagina(b, viewport={'width': 390, 'height': 780}, is_mobile=True, has_touch=True)
+    pg.tap('#ntBtn'); pg.tap('[data-m=problema]'); pg.locator('.meniu a').first.tap(); pg.wait_for_selector('#ntImg:visible', timeout=8000)
+    verifica(r, 'Pe telefon: butonul, apoi locul; linkul apăsat nu se deschide', pg.is_visible('#ntForm') and pg.is_visible('#v-acasa'))
+    r['capturi'].append(('Pe telefon', jpg(pg))); verifica(r, 'Fără erori pe telefon', not pg.erori); ctx.close()
+    # varianta din Claude, cu un cont simulat: captura ramane atasata si dupa ce notita e rezolvata
+    ctx = b.new_context(viewport={'width': 1200, 'height': 860}); ctx.add_init_script("""window.B = {}; window.X = []; let u = 0;
+      const col = p => ({ doc: i => ({ set: async d => { B[p + '/' + i] = structuredClone(d); }, delete: async () => { delete B[p + '/' + i]; } }), orderBy: () => ({ limit: () => ({ get: async () => ({ docs: [] }) }) }) });
+      const S = { db: { doc: p => ({ collection: n => col(p + '/' + n) }) }, assets: { upload: async () => ({ id: 'a' + ++u }), delete: async i => { X.push(i); } }, user: { id: async () => 'u' } };
+      window.claude = { use: async n => S[n] || null }; localStorage.setItem('excelcalc.limba', 'ro');""")
+    pg = ctx.new_page(); pg.goto('file://' + os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dist-claude', 'index.html')); pg.wait_for_timeout(1200)
+    cont = lambda: pg.evaluate("Object.entries(B).filter(([k]) => k.includes('/notite/')).map(([, v]) => [v.asset, v.stare])")
+    pg.locator('#gol h1').click(button='right'); pg.click('[data-m=problema]'); pg.wait_for_selector('#ntImg:visible', timeout=8000); pg.fill('#ntText', 'x'); pg.click('#ntSalveaza'); pg.wait_for_timeout(400)
+    pg.click('#ntBtn'); pg.click('[data-m=lista]'); pg.click('[data-l=stare]'); pg.wait_for_timeout(200)
+    verifica(r, 'În contul Claude, notița rezolvată își păstrează captura', cont() == [['a1', 'rezolvata']] and pg.evaluate('X') == [])
+    pg.click('[data-l=sterge]'); pg.click('[data-l=sterge]'); pg.wait_for_timeout(200); verifica(r, 'Ștergerea scoate și captura din cont', cont() == [] and pg.evaluate('X') == ['a1']); ctx.close()
+
+
 def s_multe(n_fis, fisiere, b):
     @scenariu(f'{n_fis} fișiere × 1.000 de rânduri, cu logica de calcul încărcată din Excel',
               f'Se încarcă {n_fis} fișiere deodată, apoi regulile din reguli-exemplu.xlsx (lună, tip, TVA, total cu TVA, pondere din total, filtru, grupare pe lună și tip). Sumele din raport se compară cu un calcul făcut separat, direct din fișierele Excel.')
@@ -486,6 +546,7 @@ def main():
         s_calcul(b)
         s_formula(b)
         s_refolosite(b)
+        s_notite(b)
         s_multe(30, fis[:30], b)
         if not mic:
             s_multe(100, fis[:100], b)

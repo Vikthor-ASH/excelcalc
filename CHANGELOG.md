@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.11.0 · 22.12.2026, 14:30
+
+- Notițe pe orice pagină: click dreapta pe un loc sau butonul „Notițe”, apoi scrii ce ai observat. Captura se atașează singură, cu cifrele ascunse.
+- Problemele notate se descarcă într-un raport de depanare sau se deschid ca raportare pe GitHub.
+- La Despre scrie cum raportezi o problemă.
+
 ## 1.10.1 · 22.12.2026, 14:00
 
 - ExcelCalc e gratuit și cu cod deschis, sub licența GPLv3. Detaliile sunt la Despre, în Licență.
