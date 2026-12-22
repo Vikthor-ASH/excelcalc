@@ -1,5 +1,19 @@
 [
  {
+  "versiune": "1.9.1",
+  "data": "2026-12-22 12:30",
+  "schimbari": [
+   "Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.",
+   "Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.",
+   "Un clic pe numele aplicației duce mereu pe Acasă."
+  ],
+  "en": [
+   "Home, Calculate and About now each have their own content. Home has a table of contents and describes what is on each page.",
+   "The links for Android, iPhone and computer are under About, in the Downloads section.",
+   "Clicking the app name always takes you Home."
+  ]
+ },
+ {
   "versiune": "1.9.0",
   "data": "2026-12-22 12:15",
   "schimbari": [
