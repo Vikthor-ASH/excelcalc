@@ -28,11 +28,7 @@ apasa() { # text (expresie regulata); deruleaza pana se vede
   done
   echo "PICA nu gasesc butonul: $1"; esec
 }
-adb shell svc wifi disable; adb shell svc data disable; sleep 3
 adb install -r app/build/outputs/apk/release/app-release.apk
-adb shell am start -W -n $PACHET/.MainActivity
-asteapta "ExcelCalc" 60; asteapta "Upload Excel" 60; ecran 1-pornire
-
 adb push ../src/exemple/ro/factura-exemplu.xlsx /sdcard/Download/factura-exemplu.xlsx
 adb shell content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1 || true
 ID=""
@@ -40,10 +36,23 @@ for _ in $(seq 20); do
   ID=$(adb shell content query --uri content://media/external/file --projection _id:_display_name | grep factura-exemplu.xlsx | grep -oP '_id=\K\d+' | head -1 || true)
   [ -n "$ID" ] && break; sleep 1
 done
-echo "Fisierul are ID-ul: ${ID:?nu e in MediaStore}"
-adb shell am start -a android.intent.action.VIEW -d "content://media/external/file/$ID" -t application/vnd.openxmlformats-officedocument.spreadsheetml.sheet --grant-read-uri-permission -n $PACHET/.MainActivity
-asteapta "factura-exemplu.xlsx" 40; ecran 2-fisier-deschis
+: "${ID:?fisierul de proba nu e in MediaStore}"
 
-apasa "Download recalculated Excel"
-asteapta "Salvat în Descărcări/ExcelCalc" 20; ecran 3-salvat
-adb shell ls -l /sdcard/Download/ExcelCalc/ | grep recalculat && echo "OK   fisierul e in Descarcari"
+# internetul se opreste cu intarziere; pornita prea devreme, aplicatia ar incarca site-ul publicat, nu pagina din APK
+adb shell svc wifi disable; adb shell svc data disable
+for n in $(seq 0 60); do
+  adb shell dumpsys connectivity | grep -q "Active default network: none" && { echo "Fara internet dupa $n s"; break; }
+  [ "$n" = 60 ] && { echo "PICA internetul nu s-a oprit"; exit 1; }; sleep 1
+done
+
+for tura in 1 2 3 4 5; do
+  echo "--- tura $tura"
+  adb shell pm clear ro.excelcalc.app >/dev/null; adb shell rm -rf /sdcard/Download/ExcelCalc
+  adb shell am start -W -n $PACHET/.MainActivity >/dev/null
+  asteapta "Upload Excel" 60; ecran 1-pornire
+  adb shell am start -a android.intent.action.VIEW -d "content://media/external/file/$ID" -t application/vnd.openxmlformats-officedocument.spreadsheetml.sheet --grant-read-uri-permission -n $PACHET/.MainActivity >/dev/null 2>&1
+  asteapta "factura-exemplu.xlsx" 40; ecran 2-fisier-deschis
+  apasa "Download recalculated Excel"
+  asteapta "Salvat în Descărcări/ExcelCalc" 20; ecran 3-salvat
+  adb shell ls /sdcard/Download/ExcelCalc/ | grep recalculat
+done
