@@ -42,3 +42,12 @@ test('FR-003 fisierele scrise de aplicatie se citesc inapoi la fel', () => {
   for (const b of [new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' })), enc('\ufeff' + XLSX.utils.sheet_to_csv(ws)), enc(XLSX.utils.sheet_to_html(ws))])
     assert.deepEqual(col(Numere.citesteFisier(XLSX, b), 'A'), [100.5, 1234.56, 7]);
 });
+test('FR-010 la tastare, separatorul de mii depinde de limba', () => {
+  for (const [t, en, v] of [['1.234', false, 1234], ['4,975', false, 4.975], ['1.23', false, 1.23], ['-1.234', false, -1234], ['1,234', true, 1234], ['4.975', true, 4.975], ['1.234,56', false, 1234.56], ['0.125', false, 0.125]])
+    assert.equal(Numere.tastat(t, en).v, v, `${t} ${en ? 'EN' : 'RO'}`);
+  assert.equal(Numere.tastat('1.234', false).mii, true); assert.equal(Numere.tastat('4,975', false).mii, false);
+});
+test('FR-010 o valoare afisata si citita inapoi ramane aceeasi', () => {
+  for (const v of [4.975, 1234, 1.234, -0.21, 1234.567, 1e-7, 1.5e-7, 1e21, 0]) for (const en of [false, true]) assert.equal(Numere.tastat(Numere.afisat(v, en), en).v, v, `${v} ${en}`);
+  assert.equal(Numere.afisat(4.975, false), '4,975'); assert.equal(Numere.afisat('text 1.5', false), 'text 1.5'); assert.equal(Numere.afisat(null, false), '');
+});

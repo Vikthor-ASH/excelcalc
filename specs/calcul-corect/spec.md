@@ -19,10 +19,11 @@ Cotele fiscale, formatul datelor calendaristice, valute scrise lângă sumă (`1
 | FR-007 | ține separat coloanele cu același nume | P1 |
 | FR-008 | păstrează tipul erorii în Excelul exportat | P2 |
 | FR-009 | lasă text celulele text din Excel (contul `0401` rămâne `0401`), în calcul și la export | P0 |
+| FR-010 | citește `1.234` tastat ca 1234 în română (`1,234` în engleză), spune asta și afișează valorile în același format | P0 |
 | NFR-001 | calculează minim și maxim pe 200.000 de rânduri | P1 |
 
 ## Teste
 Fiecare cerință are un test cu ID-ul ei în `teste/unit/`. Scenariul „Sume scrise românește” din `tools/test_raport.py` le verifică în browser.
 
 ## Întrebări deschise
-- La o intrare tastată `1.234`, aplicația citește 1,234 și spune asta. E bine așa sau preferi 1234?
+Niciuna.

@@ -712,7 +712,7 @@ function deseneazaIntrari() {
     const f = i.cheie.slice(0, i.cheie.lastIndexOf('!'));
     if (f !== foaie) { foaie = f; h += `<div class="foaie">Foaia ${esc(f)}</div>`; }
     h += `<div class="in"><label for="in${n}">${esc(i.nume || i.eticheta || i.cheie)}<small>${esc(i.cheie)}${i.nume && i.eticheta ? ' · ' + esc(i.eticheta) : ''}</small></label>
-      <input id="in${n}" inputmode="decimal" data-k="${esc(i.cheie)}" data-o="${esc(origIn[i.cheie] ?? i.valoare)}" value="${esc(i.valoare)}"${String(origIn[i.cheie] ?? i.valoare) !== String(i.valoare) ? ' class="mod"' : ''}></div>`;
+      <input id="in${n}" inputmode="decimal" data-k="${esc(i.cheie)}" data-o="${esc(Numere.afisat(origIn[i.cheie] ?? i.valoare, inEn()))}" value="${esc(Numere.afisat(i.valoare, inEn()))}"${String(origIn[i.cheie] ?? i.valoare) !== String(i.valoare) ? ' class="mod"' : ''}></div>`;
   });
   $('intrari').innerHTML = h;
 }
@@ -744,20 +744,25 @@ function deseneazaFormule() {
   $('alerte').innerHTML = nErori ? `<div class="alerta"><b>${nErori} ${nErori === 1 ? 'formulă nu poate' : 'formule nu pot'} fi calculate.</b> Le găsești marcate la <a href="#formule">lista de formule</a>, mai jos.</div>` : '';
 }
 
-const fmt3 = v => new Intl.NumberFormat(window.LOC ? LOC() : 'ro-RO', { minimumFractionDigits: 3 }).format(v);
+const inEn = () => I18n.limba() === 'en';
+// „1.234” poate insemna doua lucruri: se spune cum a fost citit
+const cuMii = x => {
+  const t = Numere.tastat(x, inEn()); if (!t.mii) return '';
+  const zec = Numere.afisat(Numere.citeste(x).v, inEn());
+  return inEn() ? `Read “${x.trim()}” as ${t.v}. For the decimal, type ${zec}.` : `Am citit „${x.trim()}” ca ${t.v}. Pentru zecimale, scrie ${zec}.`;
+};
 $('intrari').addEventListener('input', e => {
   const inp = e.target.closest('input'); if (!inp) return;
   try {
     model.seteaza(inp.dataset.k, inp.value.trim());
     inp.classList.toggle('mod', inp.value.trim() !== inp.dataset.o);
     deseneazaIesiri(); deseneazaFormule();
-    const c = Numere.citeste(inp.value);
-    $('msg').textContent = c.ambiguu ? (I18n.limba() === 'en' ? `Read “${inp.value.trim()}” as a decimal: ${fmt3(c.v)}. For thousands, type ${inp.value.trim().replace(/[.,]/, '')}.` : `Am citit „${inp.value.trim()}” ca număr cu zecimale: ${fmt3(c.v)}. Pentru mii, scrie ${inp.value.trim().replace(/[.,]/, '')}.`) : '';
+    $('msg').textContent = cuMii(inp.value);
   } catch (err) { $('msg').textContent = err.message; }
 });
 
 $('reset').addEventListener('click', () => {
-  for (const inp of $('intrari').querySelectorAll('input')) { inp.value = inp.dataset.o; inp.classList.remove('mod'); model.seteaza(inp.dataset.k, inp.dataset.o); }
+  for (const inp of $('intrari').querySelectorAll('input')) { inp.value = inp.dataset.o; inp.classList.remove('mod'); model.seteaza(inp.dataset.k, origIn[inp.dataset.k] ?? inp.dataset.o); }
   deseneazaIesiri(); deseneazaFormule(); $('msg').textContent = 'Valorile inițiale au fost puse la loc.';
 });
 
@@ -799,7 +804,7 @@ function scrieCelule(lista) {
     const txt = String(text ?? '').trim();
     if (!txt) delete ws[cel];
     else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
-    else { const n = Numere.citeste(txt).v; ws[cel] = n !== null ? { t: 'n', v: n } : { t: 's', v: txt }; }
+    else { const n = Numere.tastat(txt, inEn()).v; ws[cel] = n !== null ? { t: 'n', v: n } : { t: 's', v: txt }; }
     const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);
     r.e.r = Math.max(r.e.r, a.r); r.e.c = Math.max(r.e.c, a.c); ws['!ref'] = XLSX.utils.encode_range(r);
   }
@@ -823,8 +828,10 @@ function aplicaFormula() {
     txt = '=' + r.formula; note = r.note;
   }
   try { scrieCelule([{ foaie, cel, text: txt }]); } catch (e) { $('fxStare').textContent = e.message; return; }
+  const citit = cuMii(txt);
   const v = model.formuleCurente().find(x => x.cheie === `${foaie}!${cel}`);
   $('fxStare').textContent = (!txt ? `Am golit ${foaie}!${cel}.` : v && v.eroare ? `Formula a fost pusă în ${foaie}!${cel}, dar dă eroare: ${v.valoare} ${v.eroare}` : `Gata: ${foaie}!${cel}${v ? ' = ' + fmt(v.valoare) : ''}. Descarcă fișierul ca să păstrezi modificarea.`) + (note.length ? ` (Am adaptat: ${note.join(', ')})` : '');
+  if (citit) $('fxStare').textContent += ' ' + citit;
 }
 $('fxAplica').addEventListener('click', aplicaFormula);
 $('fxFormula').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicaFormula(); } });

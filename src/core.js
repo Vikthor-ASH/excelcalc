@@ -121,7 +121,7 @@ function construiesteModel(XLSX, HF, wb) {
     seteaza(cheieSauNume, v) {
       const k = celulaPeNume[String(cheieSauNume).toLowerCase()] || cheieSauNume;
       if (eFormula(k)) throw new Error(`${k} este formula, nu intrare`);
-      const num = Numere.citeste(v).v, inainte = valoare(k);
+      const num = Numere.tastat(v, typeof I18n !== 'undefined' && I18n.limba() === 'en').v, inainte = valoare(k);
       hf.setCellContents(adresa(k), [[v === '' ? null : num ?? v]]);
       // la o intrare de cifre, un text necitibil ar disparea din sume fara urma: se pune la loc valoarea dinainte
       if (numerice.has(k) && typeof valoare(k) === 'string') {
