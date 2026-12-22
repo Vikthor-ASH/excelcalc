@@ -1,5 +1,19 @@
 [
  {
+  "versiune": "1.12.1",
+  "data": "2026-12-22 21:00",
+  "schimbari": [
+   "Vocea asistentului: româna se citește doar cu o voce românească. Dacă dispozitivul nu are una, Victor răspunde în scris și spune cum se adaugă, în loc să citească stâlcit cu o voce englezească.",
+   "Alege singur cea mai naturală voce de pe dispozitiv (în Microsoft Edge: „Emil” sau „Alina”), iar cu vocea pornită poți alege altă voce și viteza, cu buton „Ascultă”.",
+   "Citește pe propoziții și sare peste formulele dintre paranteze, ca să sune mai firesc."
+  ],
+  "en": [
+   "The assistant reads Romanian only with a Romanian voice. If the device has none, Victor answers in writing and says how to add one, instead of mangling the words with an English voice.",
+   "It picks the most natural voice on the device (in Microsoft Edge: “Emil” or “Alina” for Romanian, “Aria” for English); with the voice on you can choose another voice and the speed, with a “Listen” button.",
+   "It reads sentence by sentence and skips formulas in brackets, so it sounds more natural."
+  ]
+ },
+ {
   "versiune": "1.12.0",
   "data": "2026-12-22 20:10",
   "schimbari": [

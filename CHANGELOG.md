@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.12.1 · 22.12.2026, 21:00
+
+- Vocea asistentului: româna se citește doar cu o voce românească. Dacă dispozitivul nu are una, Victor răspunde în scris și spune cum se adaugă, în loc să citească stâlcit cu o voce englezească.
+- Alege singur cea mai naturală voce de pe dispozitiv (în Microsoft Edge: „Emil” sau „Alina”), iar cu vocea pornită poți alege altă voce și viteza, cu buton „Ascultă”.
+- Citește pe propoziții și sare peste formulele dintre paranteze, ca să sune mai firesc.
+
 ## 1.12.0 · 22.12.2026, 20:10
 
 - Victor, asistentul virtual animat, e în aplicație: butonul rotund din dreapta jos, deasupra butonului Notițe, pe orice pagină.
