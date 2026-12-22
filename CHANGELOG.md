@@ -1,5 +1,15 @@
 # Istoricul versiunilor
 
+## 1.7.1 · 22.12.2026, 10:40
+
+- Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.
+- Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.
+- Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.
+- Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.
+- Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.
+- Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.
+- Textul despre date spune clar ce primește un AI online.
+
 ## 1.7.0 · 21.12.2026, 16:20
 
 - AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.
