@@ -17,10 +17,11 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.9.2**, actualizată la 22.12.2026, 12:45.
+**Versiunea curentă: 1.9.3**, actualizată la 22.12.2026, 13:00.
 
-- Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.
-- Despre arată versiunea, descărcările și istoricul tuturor versiunilor.
+- Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.
+- Aplicația Android arată mesajele și în engleză, după limba telefonului.
+- În engleză sunt traduse și titlurile foilor de la Calcul și verificările din raport.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
