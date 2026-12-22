@@ -17,6 +17,8 @@ App Store, Google Play, editarea aceluiași fișier de două persoane simultan.
 | FR-105 | salvează în Descărcări și oferă deschiderea sau trimiterea fișierului | P0 | 1 |
 | FR-106 | se instalează pe Windows dintr-un EXE | P1 | 3 |
 | FR-107 | pe iPhone rămâne aplicația web, pusă pe ecranul principal | P0 | există |
+| FR-108 | are o pagină Acasă cu prezentare, legendă și câte un buton pentru fiecare secțiune | P0 | 1 |
+| FR-109 | aplicația Android se descarcă și se deschide din pagina Acasă | P0 | 1 |
 | FR-110 | sincronizează istoricul și seturile de reguli, în câteva secunde când ambele dispozitive au internet | P0 | 2 |
 | FR-111 | fără internet, ține schimbările pe dispozitiv și le trimite la reconectare | P0 | 2 |
 | FR-112 | dacă același lucru s-a schimbat în două locuri, păstrează ambele variante și spune asta | P0 | 2 |
