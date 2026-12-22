@@ -228,7 +228,7 @@ def s_romaneste(r, b):
     wb = openpyxl.Workbook(); ws = wb.active
     for x in (['Cont', 'Valoare', 'Valoare'], ['a', '1.234,56', 1], ['a', 100, 2], ['a', '1.234', 3]): ws.append(x)
     wb.save(tab)
-    wb = openpyxl.Workbook(); ws = wb.active; ws.append(['Preț', 100]); ws.append(['Total', '=B1*2']); wb.save(calc)
+    wb = openpyxl.Workbook(); ws = wb.active; ws.append(['Preț', 4.975]); ws.append(['Total', '=B1*2']); wb.save(calc)
     ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
     raport = '''() => { const g = document.getElementById.bind(document), s = (id, v) => { g(id).value = v; g(id).dispatchEvent(new Event('change', { bubbles: true })); };
       s('rG1', 'Cont'); if (!document.querySelector('#rAg .ag')) g('rAgAdd').click(); const c = document.querySelector('#rAg select[data-k=coloana]'); c.value = 'Valoare'; c.dispatchEvent(new Event('change', { bubbles: true })); g('rGen').click(); }'''
@@ -243,10 +243,16 @@ def s_romaneste(r, b):
     verifica(r, 'Coloana cu nume repetat apare separat, ca „Valoare (2)”', 'Valoare (2)' in pg.inner_text('#rG1'))
     r['capturi'].append(('Verificările din raport', jpg(pg, '#rRaport')))
     incarca(pg, [calc]); pg.evaluate("location.hash = 'calcul'"); pg.wait_for_timeout(300)
+    rez = lambda: pg.evaluate('window.ExcelCalc.model().iesiri()[0].valoare')
+    verifica(r, 'Un curs din Excel (4,975) apare cu virgulă', pg.input_value('#intrari input') == '4,975')
+    pg.fill('#intrari input', '4,976'); verifica(r, 'Cursul modificat în 4,976 rămâne cu zecimale', abs(rez() - 9.952) < 1e-9)
+    pg.click('#reset'); verifica(r, 'Resetarea pune la loc 4,975, nu 4975', abs(rez() - 9.95) < 1e-9)
     pg.fill('#intrari input', '1.234,56'); pg.wait_for_timeout(200)
     v = pg.evaluate('window.ExcelCalc.model().iesiri()[0].valoare'); verifica(r, f'Intrare tastată „1.234,56”: rezultatul e {nr(v)}', abs(v - 2469.12) < 0.001)
-    pg.fill('#intrari input', '1.234'); verifica(r, 'La „1.234” aplicația spune cum l-a citit', '1,234' in pg.inner_text('#msg'))
-    pg.fill('#intrari input', 'abc'); verifica(r, 'La un text, apare mesaj și rămâne valoarea dinainte', 'nu e un număr' in pg.inner_text('#msg') and abs(pg.evaluate('window.ExcelCalc.model().iesiri()[0].valoare') - 2.468) < 1e-9)
+    pg.fill('#intrari input', '1.234'); verifica(r, 'La „1.234” aplicația spune cum l-a citit', 'ca 1234' in pg.inner_text('#msg') and abs(rez() - 2468) < 1e-9)
+    pg.fill('#intrari input', 'abc'); verifica(r, 'La un text, apare mesaj și rămâne valoarea dinainte', 'nu e un număr' in pg.inner_text('#msg') and abs(pg.evaluate('window.ExcelCalc.model().iesiri()[0].valoare') - 2468) < 1e-9)
+    pg.click('[data-limba=en]'); pg.wait_for_timeout(300); pg.fill('#intrari input', '4.975'); verifica(r, 'În engleză, 4.975 e cu zecimale', abs(rez() - 9.95) < 1e-9)
+    pg.click('[data-limba=ro]'); pg.wait_for_timeout(300); verifica(r, 'La schimbarea limbii, caseta arată 4,975', pg.input_value('#intrari input') == '4,975')
     verifica(r, 'Fără erori în pagină', not pg.erori)
     ctx.close()
 

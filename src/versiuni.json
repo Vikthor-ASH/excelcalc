@@ -1,5 +1,17 @@
 [
  {
+  "versiune": "1.7.2",
+  "data": "2026-12-22 11:00",
+  "schimbari": [
+   "O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.",
+   "Casetele de intrare arată zecimalele cu virgulă în română."
+  ],
+  "en": [
+   "A value typed as “1.234” now means 1234 in Romanian, and the app says how it read it. For decimals use a comma: “4,975”. In English it is the other way round.",
+   "Input boxes show decimals with a comma in Romanian."
+  ]
+ },
+ {
   "versiune": "1.7.1",
   "data": "2026-12-22 10:40",
   "schimbari": [

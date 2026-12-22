@@ -17,15 +17,10 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.7.1**, actualizată la 22.12.2026, 10:40.
+**Versiunea curentă: 1.7.2**, actualizată la 22.12.2026, 11:00.
 
-- Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.
-- Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.
-- Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.
-- Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.
-- Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.
-- Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.
-- Textul despre date spune clar ce primește un AI online.
+- O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.
+- Casetele de intrare arată zecimalele cu virgulă în română.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->

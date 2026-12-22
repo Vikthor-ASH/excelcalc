@@ -1,5 +1,10 @@
 # Istoricul versiunilor
 
+## 1.7.2 · 22.12.2026, 11:00
+
+- O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.
+- Casetele de intrare arată zecimalele cu virgulă în română.
+
 ## 1.7.1 · 22.12.2026, 10:40
 
 - Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.
