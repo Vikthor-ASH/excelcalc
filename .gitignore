@@ -3,3 +3,6 @@ __pycache__/
 android/.gradle/
 android/**/build/
 android/rezultate/
+*.jks
+*.b64.txt
+*.aab
