@@ -17,11 +17,10 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.9.1**, actualizată la 22.12.2026, 12:30.
+**Versiunea curentă: 1.9.2**, actualizată la 22.12.2026, 12:45.
 
-- Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.
-- Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.
-- Un clic pe numele aplicației duce mereu pe Acasă.
+- Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.
+- Despre arată versiunea, descărcările și istoricul tuturor versiunilor.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
