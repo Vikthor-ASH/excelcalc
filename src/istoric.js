@@ -13,7 +13,7 @@ const FORMATE = {
   json: { nume: 'JSON, toate foile', ext: 'json', text: true, mime: 'application/json', culoare: '#8a4fd1' }
 };
 const ACTIUNI = {
-  'Încărcat': '#3d8bfd', 'Modificat': '#ff5c8a', 'Convertit': '#f5a524', 'Generat AI': '#9b6bff', 'Raport': '#14b8a6'
+  'Încărcat': '#3d8bfd', 'Modificat': '#ff5c8a', 'Convertit': '#f5a524', 'Generat AI': '#9b6bff', 'Creat': '#e94fd4', 'Raport': '#14b8a6'
 };
 const extDin = nume => { const m = /\.([a-z0-9]+)$/i.exec(nume || ''); const e = m ? m[1].toLowerCase() : 'xlsx'; return e === 'xlsm' ? 'xlsx' : e; };
 const marime = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1).replace('.', ',') + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';

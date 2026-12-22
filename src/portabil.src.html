@@ -183,6 +183,10 @@ main.wrap{padding-block:32px 56px}
 .fxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px) minmax(0,2.4fr) auto;gap:4px 12px;align-items:end}
 .fxg select,.fxg input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .fxg #fxFormula{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+#refFormule .check input,#tFormule input{width:22px;height:22px;accent-color:var(--pink)}
+#refFormule .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}#refFormule .bara{margin-top:14px}#refIn{margin-top:18px}#refIn label.t{display:block;font-weight:600;font-size:14px;margin-bottom:6px}#refUnul{margin:14px 0 0}
+#refIn select{font:inherit;font-size:16px;flex:1;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.toate>.cauta{width:min(100% - 44px,340px)}
 .fxg label.t{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}
 .fxb .go{margin:0}
 @media(max-width:760px){.fxg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fxg .lat,.fxg .fxb{grid-column:1/-1}}
@@ -244,7 +248,7 @@ main.wrap{padding-block:32px 56px}
     <section aria-labelledby="acFunctii">
       <h2 id="acFunctii">Ce găsești pe fiecare pagină</h2>
       <details class="pagina" id="p-calcul" open><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><b>Calcul</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <dl><div><dt>Intrări</dt><dd>Cifrele pe care le folosesc formulele. Pe acestea le schimbi.</dd></div><div><dt>Rezultate</dt><dd>Formulele finale, recalculate la fiecare tastă.</dd></div><div><dt>Lista de formule</dt><dd>Adaugi sau corectezi o formulă, scrisă direct sau cerută în cuvinte.</dd></div><div><dt>Descărcare</dt><dd>Primești Excelul cu valorile noi și cu formulele păstrate.</dd></div></dl>
+        <dl><div><dt>Intrări</dt><dd>Cifrele pe care le folosesc formulele. Pe acestea le schimbi.</dd></div><div><dt>Rezultate</dt><dd>Formulele finale, recalculate la fiecare tastă.</dd></div><div><dt>Lista de formule</dt><dd>Adaugi sau corectezi o formulă, scrisă direct sau cerută în cuvinte.</dd></div><div><dt>Refolosire</dt><dd>Iei formulele într-un fișier nou sau în altul deschis.</dd></div><div><dt>Descărcare</dt><dd>Primești Excelul cu valorile noi și cu formulele păstrate.</dd></div></dl>
       </details>
       <details class="pagina" id="p-rapoarte"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Rapoarte</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Datele</dt><dd>Alegi fișierul și foaia sau combini toate fișierele deschise.</dd></div><div><dt>Reguli</dt><dd>Coloane calculate și filtre, scrise ca formule sau în cuvinte.</dd></div><div><dt>Organizare</dt><dd>Grupezi, aduni și sortezi, de exemplu pe luni sau pe conturi.</dd></div><div><dt>Raport</dt><dd>Îl verifici și îl descarci ca Excel, HTML sau imagine.</dd></div></dl>
@@ -253,7 +257,7 @@ main.wrap{padding-block:32px 56px}
         <dl><div><dt>Istoric</dt><dd>Ce ai încărcat, modificat sau generat în aplicație.</dd></div><div><dt>Etichete</dt><dd>Le pui pe fișiere ca să le găsești mai târziu.</dd></div><div><dt>Convertor</dt><dd>Treci un fișier între XLSX, XLS, ODS, CSV, TXT, HTML și JSON.</dd></div></dl>
       </details>
       <details class="pagina" id="p-ai"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><b>Asistent AI</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <dl><div><dt>Modele gata făcute</dt><dd>Factură, salariu, impozit PFA, TVA, credit și altele. Merg fără AI și fără internet.</dd></div><div><dt>Model nou</dt><dd>Descrii calculul, iar aplicația construiește foile cu formule.</dd></div><div><dt>Întrebări</dt><dd>Întrebi despre fișierul deschis, dacă ai un AI disponibil.</dd></div><div><dt>Setări AI</dt><dd>Alegi un AI gratuit sau Claude ori GPT, cu cheia ta.</dd></div></dl>
+        <dl><div><dt>Modele gata făcute</dt><dd>Factură, salariu, impozit PFA, TVA, credit și altele. Merg fără AI și fără internet.</dd></div><div><dt>Model nou</dt><dd>Descrii calculul sau scrii formulele pe linii și primești un fișier nou.</dd></div><div><dt>Întrebări</dt><dd>Întrebi despre fișierul deschis, dacă ai un AI disponibil.</dd></div><div><dt>Setări AI</dt><dd>Alegi un AI gratuit sau Claude ori GPT, cu cheia ta.</dd></div></dl>
       </details>
       <details class="pagina" id="p-ghid"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><b>Ghid</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Cazuri</dt><dd>Alegi situația ta și urmezi pașii cu pictograme.</dd></div><div><dt>Fișiere exemplu</dt><dd>Le descarci sau le deschizi direct în aplicație.</dd></div><div><dt>Cum scrii regulile</dt><dd>Tabel cu forma formulelor, în română și engleză.</dd></div></dl>
@@ -329,9 +333,18 @@ main.wrap{padding-block:32px 56px}
         </div>
         <div class="stare" id="fxStare" role="status"></div>
       </div>
+      <div class="fx" id="refFormule">
+        <h3>Folosește formulele în alt fișier</h3>
+        <p class="sub">Bifează formulele din lista de mai jos. Fără nicio bifă, se iau toate. Se copiază și celulele de care depind, cu etichetele lor.</p>
+        <label class="check"><input type="checkbox" id="refGol"> Fișierul nou are intrările goale, fără cifrele de acum</label>
+        <div class="bara"><button class="go" id="refNou">Creează fișier nou</button><button class="sec2" id="refLista">Exportă lista formulelor</button></div>
+        <div id="refIn"><label class="t" for="refTinta">Sau adaugă-le într-un fișier deschis</label><div class="row"><select id="refTinta" translate="no"></select><button class="sec2" id="refAdauga">Adaugă</button></div></div>
+        <p class="sub" id="refUnul">Ca să le adaugi în alt fișier, deschide-l întâi și pe acela.</p>
+        <div class="stare" id="refStare" role="status"></div>
+      </div>
       <p class="sub">Rândurile roz sunt formule pe care motorul nu le poate calcula. Cu „Editează” încarci formula în formularul de mai sus.</p>
       <input class="cauta" id="cauta" type="search" placeholder="Caută celulă, nume sau funcție" aria-label="Caută formule">
-      <table class="stack"><thead><tr><th>Celulă</th><th>Etichetă</th><th>Formulă</th><th>Valoare</th><th>Depinde de</th><th></th></tr></thead><tbody id="tFormule" translate="no"></tbody></table>
+      <table class="stack"><thead><tr><th>Alege</th><th>Celulă</th><th>Etichetă</th><th>Formulă</th><th>Valoare</th><th>Depinde de</th><th></th></tr></thead><tbody id="tFormule" translate="no"></tbody></table>
     </details>
   </section>
 
@@ -420,6 +433,10 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
           <label class="t">Modele gata făcute: instant, fără AI, merg oriunde</label>
           <div class="chips" id="sugestii"></div>
           <textarea id="cerere" placeholder="Ex.: balanță de verificare pentru 8 conturi, cu solduri inițiale, rulaje debit și credit și solduri finale, cu verificarea egalității totalurilor"></textarea>
+          <div class="row"><button class="sec" id="exLinii">Scrie formule pe linii</button></div>
+          <p class="sub" style="margin-top:8px">Cu o linie pentru fiecare calcul, ca „Total = Ore * Tarif”, fișierul se face fără AI și fără internet.</p>
+          <div id="blocFormule" hidden><label class="check"><input type="checkbox" id="cuFormule"> Pornește de la formulele din <span id="numeFormule" translate="no"></span></label>
+          <p class="sub">Un AI online primește atunci etichetele și formulele fișierului, fără valorile din celule.</p></div>
           <button class="go" id="genereaza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Generează modelul</button>
           <div class="stare" id="stareGen" role="status"></div>
           <div class="raspuns" id="notaModel"></div>
@@ -753,6 +770,8 @@ button.tag-f.on{background:var(--c);color:#fff}
 <script src="istoric.js"></script>
 <script src="reguli.js"></script>
 <script src="asistent.js"></script>
+<script src="formule.js"></script>
+<script src="formule-ui.js"></script>
 <script src="sabloane.js"></script>
 <script src="ai-local.js"></script>
 <script src="ai.js"></script>
@@ -861,8 +880,9 @@ function deseneazaFormule() {
   const filtrate = cur.filter(f => !q || [f.cheie, f.nume, f.eticheta, f.formula].join(' ').toLowerCase().includes(q));
   const nErori = cur.filter(f => f.eroare).length;
   $('nrFormule').textContent = `${cur.length} ${cur.length === 1 ? 'formulă' : 'formule'}`;
-  $('tFormule').innerHTML = filtrate.map(f => `<tr class="${f.eroare ? 'err' : ''}"><td>${esc(f.cheie)}</td><td>${esc(f.nume || f.eticheta)}</td><td><code>${esc(f.formula)}</code></td>
+  $('tFormule').innerHTML = filtrate.map(f => `<tr class="${f.eroare ? 'err' : ''}"><td><input type="checkbox" data-al="${esc(f.cheie)}" aria-label="${esc(f.cheie)}"${alese().has(f.cheie) ? ' checked' : ''}></td><td>${esc(f.cheie)}</td><td>${esc(f.nume || f.eticheta)}</td><td><code>${esc(f.formula)}</code></td>
     <td class="num">${f.eroare ? esc(f.valoare + ' ' + f.eroare) : esc(fmt(f.valoare))}</td><td class="dep">${esc(f.depinde.join(', '))}</td><td><button class="mic" data-ed="${esc(f.cheie)}">Editează</button></td></tr>`).join('');
+  deseneazaRefolosire();
   const fs = $('fxFoaie'), sel = fs.value;
   fs.innerHTML = model.foi.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
   $('alerte').innerHTML = nErori ? `<div class="alerta"><b>${nErori} ${nErori === 1 ? 'formulă nu poate' : 'formule nu pot'} fi calculate.</b> Le găsești marcate la <a href="#formule">lista de formule</a>, mai jos.</div>` : '';
@@ -925,14 +945,63 @@ $('tFormule').addEventListener('click', e => {
   $('fxFoaie').value = k.slice(0, i); $('fxCelula').value = k.slice(i + 1); $('fxFormula').value = f ? f.formula : '';
   $('fx').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('fxFormula').focus();
 });
+// ---- formulele alese, refolosite in alt fisier
+const alese = () => deschise[activ].alese ||= new Set();
+const xlsxMime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const cheiAlese = () => { const toate = model.formule.map(f => f.cheie), a = toate.filter(k => alese().has(k)); return a.length ? a : toate; };
+function deseneazaRefolosire() {
+  const altele = deschise.map((d, i) => [d.nume, i]).filter(([, i]) => i !== activ), sel = $('refTinta').value;
+  $('refIn').hidden = !altele.length; $('refUnul').hidden = !!altele.length;
+  $('refTinta').innerHTML = altele.map(([n, i]) => `<option value="${i}"${String(i) === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+}
+// ce nu s-a putut muta, cu motivul
+const nemutate = er => !er.length ? '' : (inEn() ? ` Not copied: ` : ` Nu am copiat: `) + er.slice(0, 5).map(e => `${e.eticheta} (${e.mesaj})`).join('; ') + (er.length > 5 ? (inEn() ? ` and ${er.length - 5} more.` : ` și încă ${er.length - 5}.`) : '.');
+const nrFormule = n => inEn() ? `${n} formula${n === 1 ? '' : 's'}` : n === 1 ? 'o formulă' : `${n} ${n % 100 > 0 && n % 100 < 20 ? '' : 'de '}formule`;
+const numeLiber = n => { const are = x => deschise.some(d => d.nume === x + '.xlsx'); let x = n, i = 2; while (are(x)) x = `${n}-${i++}`; return x; };
+const faraExt = n => n.replace(/\.(xlsx|xlsm|xls|ods|csv)$/i, '');
+$('tFormule').addEventListener('change', e => { const k = e.target.dataset?.al; if (k) e.target.checked ? alese().add(k) : alese().delete(k); });
+$('refNou').addEventListener('click', () => {
+  const { noduri, erori } = Formule.aduna(model, cheiAlese()), n = noduri.filter(x => x.parti).length;
+  if (!n) { $('refStare').textContent = (inEn() ? 'No formula could be copied.' : 'Nicio formulă nu a putut fi copiată.') + nemutate(erori); return; }
+  $('refStare').textContent = '';
+  // ai.js curata numele la fel; aici se cauta unul liber, ca un fisier deschis sa nu fie inlocuit
+  const titlu = numeLiber((faraExt(numeFis) + (inEn() ? '-formulas' : '-formule')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-'));
+  window.AI.deschide(Formule.fisierNou(noduri, titlu, { gol: $('refGol').checked }), 'Creat');
+  scrollTo(0, 0);
+  $('msg').textContent = (inEn() ? `New file with ${nrFormule(n)}. Download it to keep it.` : `Fișier nou cu ${nrFormule(n)}. Descarcă-l ca să îl păstrezi.`) + nemutate(erori);
+});
+$('refAdauga').addEventListener('click', () => {
+  const i = Number($('refTinta').value), t = deschise[i]; if (!t) return;
+  const p = Formule.pentruFisier(model, cheiAlese(), t.model);
+  const ex = p.existente.length ? (inEn() ? ` Already there, left unchanged: ` : ` Existau deja și au rămas neschimbate: `) + p.existente.slice(0, 5).map(x => `${x.eticheta} (${x.cheie})`).join(', ') + (p.existente.length > 5 ? '…' : '.') : '';
+  if (!p.adaugate) { $('refStare').textContent = (inEn() ? 'Nothing was added.' : 'Nu am adăugat nimic.') + ex + nemutate(p.erori); return; }
+  $('refStare').textContent = '';
+  activeaza(i); scrieCelule(p.lista); scrollTo(0, 0);
+  $('msg').textContent = (inEn() ? `Added ${nrFormule(p.adaugate)} to ${t.nume}, on the ${p.foaie} sheet.` : `Am adăugat ${nrFormule(p.adaugate)} în ${t.nume}, în foaia ${p.foaie}.`)
+    + (p.legate.length ? (inEn() ? ` Linked to its cells: ` : ` Folosesc celulele lui: `) + p.legate.join(', ') + '.' : '')
+    + (p.intrari.length ? (inEn() ? ` Inputs copied with their values, check them: ` : ` Intrări copiate cu valorile lor, de verificat: `) + p.intrari.join(', ') + '.' : '') + ex + nemutate(p.erori);
+});
+$('refLista').addEventListener('click', async () => {
+  const chei = new Set(cheiAlese()), en = inEn();
+  const r = [en ? ['Cell', 'Label', 'Name', 'Formula', 'Formula with labels', 'Value', 'Note'] : ['Celula', 'Eticheta', 'Nume', 'Formula', 'Formula cu etichete', 'Valoare', 'Observație'],
+    ...Formule.lista(model).filter(f => chei.has(f.cheie)).map(f => [f.cheie, f.eticheta, f.nume, f.formula, f.cuEtichete, f.valoare ?? '', f.motiv ? (en ? 'Cannot be copied: ' : 'Nu se poate muta: ') + f.motiv : ''])];
+  const ws = XLSX.utils.aoa_to_sheet(r), wb = XLSX.utils.book_new(); ws['!cols'] = [16, 28, 16, 40, 48, 14, 40].map(wch => ({ wch }));
+  XLSX.utils.book_append_sheet(wb, ws, en ? 'Formulas' : 'Formule');
+  const nume = faraExt(numeFis) + (en ? '-formula-list.xlsx' : '-lista-formule.xlsx'), bytes = new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }));
+  try { await descarcaFisier(nume, bytes, xlsxMime); } catch (e) { $('refStare').textContent = e.message; return; }
+  window.Istoric?.adauga({ nume, actiune: 'Creat', bytes });
+  $('refStare').textContent = en ? 'The list was downloaded and added to the history.' : 'Lista a fost descărcată și pusă în istoric.';
+});
 function scrieCelule(lista) {
-  // lista: [{ foaie, cel, text }] -> scrie in workbook si recalculeaza, pastrand intrarile modificate
+  // lista: [{ foaie, cel, text }] -> scrie in workbook si recalculeaza, pastrand intrarile modificate; val = valoare gata citita, in foaie noua daca lipseste
   const wb = XLSX.read(model.exporta(), { type: 'array', cellFormula: true, sheetStubs: true });
-  for (const { foaie, cel, text } of lista) {
+  for (const { foaie, cel, text, val } of lista) {
+    if (!wb.Sheets[foaie] && val !== undefined) XLSX.utils.book_append_sheet(wb, {}, foaie);
     const ws = wb.Sheets[foaie];
     if (!ws) throw new Error(`Foaia ${foaie} nu există.`);
     const txt = String(text ?? '').trim();
-    if (!txt) delete ws[cel];
+    if (val !== undefined) { if (val === null) delete ws[cel]; else ws[cel] = typeof val === 'number' ? { t: 'n', v: val } : typeof val === 'boolean' ? { t: 'b', v: val } : { t: 's', v: String(val) }; }
+    else if (!txt) delete ws[cel];
     else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
     else { const n = Numere.tastat(txt, inEn()).v; ws[cel] = n !== null ? { t: 'n', v: n } : { t: 's', v: txt }; }
     const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);

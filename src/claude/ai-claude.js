@@ -82,10 +82,14 @@ function construiesteWorkbook(j) {
 $('genereaza').addEventListener('click', async () => {
   const cerere = $('cerere').value.trim();
   if (!cerere) { $('stareGen').textContent = 'Scrie ce model vrei.'; return; }
-  $('genereaza').disabled = true; $('notaModel').textContent = '';
+  $('notaModel').textContent = '';
+  const linii = FormuleUI.dinLinii(cerere), sursa = FormuleUI.sursa();
+  if (linii?.gata) { $('stareGen').textContent = linii.gata; return; }
+  if (!sample && (linii || sursa)) { $('stareGen').textContent = linii ? linii.erori : FormuleUI.faraAI(); return; }
+  $('genereaza').disabled = true;
   $('stareGen').textContent = 'AI-ul construiește modelul… durează de obicei 20–60 de secunde.';
   try {
-    const j = await intreabaAI(SYS_MODEL, 'Cererea utilizatorului:\n' + cerere, true,
+    const j = await intreabaAI(SYS_MODEL, 'Cererea utilizatorului:\n' + FormuleUI.pentruAI(cerere), true,
       ({ text }) => { $('stareGen').textContent = `AI-ul scrie modelul… ${Math.round(text.length / 100) / 10} mii de caractere`; });
     const wb = construiesteWorkbook(j);
     const nume = (j.titlu ? String(j.titlu) : 'model-ai').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-') + '.xlsx';
@@ -95,7 +99,7 @@ $('genereaza').addEventListener('click', async () => {
     $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
     $('stareGen').textContent = 'Gata. Modelul e deschis la Calcul. Verifică-l la Formule înainte să te bazezi pe el.';
   } catch (e) {
-    const x = typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
+    const x = !sursa && typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
     if (x) { deschideSablon(x); $('stareGen').textContent = `AI-ul nu a reușit (${eroare(e)}). Am deschis în schimb modelul gata făcut „${x.titlu}”.`; }
     else $('stareGen').textContent = eroare(e);
   }
@@ -118,15 +122,15 @@ $('intreaba').addEventListener('click', async () => {
   finally { $('intreaba').disabled = false; }
 });
 
-window.AI = { disponibil: () => !!sample, motiv: () => 'Asistentul AI merge doar când pagina e deschisă în Claude.', intreaba: (s, m, json) => intreabaAI(s, m, json) };
+window.AI = { deschide: (j, a) => deschideSablon(j, a), disponibil: () => !!sample, motiv: () => 'Asistentul AI merge doar când pagina e deschisă în Claude.', intreaba: (s, m, json) => intreabaAI(s, m, json) };
 // modele gata facute: instant, fara AI (acelasi generator ca pe site)
-function deschideSablon(x) {
+function deschideSablon(x, actiune = 'Încărcat') {
   const wb = construiesteWorkbook(x);
   const nume = String(x.titlu).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-') + '.xlsx';
   window.ExcelCalc.incarca(wb, nume);
-  try { window.Istoric?.adauga({ nume, actiune: 'Încărcat', bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
+  try { window.Istoric?.adauga({ nume, actiune, bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
   location.hash = 'calcul';
-  $('notaModel').textContent = x.titlu + '\n\n' + (x.nota || '');
+  $('notaModel').textContent = actiune === 'Creat' ? '' : x.titlu + '\n\n' + (x.nota || '');
 }
 function deseneazaSugestii() {
   $('sugestii').innerHTML = typeof Sabloane === 'undefined' ? SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('')
