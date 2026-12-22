@@ -257,6 +257,25 @@ def s_romaneste(r, b):
     ctx.close()
 
 
+@scenariu('Pagina Acasă', 'Se deschide prima, explică aplicația și are câte un buton care deschide fiecare secțiune. Butoanele pentru Android apar doar unde au sens.')
+def s_acasa(r, b):
+    ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
+    verifica(r, 'Aplicația pornește pe Acasă', pg.is_visible('#v-acasa') and pg.is_visible('#gol'))
+    r['capturi'].append(('Legenda', jpg(pg, '#v-acasa')))
+    gresite = []
+    for v in ['calcul', 'rapoarte', 'fisiere', 'ai', 'ghid', 'despre']:
+        pg.click('.logo'); pg.wait_for_timeout(100); pg.click(f'#v-acasa a[href="#{v}"]'); pg.wait_for_timeout(150)
+        if pg.is_visible('#v-acasa') or not pg.is_visible('#gol' if v == 'calcul' else f'#v-{v}'): gresite.append(v)
+    verifica(r, 'Fiecare buton deschide secțiunea lui' + (f'; greșite: {gresite}' if gresite else ''), not gresite)
+    pg.click('.logo'); pg.wait_for_timeout(150); verifica(r, 'Pe calculator apare doar descărcarea APK-ului', pg.is_visible('#apkDescarca') and not pg.is_visible('#apkDeschide'))
+    f = os.path.join(tempfile.mkdtemp(), 'a.xlsx'); wb = openpyxl.Workbook(); wb.active['A1'] = 5; wb.active['A2'] = '=A1*2'; wb.save(f)
+    incarca(pg, [f]); verifica(r, 'Un fișier încărcat din Acasă deschide Calcul', pg.is_visible('#v-calcul'))
+    verifica(r, 'Fără erori în pagină', not pg.erori); ctx.close()
+    ctx, pg = pagina(b, viewport={'width': 390, 'height': 780}, user_agent='Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/140 Mobile')
+    verifica(r, 'Pe un telefon Android apare și „Deschide aplicația”', pg.is_visible('#apkDeschide'))
+    r['capturi'].append(('Pe telefon', jpg(pg, '#v-acasa'))); ctx.close()
+
+
 @scenariu('Raport HTML și imagine, generate din pagină', 'Butoanele „Raport HTML” și „Imagine (PNG)” din Rapoarte: raportul descărcat trebuie să conțină verificările, graficul, rezultatul și detaliile pe fișiere.')
 def s_html(r, b, fisiere):
     ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
@@ -287,7 +306,7 @@ def s_en(r, b):
       if (!p || p.closest('[translate="no"],script,style,textarea,svg,code')) return 2; const q = p.getBoundingClientRect(); if (p.closest('[hidden]') || !(q.width || q.height)) return 2; return 1; } });
       let n; while ((n = w.nextNode())) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (/[ăâîșțĂÂÎȘȚ]|\b(și|sau|din|pentru|fișier|apasă|rânduri)\b/i.test(t)) out.add(t); } return [...out]; }'''
     ramas = set()
-    for h in ['calcul', 'rapoarte', 'fisiere', 'ai', 'ghid', 'despre']:
+    for h in ['acasa', 'calcul', 'rapoarte', 'fisiere', 'ai', 'ghid', 'despre']:
         pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(300); ramas |= set(pg.evaluate(RAMAS))
     pg.evaluate("location.hash='ghid'"); pg.wait_for_timeout(200)
     pg.click('#caz-combina [data-try]'); pg.wait_for_timeout(700); pg.click('#rGen'); pg.wait_for_timeout(800)
@@ -409,6 +428,7 @@ def main():
         s_sabloane(b)
         s_lipsa(b, fis)
         s_romaneste(b)
+        s_acasa(b)
         s_html(b, fis)
         s_en(b)
         s_telefon(b)
