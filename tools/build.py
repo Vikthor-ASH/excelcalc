@@ -25,8 +25,9 @@ def citeste(p):
 
 
 def istoric_html(vs):
-    return ''.join(f'<h4>{H.escape(v["versiune"])} <small>· {H.escape(data_ro(v["data"]))}</small></h4><ul>'
-                   + ''.join(f'<li>{H.escape(x)}</li>' for x in v['schimbari']) + '</ul>' for v in vs[:6])
+    f = [f'<div class="v"><h4>{H.escape(v["versiune"])} <small>{H.escape(data_ro(v["data"]))}</small></h4><ul>'
+         + ''.join(f'<li>{H.escape(x)}</li>' for x in v['schimbari']) + '</ul></div>' for v in vs]
+    return ''.join(f[:4]) + '<details><summary>Versiunile mai vechi</summary>' + ''.join(f[4:]) + '</details>'
 
 
 def data_ro(d):

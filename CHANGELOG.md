@@ -1,5 +1,10 @@
 # Istoricul versiunilor
 
+## 1.9.2 · 22.12.2026, 12:45
+
+- Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.
+- Despre arată versiunea, descărcările și istoricul tuturor versiunilor.
+
 ## 1.9.1 · 22.12.2026, 12:30
 
 - Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.
