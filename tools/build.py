@@ -113,6 +113,8 @@ def main():
         zf.write(os.path.join(ROOT, PDF), 'ExcelCalc/' + PDF)
         zf.write(os.path.join(ROOT, PDF_EN), 'ExcelCalc/' + PDF_EN)
         zf.write(os.path.join(SRC, 'CITESTE-MA.txt'), 'ExcelCalc/CITESTE-MA.txt')
+        zf.write(os.path.join(ROOT, 'LICENSE'), 'ExcelCalc/LICENSE')
+        zf.write(os.path.join(SRC, 'LICENTE.txt'), 'ExcelCalc/LICENTE.txt')
         zf.write(os.path.join(SRC, 'README.txt'), 'ExcelCalc/README.txt')
         for d in ('Exemple', 'Examples'):
             for e in sorted(os.listdir(os.path.join(ROOT, d))):

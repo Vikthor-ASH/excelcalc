@@ -38,4 +38,4 @@ Bine de stiut
   se pastreaza in browserul de pe acel calculator.
 - Fara internet merge tot, in afara de Asistentul AI (asistentul de formule si reguli
   merge si offline, in romana si engleza).
-- Daca dai sau vinzi aplicatia clientilor, motorul de calcul (HyperFormula) cere licenta comerciala.
+- Aplicatia e gratuita, sub licenta GPLv3 (fisierele LICENSE si LICENTE.txt).

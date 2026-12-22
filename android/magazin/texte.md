@@ -38,6 +38,9 @@ Factură, credit, salariu și altele, pe care le completezi cu cifrele tale. Ver
 FĂRĂ INTERNET ȘI FĂRĂ CONT
 Calculele se fac pe telefon, iar fișierele rămân la tine. Nu există reclame și nu trebuie cont. Opțional, poți pune întrebări unui serviciu AI cu propria cheie; doar atunci întrebarea și datele necesare ajung la furnizorul ales.
 
+GRATUIT ȘI CU COD DESCHIS
+Fără plăți și abonamente. Codul sursă este public, sub licența GPLv3: github.com/Vikthor-ASH/excelcalc
+
 BINE DE ȘTIUT
 Macro-urile VBA, legăturile către alte fișiere și formatarea avansată nu sunt păstrate.
 
@@ -76,6 +79,9 @@ Invoice, loan, salary and more, which you fill in with your own numbers. Always 
 
 NO INTERNET OR ACCOUNT NEEDED
 Calculations run on your phone and your files stay with you. There are no ads and no account. Optionally, you can ask an AI service questions with your own key; only then do the question and the data it needs go to the provider you chose.
+
+FREE AND OPEN SOURCE
+No payments or subscriptions. The source code is public, under the GPLv3 licence: github.com/Vikthor-ASH/excelcalc
 
 GOOD TO KNOW
 VBA macros, links to other files and advanced formatting are not kept.
