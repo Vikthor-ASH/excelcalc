@@ -25,7 +25,7 @@ App Store, Google Play, editarea aceluiași fișier de două persoane simultan.
 | SEC-103 | puntea cu telefonul există doar pentru site-ul aplicației; orice alt link se deschide în browser | P0 | 1 |
 
 ## Teste
-Etapa 1: `android/test-emulator.sh`, pe un telefon Android emulat, fără internet (FR-101, FR-103, FR-104, FR-105).
+Etapa 1: `android/test_emulator.py`, pe un telefon Android emulat, fără internet (FR-101, FR-103, FR-104, FR-105).
 
 ## Întrebări deschise
 - Unde stau datele sincronizate: în contul Claude sau într-un serviciu separat?
