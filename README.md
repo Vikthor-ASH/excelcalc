@@ -17,15 +17,17 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.8.0**, actualizată la 22.12.2026, 11:30.
+**Versiunea curentă: 1.9.0**, actualizată la 22.12.2026, 12:15.
 
-- Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.
-- Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău.
+- Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.
+- Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
 
 ## Ce face
+
+Pagina **Acasă** explică fiecare secțiune, semnele folosite și cum pui aplicația pe telefon. APK-ul pentru Android: [ExcelCalc.apk](https://github.com/Vikthor-ASH/excelcalc/releases/latest/download/ExcelCalc.apk) (de probă).
 
 - **Calcul:** încarci un Excel, aplicația găsește intrările și rezultatele și recalculează pe loc. Poți adăuga sau modifica orice formulă.
 - **Rapoarte:** reguli de calcul pe fiecare rând, filtre, grupări și totaluri, pe unul sau mai multe fișiere (testat cu 100 de fișiere și 100.000 de rânduri). Regulile se pot încărca din Excel. Raportul se descarcă ca Excel, **Raport HTML** (verificări automate, grafice, totaluri pe fișiere) sau **Imagine (PNG)**.

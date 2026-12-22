@@ -13,10 +13,12 @@ android {
         versionName versiune
         versionCode p[0] * 10000 + p[1] * 100 + p[2]
     }
-    buildTypes {
-        // varianta de proba: semnata cu cheia de test a calculatorului care o construieste
-        release { signingConfig signingConfigs.debug }
+    // cheia fixa vine din secretele GitHub; fara ea, APK-ul e de proba, semnat cu cheia de test a calculatorului
+    def cheie = System.getenv('ANDROID_KEYSTORE')
+    if (cheie) signingConfigs {
+        fix { storeFile file(cheie); storePassword System.getenv('ANDROID_PAROLA'); keyAlias 'excelcalc'; keyPassword System.getenv('ANDROID_PAROLA') }
     }
+    buildTypes { release { signingConfig cheie ? signingConfigs.fix : signingConfigs.debug } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDirs += layout.buildDirectory.dir('site').get().asFile
 }

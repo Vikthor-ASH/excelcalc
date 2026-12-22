@@ -1,5 +1,17 @@
 [
  {
+  "versiune": "1.9.0",
+  "data": "2026-12-22 12:15",
+  "schimbari": [
+   "Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.",
+   "Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator."
+  ],
+  "en": [
+   "New Home page: what the app is, what each section does, the meaning of the signs, and buttons that open them.",
+   "The Android app can be downloaded or opened straight from Home, which also has the steps for iPhone and computer."
+  ]
+ },
+ {
   "versiune": "1.8.0",
   "data": "2026-12-22 11:30",
   "schimbari": [
