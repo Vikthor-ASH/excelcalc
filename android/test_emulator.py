@@ -73,7 +73,7 @@ adb('shell', 'svc wifi disable'); adb('shell', 'svc data disable')
 asteapta('internetul e oprit', lambda: 'Active default network: none' in adb('shell', 'dumpsys connectivity'))
 versiune = json.load(open(os.path.join(AICI, '../src/versiuni.json'), encoding='utf-8'))[0]['versiune']
 
-for tura in range(1, 6):
+for tura in range(1, int(os.environ.get('TURE', 6)) + 1):
     print(f'--- tura {tura}', flush=True)
     adb('shell', 'pm clear ' + PACHET); adb('shell', 'rm -rf /sdcard/Download/ExcelCalc')
     deschide = f'am start -a android.intent.action.VIEW -d content://media/external/file/{fid} -t {XLSX} --grant-read-uri-permission -n {ACT}'
