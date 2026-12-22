@@ -564,7 +564,7 @@ function incarcaExemplu() {
 $('rExemplu').addEventListener('click', incarcaExemplu);
 $('rExemplu2').addEventListener('click', incarcaExemplu);
 
-window.Rapoarte = { ultim: () => ultim, aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
+window.Rapoarte = { ultim: () => ultim, cfg: () => cfg, aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
 addEventListener('hashchange', () => { if (location.hash === '#rapoarte') deseneaza(); });
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', deseneaza); else deseneaza();
 (async () => {

@@ -534,6 +534,28 @@ Scriptul: <code>tools/test_raport.py</code>.</p></main></body></html>"""
     return ok, n
 
 
+@scenariu('Agentul din aplicație (Victor, asistentul virtual)', 'Butonul rotund din dreapta jos: răspunde despre fișierul deschis și face acțiuni în aplicație, fără AI (FR-401..FR-406).')
+def s_agent(r, b):
+    ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
+    pg.click('#agBtn'); pg.wait_for_timeout(300)
+    def ask(q, w=1200):
+        pg.fill('#agTxt', q); pg.click('#agGo'); pg.wait_for_timeout(w)
+        return pg.query_selector_all('.ag-m.bot')[-1].inner_text()
+    verifica(r, 'Se prezintă ca asistent virtual, nu ca Victor (SEC-401)', 'asistentul virtual' in pg.inner_text('#agMsgs'))
+    ask('deschide factura exemplu'); verifica(r, '„deschide factura exemplu” deschide fișierul', 'factura-exemplu' in pg.evaluate('ExcelCalc.numeFisier()'))
+    a = ask('cât e totalul de plată?'); verifica(r, f'„cât e totalul de plată?” → {a.splitlines()[0]}', '5.203' in a)
+    a = ask('pune cantitate consultanta la 20'); verifica(r, '„pune cantitate consultanta la 20” → total 8.228', '8.228' in a)
+    pg.query_selector_all('.ag-m.bot')[-1].query_selector('.ag-act button').click(); pg.wait_for_timeout(400)
+    verifica(r, 'Butonul „Anulează” pune valoarea înapoi (total 5.203)', any(x['valoare'] == 5203 for x in pg.evaluate('ExcelCalc.model().iesiri()')))
+    ask('fă un model de credit 100000 lei dobândă 7% 60 de luni', 1500); a = ask('cât e rata lunară?')
+    verifica(r, f'Model de credit din cuvinte, apoi „cât e rata lunară?” → {a.splitlines()[0]}', '1.980,12' in a)
+    pg.evaluate("location.hash='ghid'"); pg.wait_for_timeout(200); pg.click('#caz-raport [data-try]'); pg.wait_for_timeout(900)
+    a = ask('generează raportul', 2500); verifica(r, '„generează raportul” → totaluri și verificări în regulă', 'Suma Valoare' in a and 'în regulă' in a)
+    r['capturi'].append(('Agentul în aplicație', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1280, 'height': 860})))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
 def main():
     mic = '--mic' in sys.argv
     t0 = time.time()
@@ -551,6 +573,7 @@ def main():
         if not mic:
             s_multe(100, fis[:100], b)
         s_sabloane(b)
+        s_agent(b)
         s_lipsa(b, fis)
         s_romaneste(b)
         s_acasa(b)
