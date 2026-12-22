@@ -26,6 +26,7 @@ const Agent = (() => {
 @keyframes agp{50%{transform:scale(1.04);opacity:.5}}
 .ag-nume{font-weight:700;font-size:17px}.ag-sub{font-size:12px;color:#e6d6fb}.ag-st{font-size:12.5px;color:#f1e4ff;min-height:18px;margin-top:2px}
 .ag-cap .ag-x,.ag-cap .ag-son{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;width:34px;height:34px;padding:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.ag-voce{display:flex;gap:6px;padding:6px 10px;background:#efe4fb;border-bottom:1px solid #e0cdf5;align-items:center}.ag-voce[hidden]{display:none}.ag-voce select{flex:1;min-width:0;font-size:13px;padding:4px;border-radius:8px;border:1px solid #cdb3ea;background:#fff;color:#2a0a40}.ag-voce select#agViteza{flex:none;width:auto}.ag-voce button{font-size:13px;padding:4px 10px;border-radius:8px;border:0;background:#6c2b9a;color:#fff;cursor:pointer}
 .ag-msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
 .ag-m{max-width:90%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;line-height:1.45}
 .ag-m.bot{background:#fff;border:1px solid #e7dbf5;align-self:flex-start;border-top-left-radius:4px}
@@ -65,6 +66,7 @@ const Agent = (() => {
     panou = document.createElement('div'); panou.className = 'ag-p'; panou.hidden = true; panou.setAttribute('translate', 'no'); panou.setAttribute('role', 'dialog');
     panou.innerHTML = `<div class="ag-cap"><div class="ag-av" id="agAv">${SVG}</div><div style="flex:1;min-width:0"><div class="ag-nume">Victor</div><div class="ag-sub" id="agSub"></div><div class="ag-st" id="agSt" role="status"></div></div>
       <button class="ag-son" id="agStieBtn"></button><button class="ag-son" id="agSon"></button><button class="ag-x" id="agX">${svgI('x')}</button></div>
+      <div class="ag-voce" id="agVoceRand" hidden><select id="agVoceSel"></select><select id="agViteza"><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option></select><button id="agVoceTest"></button></div>
       <div class="ag-msgs" id="agMsgs" aria-live="polite"></div><div class="ag-stie" id="agStie" hidden></div><div class="ag-chips" id="agChips"></div>
       <div class="ag-bar"><button class="ag-mic" id="agMic">${svgI('mic')}</button><textarea id="agTxt" rows="1"></textarea><button class="ag-go" id="agGo"></button></div>`;
     document.body.appendChild(panou);
@@ -73,7 +75,11 @@ const Agent = (() => {
     $('agX').onclick = () => comuta(false);
     $('agGo').onclick = trimite;
     $('agTxt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); trimite(); } });
-    $('agSon').onclick = () => { LSS('voce', voce() ? '0' : '1'); if (!voce()) opresteVoce(); texte(); };
+    $('agSon').onclick = () => { LSS('voce', voce() ? '0' : '1'); if (!voce()) opresteVoce(); texte(); randVoce(); };
+    $('agVoceSel').onchange = e => LSS('voceAleasa.' + limbaVoce(), e.target.value);
+    $('agViteza').onchange = e => LSS('viteza', e.target.value);
+    $('agVoceTest').onclick = () => spune(L('Salut! Eu sunt Victor, asistentul tău din ExcelCalc. Așa sună vocea aleasă.', 'Hi! I am Victor, your ExcelCalc assistant. This is how the chosen voice sounds.'));
+    addEventListener('excelcalc:limba', randVoce); randVoce();
     $('agMic').onclick = mic;
     $('agStieBtn').innerHTML = svgI('carte'); $('agStieBtn').onclick = () => arataStie(!$('agStie').hidden ? false : true);
     if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) $('agMic').hidden = true;
@@ -88,6 +94,7 @@ const Agent = (() => {
     $('agX').title = L('Închide', 'Close'); $('agX').setAttribute('aria-label', $('agX').title);
     $('agMic').title = L('Vorbește (apasă din nou ca să trimiți)', 'Speak (press again to send)'); $('agMic').setAttribute('aria-label', $('agMic').title);
     $('agSon').innerHTML = svgI(voce() ? 'son' : 'mut'); $('agSon').title = voce() ? L('Răspunsuri cu voce: pornit', 'Voice answers: on') : L('Răspunsuri cu voce: oprit', 'Voice answers: off');
+    $('agVoceTest').textContent = L('Ascultă', 'Listen'); $('agVoceSel').title = L('Vocea asistentului', 'Assistant voice'); $('agViteza').title = L('Viteza vocii', 'Voice speed');
     $('agStieBtn').title = L('Ce știe asistentul despre tine', 'What the assistant knows about you'); $('agStieBtn').setAttribute('aria-label', $('agStieBtn').title);
     $('agBtn').title = L('Întreabă-l pe Victor (asistentul virtual)', 'Ask Victor (virtual assistant)'); $('agBtn').setAttribute('aria-label', $('agBtn').title);
     stare(L('Te ascult când vrei.', 'Ready when you are.'));
@@ -166,21 +173,38 @@ const Agent = (() => {
   // ---------------------------------------------------------------- voce
   const voce = () => LSG('voce') === '1';
   let vocea = null;
-  function opresteVoce() { if (window.speechSynthesis) speechSynthesis.cancel(); clearTimeout(vocea); av && av.vorbeste(false); stare(L('Te ascult când vrei.', 'Ready when you are.')); }
-  function spune(t) {
+  function opresteVoce() { if (window.Voce) Voce.opreste(); clearTimeout(vocea); av && av.vorbeste(false); stare(L('Te ascult când vrei.', 'Ready when you are.')); }
+  const limbaVoce = () => (EN() ? 'en' : 'ro');
+  let anuntatFaraVoce = {};
+  async function spune(t) {
     if (!t) { stare(L('Te ascult când vrei.', 'Ready when you are.')); return; }
     const durata = Math.min(6000, 600 + t.length * 40);
-    const gata = () => stare(L('Te ascult când vrei.', 'Ready when you are.'));
-    const tacut = () => { av.vorbeste(true); gata(); clearTimeout(vocea); vocea = setTimeout(() => av.vorbeste(false), durata); };
-    if (!voce() || !window.speechSynthesis) return tacut();
-    const voci = speechSynthesis.getVoices(), re = EN() ? /^en/i : /^ro/i;
-    const v = voci.find(x => re.test(x.lang) && /natural|online|neural/i.test(x.name)) || voci.find(x => re.test(x.lang));
-    if (!v) return tacut();
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t.replace(/\[[^\]]*\]/g, '')); u.voice = v; u.lang = v.lang; u.pitch = .95;
-    u.onstart = () => { av.vorbeste(true); stare(L('Vorbesc…', 'Speaking…')); };
-    u.onend = u.onerror = () => { av.vorbeste(false); stare(L('Te ascult când vrei.', 'Ready when you are.')); };
-    speechSynthesis.speak(u);
+    const gata = () => { av.vorbeste(false); stare(L('Te ascult când vrei.', 'Ready when you are.')); };
+    const tacut = () => { av.vorbeste(true); stare(L('Te ascult când vrei.', 'Ready when you are.')); clearTimeout(vocea); vocea = setTimeout(() => av.vorbeste(false), durata); };
+    if (!voce() || !window.Voce) return tacut();
+    const ok = await Voce.spune(t, limbaVoce(), { preferat: LSG('voceAleasa.' + limbaVoce()), viteza: +(LSG('viteza') || 1),
+      start: () => { av.vorbeste(true); stare(L('Vorbesc…', 'Speaking…')); }, gata });
+    if (!ok) { tacut(); faraVoce(); }
+  }
+  // fara voce pentru limba aleasa: spunem o singura data de ce tacem si cum se rezolva
+  function faraVoce() {
+    const l = limbaVoce(); if (anuntatFaraVoce[l]) return; anuntatFaraVoce[l] = true;
+    bot(l === 'ro'
+      ? 'Nu am găsit o voce românească pe acest dispozitiv, așa că răspund doar în scris. O voce englezească ar citi greșit cuvintele românești.\n• Pe calculator, cele mai naturale voci românești sunt în Microsoft Edge („Emil” și „Alina”). Deschide site-ul în Edge.\n• Pe Windows poți adăuga și o voce de sistem: Setări → Oră și limbă → Vorbire → Adăugați voci → Română.\n• Pe Android: Setări → Text în vorbire → Google → Instalare date vocale → Română.\n• Pe iPhone: Setări → Accesibilitate → Conținut vorbit → Voci → Română.'
+      : 'I could not find an English voice on this device, so I answer in writing only.\n• On a computer, Microsoft Edge has natural voices (“Aria”, “Guy”).\n• On Windows: Settings → Time & language → Speech → Add voices.\n• On Android: Settings → Text-to-speech → Google → Install voice data.', { fara: true });
+  }
+  // randul cu vocile: apare cand vocea e pornita
+  async function randVoce() {
+    const r = $('agVoceRand'); if (!r) return;
+    r.hidden = !voce(); if (r.hidden) return;
+    if (window.Voce) await Voce.incarca();
+    const l = limbaVoce(), lst = window.Voce ? Voce.lista(l) : [], sel = $('agVoceSel'), ales = Voce && Voce.alege(lst, l, LSG('voceAleasa.' + l));
+    sel.innerHTML = '';
+    if (!lst.length) { const o = document.createElement('option'); o.textContent = L('Nicio voce românească pe dispozitiv', 'No English voice on this device'); sel.appendChild(o); sel.disabled = true; $('agVoceTest').disabled = true; return; }
+    sel.disabled = false; $('agVoceTest').disabled = false;
+    for (const v of lst) { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name.replace(/^Microsoft /, '').replace(/ - (Romanian|English) \(.*\)$/, '') + (v.localService === false ? L(' · online', ' · online') : ''); sel.appendChild(o); }
+    if (ales) sel.value = ales.voiceURI;
+    $('agViteza').value = LSG('viteza') || '1';
   }
   let rec = null, txtMic = '';
   function mic() {
