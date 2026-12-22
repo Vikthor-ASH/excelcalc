@@ -126,13 +126,13 @@ public class MainActivity extends Activity {
         return x.equals(SITE) || x.equals(SITE + "index.html");
     }
 
-    private void mesaj(String t) { runOnUiThread(() -> Toast.makeText(this, t, Toast.LENGTH_LONG).show()); }
+    private void mesaj(int t) { runOnUiThread(() -> Toast.makeText(this, t, Toast.LENGTH_LONG).show()); }
 
     private class Navigare extends WebViewClient {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             if (ePagina(r.getUrl())) return false;
             // orice alta adresa merge in browser, deci puntea cu telefonul ramane doar a aplicatiei
-            try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (RuntimeException e) { mesaj("Linkul nu poate fi deschis."); }
+            try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (RuntimeException e) { mesaj(R.string.link_nedeschis); }
             return true;
         }
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -153,9 +153,9 @@ public class MainActivity extends Activity {
             try (InputStream in = getContentResolver().openInputStream(u)) {
                 ByteArrayOutputStream o = new ByteArrayOutputStream();
                 byte[] b = new byte[65536];
-                for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > LIMITA) { mesaj("Fișierul e prea mare (peste 50 MB)."); return null; } }
+                for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > LIMITA) { mesaj(R.string.fisier_mare); return null; } }
                 return new JSONObject().put("nume", nume(u)).put("date", Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP)).toString();
-            } catch (Exception e) { mesaj("Fișierul nu a putut fi citit."); return null; }
+            } catch (Exception e) { mesaj(R.string.fisier_necitit); return null; }
         }
 
         @JavascriptInterface public boolean salveaza(String nume, String date, String tip) {
@@ -172,14 +172,14 @@ public class MainActivity extends Activity {
                 return false;
             }
             Uri gata = u;
-            runOnUiThread(() -> { if (!isFinishing()) new AlertDialog.Builder(MainActivity.this).setTitle("Salvat în Descărcări/ExcelCalc").setMessage(nume)
-                .setPositiveButton("Trimite", (d, w) -> porneste(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType(tip).putExtra(Intent.EXTRA_STREAM, gata).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), nume)))
-                .setNeutralButton("Deschide", (d, w) -> porneste(new Intent(Intent.ACTION_VIEW).setDataAndType(gata, tip).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)))
-                .setNegativeButton("Gata", null).show(); });
+            runOnUiThread(() -> { if (!isFinishing()) new AlertDialog.Builder(MainActivity.this).setTitle(R.string.salvat).setMessage(nume)
+                .setPositiveButton(R.string.trimite, (d, w) -> porneste(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType(tip).putExtra(Intent.EXTRA_STREAM, gata).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), nume)))
+                .setNeutralButton(R.string.deschide, (d, w) -> porneste(new Intent(Intent.ACTION_VIEW).setDataAndType(gata, tip).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)))
+                .setNegativeButton(R.string.gata, null).show(); });
             return true;
         }
 
-        private void porneste(Intent i) { try { startActivity(i); } catch (RuntimeException e) { mesaj("Nicio aplicație nu poate deschide fișierul."); } }
+        private void porneste(Intent i) { try { startActivity(i); } catch (RuntimeException e) { mesaj(R.string.nicio_aplicatie); } }
 
         private String nume(Uri u) {
             try (Cursor c = getContentResolver().query(u, new String[] { OpenableColumns.DISPLAY_NAME }, null, null, null)) {
