@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.9.1 · 22.12.2026, 12:30
+
+- Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.
+- Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.
+- Un clic pe numele aplicației duce mereu pe Acasă.
+
 ## 1.9.0 · 22.12.2026, 12:15
 
 - Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.
