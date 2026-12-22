@@ -1,5 +1,19 @@
 [
  {
+  "versiune": "1.12.0",
+  "data": "2026-12-22 19:30",
+  "schimbari": [
+   "Victor, asistentul virtual animat, e în aplicație: butonul rotund din dreapta jos, deasupra butonului Notițe, pe orice pagină.",
+   "Răspunde despre fișierul deschis (rezultate, intrări, formule explicate, verificări) și face acțiuni cerute în cuvinte sau la microfon: deschide exemple și modele gata făcute, schimbă o valoare (cu „Anulează”), pregătește formule și reguli de raport prin asistenții existenți, generează și descarcă rapoarte, schimbă pagina și limba.",
+   "Fără AI merge pentru aceste cereri; cu AI pornit răspunde și la alte întrebări. La fiecare răspuns AI spune unde a mers cererea și ce s-a trimis; cu AI-ul de pe dispozitiv nu se trimite nimic."
+  ],
+  "en": [
+   "Victor, the animated virtual assistant, is in the app: the round button at the bottom right, above the Notes button, on every page.",
+   "It answers about the open file (results, inputs, explained formulas, checks) and takes actions asked in words or by microphone: opens examples and ready-made models, changes a value (with “Undo”), prepares formulas and report rules through the existing assistants, generates and downloads reports, switches page and language.",
+   "It works without AI for these requests; with AI on it also answers other questions. Each AI answer says where the request went and what was sent; with the on-device AI nothing is sent."
+  ]
+ },
+ {
   "versiune": "1.11.0",
   "data": "2026-12-22 14:30",
   "schimbari": [

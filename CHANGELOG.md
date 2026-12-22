@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.12.0 · 22.12.2026, 19:30
+
+- Victor, asistentul virtual animat, e în aplicație: butonul rotund din dreapta jos, deasupra butonului Notițe, pe orice pagină.
+- Răspunde despre fișierul deschis (rezultate, intrări, formule explicate, verificări) și face acțiuni cerute în cuvinte sau la microfon: deschide exemple și modele gata făcute, schimbă o valoare (cu „Anulează”), pregătește formule și reguli de raport prin asistenții existenți, generează și descarcă rapoarte, schimbă pagina și limba.
+- Fără AI merge pentru aceste cereri; cu AI pornit răspunde și la alte întrebări. La fiecare răspuns AI spune unde a mers cererea și ce s-a trimis; cu AI-ul de pe dispozitiv nu se trimite nimic.
+
 ## 1.11.0 · 22.12.2026, 14:30
 
 - Notițe pe orice pagină: click dreapta pe un loc sau butonul „Notițe”, apoi scrii ce ai observat. Captura se atașează singură, cu cifrele ascunse.
