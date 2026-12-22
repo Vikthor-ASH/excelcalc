@@ -54,7 +54,9 @@ def asteapta(ce, fn, sec=60):
             ultim = f'{type(e).__name__}: {e}'
         time.sleep(0.5)
     ecran('esec')
-    print(f'PICA {ce}. Ultimul raspuns: {ultim}\n' + '\n'.join(l for l in adb('logcat', '-d').splitlines() if re.search(r'chromium|AndroidRuntime|System\.err|SecurityException|ExcelCalc', l) and 'nativeloader' not in l)[-5000:])
+    print(f'PICA {ce}. Ultimul raspuns: {ultim}')
+    print('--- de ce s-a inchis aplicatia\n' + adb('shell', 'dumpsys activity exit-info ' + PACHET)[:2500])
+    print('--- jurnal\n' + '\n'.join(l for l in adb('logcat', '-d').splitlines() if re.search(r'ro\.excelcalc\.app|FATAL|AndroidRuntime: ', l) and 'sandboxed' not in l)[-5000:])
     sys.exit(1)
 
 
