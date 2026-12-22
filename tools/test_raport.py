@@ -561,6 +561,70 @@ def s_agent(r, b):
     ctx.close()
 
 
+@scenariu('Corector și sugestii (diacritice, greșeli, formule, prompturi)', 'Corectorul în câmpuri și în textele fișierului, sugestiile de funcții și etichete, fără ca textul să plece din pagină; apoi fără internet.')
+def s_corector(r, b):
+    class Liniste(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Liniste, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{srv.server_address[1]}/'
+    try:
+        ctx = b.new_context(viewport={'width': 1280, 'height': 860})
+        ctx.add_init_script("localStorage.setItem('excelcalc.limba','ro')")
+        pg = ctx.new_page(); pg.erori = []; cereri = []
+        pg.on('pageerror', lambda e: pg.erori.append(str(e)))
+        ctx.on('request', lambda q: cereri.append((q.url, q.post_data or '')))
+        pg.goto(url); pg.wait_for_function('navigator.serviceWorker && navigator.serviceWorker.controller', timeout=60000)
+        pg.click('#agBtn'); pg.fill('#agTxt', 'Am primit plata si o sa trimit factura maine'); pg.focus('#agTxt'); pg.keyboard.type(' ')
+        pg.wait_for_selector('.cr-chip:not([hidden])', timeout=30000); pg.click('.cr-chip'); pg.wait_for_selector('.cr-pop:not([hidden])')
+        rand = pg.eval_on_selector_all('.cr-pop .cr-r', "rs => rs.map(r => [r.querySelector('.cr-w').textContent, r.querySelector('input').checked, [...r.querySelectorAll('option')].map(o => o.value)])")
+        dupa = {w: (c, o) for w, c, o in rand}
+        verifica(r, 'Câmp de text: „si” → „și” și „maine” → „mâine” bifate (sigure); „plata” are variante de ales, nebifate (FR-601, FR-602)',
+                 dupa.get('si', (0,))[0] and dupa.get('maine', (0,))[0] and not dupa.get('plata', (1,))[0] and 'plată' in dupa.get('plata', (0, []))[1])
+        pg.click('.cr-pop button.p'); pg.wait_for_timeout(200)
+        verifica(r, 'Aplică schimbă doar ce e bifat, apoi „Anulează” pune textul înapoi (SEC-602)', pg.input_value('#agTxt').startswith('Am primit plata și o sa trimit factura mâine'))
+        pg.click('.cr-chip'); pg.wait_for_timeout(200)
+        verifica(r, '„Anulează” → textul inițial', pg.input_value('#agTxt').startswith('Am primit plata si o sa'))
+        pg.fill('#agTxt', 'corectează: o sa trimit factura maine si gata'); pg.click('#agGo'); pg.wait_for_timeout(1500)
+        a = pg.query_selector_all('.ag-m.bot')[-1].inner_text()
+        verifica(r, f'Agentul: „corectează: …” → {a.splitlines()[1] if len(a.splitlines()) > 1 else a}', 'mâine și gata' in a)
+        pg.click('#agX'); pg.evaluate("Ghid.deschide('factura')"); pg.wait_for_timeout(1200)
+        pg.click('#crFisier'); pg.wait_for_selector('dialog.cr-dlg .cr-r', timeout=20000)
+        lst = pg.eval_on_selector_all('dialog.cr-dlg .cr-r', "rs => rs.map(r => r.querySelector('.cr-w').textContent + '|' + r.querySelector('.cr-loc').textContent)")
+        verifica(r, f'„Verifică textele din fișier” găsește {len(lst)} probleme, cu foaia și celula (ex. {lst[0]})', any(x.startswith('Pret|Factura!C1') for x in lst) and any(x.startswith('plata|Factura!A9') for x in lst))
+        pg.evaluate("""() => { for (const r of document.querySelectorAll('dialog.cr-dlg .cr-r')) if (r.querySelector('.cr-w').textContent === 'plata') r.querySelector('input').checked = true; }""")
+        r['capturi'].append(('Verifică textele din fișier', jpg(pg, 'dialog.cr-dlg')))
+        pg.click('dialog.cr-dlg button.p'); pg.wait_for_timeout(1200)
+        rez = pg.evaluate("ExcelCalc.model().iesiri().map(x => [x.eticheta, x.valoare])")
+        verifica(r, f'După Aplică: {rez}. Etichetele sunt corectate, valorile la fel (AT-604)', ['Total de plată', 5203] in rez and ['Rest de plată', 3642.1] in rez)
+        pg.evaluate("document.querySelector('dialog.cr-dlg').close()")
+        pg.evaluate("document.getElementById('detFormule').open = true"); pg.click('#axText'); pg.keyboard.type('Total EUR = [Tot'); pg.wait_for_timeout(200)
+        et = pg.eval_on_selector_all('.sg-pop .sg-i b', 'e => e.map(x => x.textContent)')
+        pg.keyboard.press('Enter'); pg.keyboard.type(' / 4,97 + SU'); pg.wait_for_timeout(200)
+        fn = pg.eval_on_selector_all('.sg-pop .sg-i b', 'e => e.map(x => x.textContent)')
+        verifica(r, f'Sugestii: „[Tot” → {et[:2]}; „SU” → {fn[:3]} (AT-605)', '[Total de plată]' in et and {'SUM', 'SUMIF', 'SUMPRODUCT'} <= set(fn))
+        verifica(r, f'Câmpul după alegere: {pg.input_value("#axText")}', pg.input_value('#axText').startswith('Total EUR = [Total de plată] / 4,97'))
+        trimise = [u for u, d in cereri if any(w in (u + d) for w in ('maine', 'plata si', 'Pret'))]
+        verifica(r, f'Niciun text verificat nu a plecat din pagină; s-au descărcat doar dicționarele ({sum("dict-" in u for u, _ in cereri)} fișiere) (AT-606, SEC-601)', not trimise)
+        ctx.set_offline(True); pg.reload(); pg.wait_for_timeout(1200)
+        pg.click('#agBtn'); pg.fill('#agTxt', 'factura maine'); pg.focus('#agTxt'); pg.keyboard.type(' ')
+        pg.wait_for_selector('.cr-chip:not([hidden])', timeout=30000)
+        verifica(r, 'Fără internet, după prima folosire, corectorul merge (dicționarele din cache)', 'sugest' in pg.inner_text('.cr-chip'))
+        verifica(r, 'Fără erori în pagină', not pg.erori)
+        ctx.close()
+        # fisierul ExcelCalc.html (fara server): dictionarele vin de pe site; aici site-ul e simulat cu fisierele construite
+        ctx = b.new_context(); ctx.add_init_script("localStorage.setItem('excelcalc.limba','ro')")
+        ctx.route('https://vikthor-ash.github.io/excelcalc/lib/**', lambda rt: rt.fulfill(path=os.path.join(ROOT, 'lib', rt.request.url.rsplit('/', 1)[1])))
+        pg = ctx.new_page(); pg.goto(APP); pg.wait_for_timeout(800)
+        pg.click('#agBtn'); pg.fill('#agTxt', 'Pret unitar'); pg.focus('#agTxt'); pg.keyboard.type(' ')
+        pg.wait_for_selector('.cr-chip:not([hidden])', timeout=30000)
+        verifica(r, 'ExcelCalc.html deschis din fișier: corectorul ia dicționarele de pe site și merge', 'sugest' in pg.inner_text('.cr-chip'))
+        ctx.close()
+    finally:
+        srv.shutdown()
+
+
 def main():
     mic = '--mic' in sys.argv
     t0 = time.time()
@@ -579,6 +643,7 @@ def main():
             s_multe(100, fis[:100], b)
         s_sabloane(b)
         s_agent(b)
+        s_corector(b)
         s_lipsa(b, fis)
         s_romaneste(b)
         s_acasa(b)
