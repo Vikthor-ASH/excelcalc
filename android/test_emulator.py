@@ -90,6 +90,8 @@ for tura in range(1, int(os.environ.get('TURE', 6)) + 1):
     time.sleep(1); ecran('3-salvat')
     asteapta('scrie in istoric', lambda: js("new Promise(r => { const q = indexedDB.open('excelcalc'); q.onsuccess = () => { const g = q.result.transaction('meta').objectStore('meta').count(); g.onsuccess = () => { q.result.close(); r(g.result > 0); }; }; })"))
 
-adb('shell', 'am force-stop ' + PACHET); adb('shell', 'am start -W -n ' + ACT)
+adb('shell', 'am force-stop ' + PACHET)
+adb('shell', 'am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d excelcalc://deschide')
+asteapta('se deschide din butonul de pe site, pe Acasa', lambda: js("!document.getElementById('v-acasa').hidden && !document.getElementById('acInAplicatie').hidden && document.getElementById('acAndroid').hidden"))
 asteapta('istoricul ramane dupa repornire', lambda: js("document.getElementById('tIst').querySelectorAll('tr[data-id]').length > 0"))
 print('Toate verificarile au trecut.')
