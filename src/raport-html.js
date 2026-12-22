@@ -34,14 +34,19 @@ const RaportHtml = (() => {
     if (elim) atent(L(`Filtrele au scos ${f2(elim)} rânduri; în raport rămân ${f2(res.randuri.length)}.`, `Filters removed ${f2(elim)} rows; ${f2(res.randuri.length)} remain in the report.`));
     // 5. text in coloane de cifre + totaluri de control
     const total = out.linii.find(l => l.tip === 'total');
+    for (const p of out.probleme || []) {
+      if (p.convertite) atent(L(`Coloana „${p.coloana}”: ${f2(p.convertite)} ${p.convertite === 1 ? 'sumă scrisă ca text a fost citită ca număr' : 'sume scrise ca text au fost citite ca numere'}.`, `Column “${p.coloana}”: ${f2(p.convertite)} ${p.convertite === 1 ? 'amount written as text was' : 'amounts written as text were'} read as numbers.`));
+      if (p.necitite) rau(L(`Coloana „${p.coloana}”: ${f2(p.necitite)} ${p.necitite === 1 ? 'valoare nu a intrat' : 'valori nu au intrat'} în total (ex. „${p.exemplu}”). Scrie-le ca numere în fișier; „1.234” poate însemna și 1234, și 1,234.`, `Column “${p.coloana}”: ${f2(p.necitite)} ${p.necitite === 1 ? 'value is' : 'values are'} not in the total (e.g. “${p.exemplu}”). Write them as numbers in the file; “1.234” can mean 1234 or 1.234.`));
+    }
+    const totalizate = new Set((cfg.agregari || []).filter(a => a && a.coloana && a.functie !== 'numar').map(a => norm(a.coloana)));
     s.antete.forEach((a, i) => {
       if (s.combinat && i === 0) return;
       let nr = 0, txt = 0, ex = '';
       for (const r of s.randuri) { const x = r[i]; if (typeof x === 'number') nr++; else if (x !== null && x !== undefined && String(x).trim() !== '') { txt++; if (!ex) ex = String(x); } }
       if (nr < 1 || nr < (nr + txt) * 0.6) return; // nu e coloana de cifre
-      if (txt) atent(L(`Coloana „${a}” are ${f2(txt)} ${txt === 1 ? 'valoare scrisă ca text' : 'valori scrise ca text'} (ex. „${ex}”); acestea nu intră în sume.`, `Column “${a}” has ${f2(txt)} ${txt === 1 ? 'value' : 'values'} written as text (e.g. “${ex}”); they are not added up.`));
+      if (txt && !totalizate.has(norm(a))) atent(L(`Coloana „${a}” are ${f2(txt)} ${txt === 1 ? 'valoare scrisă ca text' : 'valori scrise ca text'} (ex. „${ex}”); verifică-le dacă le folosești în formule.`, `Column “${a}” has ${f2(txt)} ${txt === 1 ? 'value' : 'values'} written as text (e.g. “${ex}”); check them if formulas use them.`));
       const ri = res.antete.findIndex(h => norm(h) === norm(a));
-      const pastrat = ri < 0 ? null : res.randuri.reduce((t, r) => t + (typeof r[ri] === 'number' ? r[ri] : 0), 0);
+      const pastrat = ri < 0 ? null : res.randuri.reduce((t, r) => t + (Reguli.numar(r[ri]) ?? 0), 0);
       const ci = out.coloane.findIndex(c => norm(c).endsWith(' ' + norm(a)) && /^(suma|sum|total)\b/i.test(norm(c)));
       if (total && ci >= 0 && pastrat !== null && typeof total.celule[ci] === 'number') {
         const dif = Math.abs(total.celule[ci] - pastrat);

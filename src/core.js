@@ -1,4 +1,6 @@
 // Motorul: citeste un workbook SheetJS in HyperFormula, gaseste intrarile/iesirile, recalculeaza.
+// codurile de eroare din fisierele Excel; altceva (ex. #CYCLE!) se scrie ca #VALUE!
+const CODURI = { '#NULL!': 0, '#DIV/0!': 7, '#VALUE!': 15, '#REF!': 23, '#NAME?': 29, '#NUM!': 36, '#N/A': 42 };
 function construiesteModel(XLSX, HF, wb) {
   const hf = HF.HyperFormula.buildEmpty({ licenseKey: 'gpl-v3', maxRows: 1048576, maxColumns: 16384 });
   const foi = wb.SheetNames;
@@ -18,6 +20,8 @@ function construiesteModel(XLSX, HF, wb) {
           let val = null;
           if (cell) {
             val = cell.f ? '=' + cell.f : cell.t === 'z' ? null : (cell.t === 'd' ? cell.w : cell.v);
+            // apostroful tine textul text, ca in Excel; altfel contul „0401” ar deveni 401, iar „1.234” un numar
+            if (!cell.f && cell.t === 's' && val) val = "'" + val;
             celule[`${nume}!${XLSX.utils.encode_cell({ r, c })}`] = { foaie: nume, r, c, f: cell.f || null };
           }
           row.push(val);
@@ -78,6 +82,7 @@ function construiesteModel(XLSX, HF, wb) {
   const eFormula = k => hf.doesCellHaveFormula(adresa(k));
 
   const intrari = [...folosite].filter(k => !eFormula(k) && (typeof valoare(k) === 'number' || numePeCelula[k])).sort(cmp);
+  const numerice = new Set(intrari.filter(k => typeof valoare(k) === 'number'));
   const iesiri = formule.filter(k => !folosite.has(k) || numePeCelula[k]).sort(cmp);
 
   function cmp(a, b) {
@@ -116,8 +121,13 @@ function construiesteModel(XLSX, HF, wb) {
     seteaza(cheieSauNume, v) {
       const k = celulaPeNume[String(cheieSauNume).toLowerCase()] || cheieSauNume;
       if (eFormula(k)) throw new Error(`${k} este formula, nu intrare`);
-      const num = typeof v === 'number' ? v : Number(String(v).replace(',', '.'));
-      hf.setCellContents(adresa(k), [[v === '' ? null : (isNaN(num) ? v : num)]]);
+      const num = Numere.citeste(v).v, inainte = valoare(k);
+      hf.setCellContents(adresa(k), [[v === '' ? null : num ?? v]]);
+      // la o intrare de cifre, un text necitibil ar disparea din sume fara urma: se pune la loc valoarea dinainte
+      if (numerice.has(k) && typeof valoare(k) === 'string') {
+        hf.setCellContents(adresa(k), [[inainte]]);
+        throw new Error(typeof I18n !== 'undefined' && I18n.limba() === 'en' ? `“${v}” is not a number; the previous value is still used.` : `„${v}” nu e un număr; în calcul a rămas valoarea dinainte.`);
+      }
     },
     // scrie valorile curente inapoi in workbook (formulele raman)
     exporta() {
@@ -125,7 +135,7 @@ function construiesteModel(XLSX, HF, wb) {
         const { foaie, r, c } = celule[k];
         const cell = wb.Sheets[foaie][XLSX.utils.encode_cell({ r, c })];
         const v = valoare(k);
-        if (v && typeof v === 'object') { cell.t = 'e'; continue; }
+        if (v && typeof v === 'object') { cell.t = 'e'; cell.v = CODURI[v.value] ?? 15; delete cell.w; continue; }
         if (typeof v === 'number') { cell.t = 'n'; cell.v = v; }
         else if (typeof v === 'boolean') { cell.t = 'b'; cell.v = v; }
         else if (v != null) { cell.t = 's'; cell.v = String(v); }
