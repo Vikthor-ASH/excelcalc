@@ -1,5 +1,9 @@
 # Istoricul versiunilor
 
+## 1.10.1 · 22.12.2026, 14:00
+
+- ExcelCalc e gratuit și cu cod deschis, sub licența GPLv3. Detaliile sunt la Despre, în Licență.
+
 ## 1.10.0 · 22.12.2026, 13:30
 
 - La Calcul poți lua formulele alese într-un fișier nou sau în alt fișier deschis, cu tot de ce depind.

@@ -1,5 +1,15 @@
 [
  {
+  "versiune": "1.10.1",
+  "data": "2026-12-22 14:00",
+  "schimbari": [
+   "ExcelCalc e gratuit și cu cod deschis, sub licența GPLv3. Detaliile sunt la Despre, în Licență."
+  ],
+  "en": [
+   "ExcelCalc is free and open source, under the GPLv3 licence. Details are on About, under License."
+  ]
+ },
+ {
   "versiune": "1.10.0",
   "data": "2026-12-22 13:30",
   "schimbari": [

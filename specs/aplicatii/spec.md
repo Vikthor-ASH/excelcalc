@@ -21,6 +21,7 @@ App Store, Google Play, editarea aceluiași fișier de două persoane simultan.
 | FR-109 | aplicația Android se descarcă și se deschide de la Despre, secțiunea Descărcări, unde e și linkul pentru iPhone; tot acolo e istoricul tuturor versiunilor | P0 | 1 |
 | FR-113 | se publică în Google Play dintr-un pachet AAB semnat cu cheia fixă; textele și imaginile magazinului stau în `android/magazin/` | P1 | 1 |
 | FR-114 | are o politică de confidențialitate publică, în română și engleză, cu link din aplicație | P0 | 1 |
+| FR-115 | este gratuită: fără plăți, abonamente sau reclame; codul e public, sub GPLv3, cu link din aplicație | P0 | 1 |
 | FR-110 | sincronizează istoricul și seturile de reguli, în câteva secunde când ambele dispozitive au internet | P0 | 2 |
 | FR-111 | fără internet, ține schimbările pe dispozitiv și le trimite la reconectare | P0 | 2 |
 | FR-112 | dacă același lucru s-a schimbat în două locuri, păstrează ambele variante și spune asta | P0 | 2 |

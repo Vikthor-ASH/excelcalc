@@ -38,5 +38,4 @@ Good to know
   in the browser on that computer.
 - Everything works offline except the AI assistant (the formula and rule assistant
   works offline too, in English and Romanian).
-- If you give or sell the app to clients, the calculation engine (HyperFormula)
-  needs a commercial license.
+- The app is free, under the GPLv3 licence (files LICENSE and LICENTE.txt).

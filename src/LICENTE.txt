@@ -1,0 +1,13 @@
+ExcelCalc
+Copyright (C) 2026 Victor Varcuti
+
+Program liber: il poti folosi, modifica si da mai departe sub licenta GNU GPL versiunea 3 (fisierul LICENSE).
+Cine il da mai departe, modificat sau nu, da si codul sursa, sub aceeasi licenta. Fara nicio garantie.
+This program is free software under the GNU GPL version 3 (see LICENSE). It comes with no warranty.
+Cod sursa / Source code: https://github.com/Vikthor-ASH/excelcalc
+
+Biblioteci incluse / Bundled libraries
+- HyperFormula, (C) HANDSONCODE sp. z o. o., GPLv3: https://github.com/handsontable/hyperformula
+- SheetJS Community Edition, (C) SheetJS LLC, Apache License 2.0: https://sheetjs.com
+- WebLLM, (C) MLC, Apache License 2.0: https://github.com/mlc-ai/web-llm
+Textul licentei Apache 2.0 / Apache 2.0 text: https://www.apache.org/licenses/LICENSE-2.0

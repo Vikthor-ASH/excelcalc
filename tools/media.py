@@ -116,7 +116,7 @@ T = {
         'Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.',
         'Fișierele descărcate păstrează formulele și valorile, dar nu formatarea (culori, lățimi de coloane).',
         'Versiunea online se actualizează singură; un ExcelCalc.html descărcat rămâne pe versiunea lui (o vezi la Despre).',
-        'Dacă dai sau vinzi aplicația clienților, motorul de calcul (HyperFormula) cere licență comercială.'],
+        'ExcelCalc e gratuit și cu cod deschis, sub licența GPLv3.'],
   versiune='Versiunea',
  ),
  'en': dict(
@@ -185,7 +185,7 @@ T = {
         'VBA macros, links to other files and dynamic arrays are not supported.',
         'Downloaded files keep formulas and values, but not formatting (colors, column widths).',
         'The online version updates itself; a downloaded ExcelCalc.html stays on its version (see About).',
-        'If you give or sell the app to clients, the calculation engine (HyperFormula) needs a commercial license.'],
+        'ExcelCalc is free and open source, under the GPLv3 licence.'],
   versiune='Version',
  ),
 }

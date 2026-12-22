@@ -17,11 +17,9 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.10.0**, actualizată la 22.12.2026, 13:30.
+**Versiunea curentă: 1.10.1**, actualizată la 22.12.2026, 14:00.
 
-- La Calcul poți lua formulele alese într-un fișier nou sau în alt fișier deschis, cu tot de ce depind.
-- Lista formulelor se exportă ca Excel, cu fiecare formulă scrisă și cu etichete.
-- La Asistent AI poți face un fișier nou scriind formule pe linii, fără AI, sau pornind de la formulele fișierului deschis.
+- ExcelCalc e gratuit și cu cod deschis, sub licența GPLv3. Detaliile sunt la Despre, în Licență.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
@@ -78,4 +76,5 @@ Regulile proiectului sunt în [CLAUDE.md](CLAUDE.md), iar cerințele în [specs/
 
 Teste în browser: `python3 tools/test_raport.py` rulează aplicația ca un utilizator, face capturi și compară sumele cu un calcul separat. Ultimul rezultat: [teste/raport-teste.html](https://vikthor-ash.github.io/excelcalc/teste/raport-teste.html).
 
-Motor de calcul: HyperFormula (GPLv3; pentru uz comercial e nevoie de licență) și SheetJS.
+## Licență
+ExcelCalc e gratuit și cu cod deschis, sub [GPLv3](LICENSE). Cine îl dă mai departe dă și codul sursă, sub aceeași licență. Bibliotecile folosite: [src/LICENTE.txt](src/LICENTE.txt).
