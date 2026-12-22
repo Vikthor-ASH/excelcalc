@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+def versiune = new groovy.json.JsonSlurper().parse(file('../../src/versiuni.json'), 'UTF-8')[0].versiune
+def p = versiune.tokenize('.')*.toInteger()
+
+android {
+    namespace 'ro.excelcalc.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'ro.excelcalc.app'
+        minSdk 29
+        targetSdk 36
+        versionName versiune
+        versionCode p[0] * 10000 + p[1] * 100 + p[2]
+    }
+    buildTypes {
+        // varianta de proba: semnata cu cheia de test a calculatorului care o construieste
+        release { signingConfig signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDirs += layout.buildDirectory.dir('site').get().asFile
+}
+
+// pagina din APK, folosita doar cand telefonul nu are internet la prima pornire
+tasks.register('copiazaSite', Copy) { from('../../index.html'); into layout.buildDirectory.dir('site') }
+tasks.named('preBuild') { dependsOn 'copiazaSite' }

@@ -17,10 +17,10 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.7.2**, actualizată la 22.12.2026, 11:00.
+**Versiunea curentă: 1.8.0**, actualizată la 22.12.2026, 11:30.
 
-- O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.
-- Casetele de intrare arată zecimalele cu virgulă în română.
+- Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.
+- Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
@@ -66,6 +66,8 @@ Actualizare:
 2. Adaugi o intrare la începutul `src/versiuni.json` (versiune, dată, ce s-a schimbat).
 3. Rulezi `python3 tools/build.py` (și `python3 tools/media.py` înainte, dacă s-a schimbat interfața).
 4. Faci commit pe o ramură nouă și deschizi un pull request. După ce testele trec și îl aprobi (merge în `main`), GitHub Pages publică în 1–2 minute.
+
+Aplicația Android e în `android/`: arată site-ul, deci se actualizează odată cu el. GitHub construiește APK-ul și îl testează pe un telefon emulat (acțiunea **Android**).
 
 Teste rapide pentru calcule: `node --test "teste/unit/*.test.js"` (Node 22, fără instalări). GitHub le rulează la fiecare pull request, împreună cu testele în browser.
 

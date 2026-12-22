@@ -1,2 +1,5 @@
 dist-claude/
 __pycache__/
+android/.gradle/
+android/**/build/
+android/rezultate/
