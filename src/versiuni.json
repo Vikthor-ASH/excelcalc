@@ -1,5 +1,23 @@
 [
  {
+  "versiune": "1.13.0",
+  "data": "2026-12-22 22:00",
+  "schimbari": [
+   "Corector de scriere în română și engleză, fără internet după prima folosire: când scrii într-un câmp, apare jos în dreapta numărul de sugestii (diacritice lipsă, ș și ț cu sedilă, greșeli de scriere).",
+   "Nu schimbă nimic singur: cele sigure („si” → „și”) sunt bifate, iar unde un cuvânt e corect în mai multe feluri („plata” sau „plată”) alegi tu. După Aplică ai „Anulează”.",
+   "La Calcul, „Verifică textele din fișier” găsește greșelile din etichete și celule, cu foaia și celula. Corectura intră în fișierul deschis (rezultatele rămân aceleași) și în regulile de raport care foloseau vechile nume; originalul de pe disc nu se schimbă.",
+   "Sugestii cât scrii o formulă sau o cerere: funcții Excel cu explicații („SU” → SUM, SUMIF…), etichetele din fișier după „[”, și butonul „Prompturi”, cu cereri gata scrise și cele salvate de tine (se exportă și se importă).",
+   "Asistentul înțelege „corectează: …”, „verifică textele din fișier” și „oprește/pornește corectorul”. Textul verificat nu pleacă de pe dispozitiv; de pe internet vin doar dicționarele (aprox. 2,8 MB, o singură dată)."
+  ],
+  "en": [
+   "Spelling and diacritics checker for Romanian and English, offline after first use: when you type in a field, the number of suggestions appears at its bottom right.",
+   "It never changes anything by itself: certain fixes are ticked, and where a word is correct in several forms you choose. After Apply you get “Undo”.",
+   "Under Calculate, “Check the file’s texts” finds mistakes in labels and text cells, with sheet and cell. Fixes go into the open file (results stay the same) and into report rules that used the old names; the original on disk does not change.",
+   "Suggestions while you write a formula or a request: Excel functions with explanations (“SU” → SUM, SUMIF…), the file’s labels after “[”, and the “Prompts” button with ready-made requests and your saved ones (export and import).",
+   "The assistant understands “correct: …”, “check the file’s texts” and “turn the checker off/on”. Checked text never leaves the device; only the dictionaries are downloaded (about 2.8 MB, once)."
+  ]
+ },
+ {
   "versiune": "1.12.1",
   "data": "2026-12-22 21:00",
   "schimbari": [
