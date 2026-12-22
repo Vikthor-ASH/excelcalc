@@ -17,17 +17,18 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.9.0**, actualizată la 22.12.2026, 12:15.
+**Versiunea curentă: 1.9.1**, actualizată la 22.12.2026, 12:30.
 
-- Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.
-- Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator.
+- Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.
+- Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.
+- Un clic pe numele aplicației duce mereu pe Acasă.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
 
 ## Ce face
 
-Pagina **Acasă** explică fiecare secțiune, semnele folosite și cum pui aplicația pe telefon. APK-ul pentru Android: [ExcelCalc.apk](https://github.com/Vikthor-ASH/excelcalc/releases/latest/download/ExcelCalc.apk) (de probă).
+Pagina **Acasă** are cuprinsul și explică fiecare pagină și semnele folosite. Linkurile pentru telefon și calculator sunt la **Despre**, în Descărcări. APK-ul pentru Android: [ExcelCalc.apk](https://github.com/Vikthor-ASH/excelcalc/releases/latest/download/ExcelCalc.apk) (de probă).
 
 - **Calcul:** încarci un Excel, aplicația găsește intrările și rezultatele și recalculează pe loc. Poți adăuga sau modifica orice formulă.
 - **Rapoarte:** reguli de calcul pe fiecare rând, filtre, grupări și totaluri, pe unul sau mai multe fișiere (testat cu 100 de fișiere și 100.000 de rânduri). Regulile se pot încărca din Excel. Raportul se descarcă ca Excel, **Raport HTML** (verificări automate, grafice, totaluri pe fișiere) sau **Imagine (PNG)**.
