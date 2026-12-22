@@ -39,6 +39,6 @@ done
 adb shell am start -a android.intent.action.VIEW -d "content://media/external/file/$ID" -t application/vnd.openxmlformats-officedocument.spreadsheetml.sheet --grant-read-uri-permission -n $PACHET/.MainActivity
 asteapta "factura-exemplu.xlsx" 40; ecran 2-fisier-deschis
 
-apasa "Download Excel[^\"]*"
+apasa "Download recalculated Excel"
 asteapta "Salvat în Descărcări/ExcelCalc" 20; ecran 3-salvat
 adb shell ls -l /sdcard/Download/ExcelCalc/ | grep recalculat && echo "OK   fisierul e in Descarcari"
