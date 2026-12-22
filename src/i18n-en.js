@@ -34,7 +34,7 @@ window.I18N_EN = {
   'Culorile aplicației': 'App colors', 'Culoarea ta': 'Your color', 'Alege culoarea principală': 'Pick the main color',
   // pagina de start
   'Formulele tale din Excel, calculate automat': 'Your Excel formulas, calculated automatically',
-  'Încarci un fișier. Aplicația găsește singură formulele, valorile de intrare și rezultatele, apoi recalculează pe loc când schimbi o cifră. Fișierul nu pleacă nicăieri: totul rulează în browser.': 'Upload a file. The app finds the formulas, input values and results on its own, then recalculates instantly when you change a number. Your file never leaves your device: everything runs in the browser.',
+  'Încarci un fișier. Aplicația găsește singură formulele, valorile de intrare și rezultatele, apoi recalculează pe loc când schimbi o cifră. Calculele rulează în browser, iar fișierul rămâne pe dispozitiv. Doar dacă întrebi un AI online (Claude sau GPT), acesta primește întrebarea ta și datele de care are nevoie: valori, formule sau câteva rânduri exemplu.': 'Upload a file. The app finds the formulas, input values and results on its own, then recalculates instantly when you change a number. Calculations run in the browser and the file stays on your device. Only if you ask an online AI (Claude or GPT), it receives your question and the data it needs: values, formulas or a few sample rows.',
   'Trage aici unul sau mai multe fișiere': 'Drop one or more files here', 'sau': 'or', 'Alege fișierul': 'Choose file',
   'Încearcă cu o factură exemplu': 'Try a sample invoice', 'Cum se folosește': 'How to use it', 'Creează un model cu AI': 'Create a model with AI',
   '<b>1. Citește</b>toate foile, formulele și numele definite': '<b>1. Reads</b>all sheets, formulas and defined names',

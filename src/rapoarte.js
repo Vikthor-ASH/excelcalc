@@ -19,7 +19,7 @@ function tabelDin(m, foaie, antet) {
   let h = Number(antet) - 1;
   if (!(h >= 0 && h < val.length)) h = Reguli.detecteazaAntet(val);
   const lat = Math.max(0, ...val.map(r => r.length));
-  const antete = Array.from({ length: lat }, (_, i) => { const v = (val[h] || [])[i]; return v !== null && v !== undefined && String(v).trim() ? String(v).trim() : `Coloana ${i + 1}`; });
+  const antete = Reguli.anteteUnice(Array.from({ length: lat }, (_, i) => { const v = (val[h] || [])[i]; return v !== null && v !== undefined && String(v).trim() ? String(v).trim() : `Coloana ${i + 1}`; }));
   const randuri = val.slice(h + 1).filter(r => r.some(v => v !== null && v !== '')).map(r => antete.map((_, i) => r[i] ?? null));
   return { antete, randuri, antet: h + 1 };
 }
@@ -330,7 +330,7 @@ $('rFiecare').addEventListener('click', async () => {
     while (nume.has(sh)) sh = sh.slice(0, 25) + '~' + (++n);
     nume.add(sh);
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([[cfg.titlu || 'Raport'], [`${d.nume}, foaia ${foaie}`], [], out.coloane, ...out.linii.map(l => l.celule)]), sh);
-    sumar.push([d.nume, foaie, t.randuri.length, res.randuri.length, res.erori.map(e => `${e.regula}: ${e.mesaj}`).join('; ')]);
+    sumar.push([d.nume, foaie, t.randuri.length, res.randuri.length, [...res.erori.map(e => `${e.regula}: ${e.mesaj}`), ...out.probleme.filter(p => p.necitite).map(p => typeof I18n !== 'undefined' && I18n.limba() === 'en' ? `${p.coloana}: ${p.necitite} values not in the total (e.g. ${p.exemplu})` : `${p.coloana}: ${p.necitite} valori nu au intrat în total (ex. ${p.exemplu})`)].join('; ')]);
   }
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sumar), 'Sumar');
   wb.SheetNames.unshift(wb.SheetNames.pop());

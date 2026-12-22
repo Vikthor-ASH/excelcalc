@@ -1,5 +1,27 @@
 [
  {
+  "versiune": "1.7.1",
+  "data": "2026-12-22 10:40",
+  "schimbari": [
+   "Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.",
+   "Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.",
+   "Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.",
+   "Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.",
+   "Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.",
+   "Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.",
+   "Textul despre date spune clar ce primește un AI online."
+  ],
+  "en": [
+   "Fixed: amounts in Romanian format are read correctly from CSV, TXT and HTML files. Before, “100,50” became 10,050 and “1.234,56” became 1.23.",
+   "Fixed: an input typed as “1.234,56” is now used in the calculation. Text that is not a number shows a message and keeps the previous value.",
+   "Reports also add up amounts written as text and say how many values could not be read. “1.234” is no longer guessed.",
+   "Filters no longer keep rows where the formula gives an error, and columns with the same name appear separately, for example “Valoare (2)”.",
+   "Text cells stay text, as in Excel: account “0401” no longer becomes 401 in calculations or in the exported file.",
+   "Minimum and Maximum also work on hundreds of thousands of rows. The exported Excel keeps the error type.",
+   "The text about data now says clearly what an online AI receives."
+  ]
+ },
+ {
   "versiune": "1.7.0",
   "data": "2026-12-21 16:20",
   "schimbari": [

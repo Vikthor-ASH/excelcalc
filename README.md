@@ -17,12 +17,15 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.7.0**, actualizată la 21.12.2026, 16:20.
+**Versiunea curentă: 1.7.1**, actualizată la 22.12.2026, 10:40.
 
-- AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.
-- 11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.
-- Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.
-- Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.
+- Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.
+- Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.
+- Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.
+- Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.
+- Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.
+- Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.
+- Textul despre date spune clar ce primește un AI online.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
@@ -36,7 +39,7 @@ Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 - **Modele gata făcute** (factură, balanță, salariu, PFA, amortizare, buget, credit, TVA…) și **AI gratuit** fără cheie: AI-ul din Chrome sau un model care rulează în browser (descărcat o dată, apoi offline). Claude/GPT opțional, cu cheie proprie.
 - **Asistent AI**, **Ghid** cu exemple în ambele limbi, **RO / EN** și **teme de culoare** (implicit Velvet, mov–liliac).
 
-Fișierele încărcate rămân pe dispozitiv și nu se trimit nicăieri.
+Calculele rulează pe dispozitiv, iar fișierele rămân acolo. Excepție: dacă întrebi un AI online (Claude sau GPT), acesta primește întrebarea și datele de care are nevoie (valori, formule sau câteva rânduri exemplu). AI-ul din Chrome și modelul din browser rulează local.
 
 ## Cum o folosești
 
@@ -67,8 +70,12 @@ Actualizare:
 1. Modifici `src/`.
 2. Adaugi o intrare la începutul `src/versiuni.json` (versiune, dată, ce s-a schimbat).
 3. Rulezi `python3 tools/build.py` (și `python3 tools/media.py` înainte, dacă s-a schimbat interfața).
-4. Faci commit și dai push pe `main`. GitHub Pages publică în 1–2 minute.
+4. Faci commit pe o ramură nouă și deschizi un pull request. După ce testele trec și îl aprobi (merge în `main`), GitHub Pages publică în 1–2 minute.
 
-Teste automate: `python3 tools/test_raport.py` rulează aplicația ca un utilizator, face capturi și compară sumele cu un calcul separat. Ultimul rezultat: [teste/raport-teste.html](https://vikthor-ash.github.io/excelcalc/teste/raport-teste.html).
+Teste rapide pentru calcule: `node --test "teste/unit/*.test.js"` (Node 22, fără instalări). GitHub le rulează la fiecare pull request, împreună cu testele în browser.
+
+Regulile proiectului sunt în [CLAUDE.md](CLAUDE.md), iar cerințele în [specs/calcul-corect/spec.md](specs/calcul-corect/spec.md).
+
+Teste în browser: `python3 tools/test_raport.py` rulează aplicația ca un utilizator, face capturi și compară sumele cu un calcul separat. Ultimul rezultat: [teste/raport-teste.html](https://vikthor-ash.github.io/excelcalc/teste/raport-teste.html).
 
 Motor de calcul: HyperFormula (GPLv3; pentru uz comercial e nevoie de licență) și SheetJS.

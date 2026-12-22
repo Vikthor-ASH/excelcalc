@@ -221,6 +221,36 @@ def s_lipsa(r, b, fisiere):
     ctx.close()
 
 
+@scenariu('Sume scrise românește', 'Un CSV și un tabel cu „1.234,56” și „100,50”, plus o intrare tastată cu punct și virgulă: totalurile trebuie să fie corecte, iar ce nu se poate citi trebuie spus.')
+def s_romaneste(r, b):
+    d = tempfile.mkdtemp(); csv = os.path.join(d, 'jurnal.csv'); tab = os.path.join(d, 'text.xlsx'); calc = os.path.join(d, 'calc.xlsx')
+    open(csv, 'w', encoding='utf-8').write('Cont;Valoare\n401;1.234,56\n401;100,50\n707;-1.000,06\n')
+    wb = openpyxl.Workbook(); ws = wb.active
+    for x in (['Cont', 'Valoare', 'Valoare'], ['a', '1.234,56', 1], ['a', 100, 2], ['a', '1.234', 3]): ws.append(x)
+    wb.save(tab)
+    wb = openpyxl.Workbook(); ws = wb.active; ws.append(['Preț', 100]); ws.append(['Total', '=B1*2']); wb.save(calc)
+    ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
+    raport = '''() => { const g = document.getElementById.bind(document), s = (id, v) => { g(id).value = v; g(id).dispatchEvent(new Event('change', { bubbles: true })); };
+      s('rG1', 'Cont'); if (!document.querySelector('#rAg .ag')) g('rAgAdd').click(); const c = document.querySelector('#rAg select[data-k=coloana]'); c.value = 'Valoare'; c.dispatchEvent(new Event('change', { bubbles: true })); g('rGen').click(); }'''
+    def total():
+        return pg.evaluate('Rapoarte.ultim().out.linii.at(-1).celule.at(-1)')
+    incarca(pg, [csv]); pg.evaluate("location.hash = 'rapoarte'"); pg.wait_for_timeout(300); pg.evaluate(raport); pg.wait_for_timeout(700)
+    t = total(); verifica(r, f'CSV: 1.234,56 + 100,50 - 1.000,06 = 335,00; aplicația: {nr(t)}', abs(t - 335) < 0.001)
+    incarca(pg, [tab]); pg.evaluate("location.hash = 'rapoarte'"); pg.wait_for_timeout(300); pg.evaluate(raport); pg.wait_for_timeout(700)
+    t = total(); rap = pg.inner_text('#rRaport')
+    verifica(r, f'Excel cu sume scrise ca text: total {nr(t)} (1.234,56 + 100)', abs(t - 1334.56) < 0.001)
+    verifica(r, 'Valoarea ambiguă „1.234” e anunțată în raport, nu ignorată pe tăcute', '1 valoare nu a intrat în total' in rap)
+    verifica(r, 'Coloana cu nume repetat apare separat, ca „Valoare (2)”', 'Valoare (2)' in pg.inner_text('#rG1'))
+    r['capturi'].append(('Verificările din raport', jpg(pg, '#rRaport')))
+    incarca(pg, [calc]); pg.evaluate("location.hash = 'calcul'"); pg.wait_for_timeout(300)
+    pg.fill('#intrari input', '1.234,56'); pg.wait_for_timeout(200)
+    v = pg.evaluate('window.ExcelCalc.model().iesiri()[0].valoare'); verifica(r, f'Intrare tastată „1.234,56”: rezultatul e {nr(v)}', abs(v - 2469.12) < 0.001)
+    pg.fill('#intrari input', '1.234'); verifica(r, 'La „1.234” aplicația spune cum l-a citit', '1,234' in pg.inner_text('#msg'))
+    pg.fill('#intrari input', 'abc'); verifica(r, 'La un text, apare mesaj și rămâne valoarea dinainte', 'nu e un număr' in pg.inner_text('#msg') and abs(pg.evaluate('window.ExcelCalc.model().iesiri()[0].valoare') - 2.468) < 1e-9)
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
 @scenariu('Raport HTML și imagine, generate din pagină', 'Butoanele „Raport HTML” și „Imagine (PNG)” din Rapoarte: raportul descărcat trebuie să conțină verificările, graficul, rezultatul și detaliile pe fișiere.')
 def s_html(r, b, fisiere):
     ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
@@ -372,6 +402,7 @@ def main():
             s_multe(100, fis[:100], b)
         s_sabloane(b)
         s_lipsa(b, fis)
+        s_romaneste(b)
         s_html(b, fis)
         s_en(b)
         s_telefon(b)

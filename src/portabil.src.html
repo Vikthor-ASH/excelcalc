@@ -115,7 +115,7 @@ nav a[aria-current=page]{background:color-mix(in srgb,var(--sky) 20%,transparent
 <section class="hero" id="gol">
   <div class="wrap">
     <h1>Formulele tale din Excel, calculate automat</h1>
-    <p>Încarci un fișier. Aplicația găsește singură formulele, valorile de intrare și rezultatele, apoi recalculează pe loc când schimbi o cifră. Fișierul nu pleacă nicăieri: totul rulează în browser.</p>
+    <p>Încarci un fișier. Aplicația găsește singură formulele, valorile de intrare și rezultatele, apoi recalculează pe loc când schimbi o cifră. Calculele rulează în browser, iar fișierul rămâne pe dispozitiv. Doar dacă întrebi un AI online (Claude sau GPT), acesta primește întrebarea ta și datele de care are nevoie: valori, formule sau câteva rânduri exemplu.</p>
     <div class="drop" id="drop">
       <strong>Trage aici unul sau mai multe fișiere</strong>
       <span>sau</span>
@@ -627,6 +627,7 @@ button.tag-f.on{background:var(--c);color:#fff}
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/hyperformula.full.min.js"></script>
 <script src="hf-round.js"></script>
+<script src="numere.js"></script>
 <script src="i18n-en.js"></script>
 <script src="i18n.js"></script>
 <script src="core.js"></script>
@@ -681,7 +682,7 @@ function activeaza(i) {
 function incarca(buf, nume) {
   try {
     wbSursa = buf;
-    const wb = typeof buf === 'object' && buf.SheetNames ? buf : XLSX.read(buf, { type: 'array', cellFormula: true, sheetStubs: true, cellDates: false });
+    const wb = typeof buf === 'object' && buf.SheetNames ? buf : Numere.citesteFisier(XLSX, buf);
     const m = construiesteModel(XLSX, HyperFormula, wb);
     const d = { nume, model: m, initial: Object.fromEntries(m.iesiri().map(o => [o.cheie, o.valoare])), origIn: Object.fromEntries(m.intrari().map(o => [o.cheie, o.valoare])) };
     let i = deschise.findIndex(x => x.nume === nume);
@@ -743,13 +744,15 @@ function deseneazaFormule() {
   $('alerte').innerHTML = nErori ? `<div class="alerta"><b>${nErori} ${nErori === 1 ? 'formulă nu poate' : 'formule nu pot'} fi calculate.</b> Le găsești marcate la <a href="#formule">lista de formule</a>, mai jos.</div>` : '';
 }
 
+const fmt3 = v => new Intl.NumberFormat(window.LOC ? LOC() : 'ro-RO', { minimumFractionDigits: 3 }).format(v);
 $('intrari').addEventListener('input', e => {
   const inp = e.target.closest('input'); if (!inp) return;
   try {
     model.seteaza(inp.dataset.k, inp.value.trim());
     inp.classList.toggle('mod', inp.value.trim() !== inp.dataset.o);
     deseneazaIesiri(); deseneazaFormule();
-    $('msg').textContent = '';
+    const c = Numere.citeste(inp.value);
+    $('msg').textContent = c.ambiguu ? (I18n.limba() === 'en' ? `Read “${inp.value.trim()}” as a decimal: ${fmt3(c.v)}. For thousands, type ${inp.value.trim().replace(/[.,]/, '')}.` : `Am citit „${inp.value.trim()}” ca număr cu zecimale: ${fmt3(c.v)}. Pentru mii, scrie ${inp.value.trim().replace(/[.,]/, '')}.`) : '';
   } catch (err) { $('msg').textContent = err.message; }
 });
 
@@ -796,7 +799,7 @@ function scrieCelule(lista) {
     const txt = String(text ?? '').trim();
     if (!txt) delete ws[cel];
     else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
-    else { const n = Number(txt.replace(',', '.')); ws[cel] = isFinite(n) && txt !== '' ? { t: 'n', v: n } : { t: 's', v: txt }; }
+    else { const n = Numere.citeste(txt).v; ws[cel] = n !== null ? { t: 'n', v: n } : { t: 's', v: txt }; }
     const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);
     r.e.r = Math.max(r.e.r, a.r); r.e.c = Math.max(r.e.c, a.c); ws['!ref'] = XLSX.utils.encode_range(r);
   }

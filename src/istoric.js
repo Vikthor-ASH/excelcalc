@@ -30,7 +30,7 @@ function citeste(bytes, ext) {
     if (!wb.SheetNames.length) throw new Error('JSON-ul nu are forma { "Foaie": [[...], ...] }.');
     return wb;
   }
-  return XLSX.read(bytes, { type: 'array', cellFormula: true, sheetStubs: true });
+  return Numere.citesteFisier(XLSX, bytes);
 }
 
 // trece workbook-ul prin motorul de calcul, ca valorile formulelor sa fie la zi
