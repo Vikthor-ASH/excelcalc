@@ -109,21 +109,26 @@ nav a[aria-current=page]{background:color-mix(in srgb,var(--sky) 20%,transparent
 .drop{border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:18px;padding:40px 24px;text-align:center;display:grid;gap:14px;justify-items:center;transition:background .15s}
 .drop.peste{background:color-mix(in srgb,var(--sky) 14%,transparent)}
 .drop strong{font-size:20px}
-.flux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
-.flux div{border-top:3px solid var(--sky);padding-top:10px;color:color-mix(in srgb,var(--sky) 40%,#fff);font-size:15px}
-.flux b{color:#fff;display:block}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 56px;align-items:center}
+.poza{position:relative;padding:44px 0 26px 44px;max-width:460px;width:100%;justify-self:end}
+.poza .sig{position:absolute;left:0;top:0;width:104px;height:104px;border-radius:26px;background:var(--sky);color:var(--sea);display:grid;place-items:center;font-size:62px;font-weight:700;line-height:1;box-shadow:0 18px 40px -14px #000a}
+.mini-foaie{background:var(--card);color:var(--ink);border-radius:18px;padding:26px 24px 22px;box-shadow:0 30px 60px -24px #000c}
+.mini-foaie div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mini-foaie div:first-child{padding-left:62px}
+.mini-foaie b{font-variant-numeric:tabular-nums;font-weight:400;border:1.5px solid var(--line);border-radius:8px;padding:5px 12px}
+.mini-foaie b.mod{border-color:var(--pink)}
+.mini-foaie div:last-child{border:0;padding-bottom:0;font-weight:600}.mini-foaie div:last-child b{border:0;padding:0;font-size:38px;font-weight:300;line-height:1.1}
+.mini-foaie code{color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero{padding:28px 0 44px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.poza{order:-1;justify-self:start;max-width:340px;padding:30px 0 0 30px}.poza .sig{width:76px;height:76px;border-radius:20px;font-size:46px}.mini-foaie{padding:18px 18px 14px}.mini-foaie div:first-child{padding-left:44px}.mini-foaie div:last-child b{font-size:30px}}
 </style>
 <section class="hero" id="gol">
   <div class="wrap">
+   <div>
     <h1>Formulele tale din Excel, calculate automat</h1>
     <p>Încarci un fișier Excel, schimbi cifrele și vezi rezultatele pe loc. Faci rapoarte din mai multe fișiere, pe telefon sau pe calculator, și fără internet.</p>
     <div class="acts"><label class="btn b-sky" for="fisier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Alege fișierul</label><button class="b-pink" id="exemplu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Încearcă cu o factură exemplu</button></div>
-    <div class="flux">
-      <div><b>1. Citește</b>toate foile, formulele și numele definite</div>
-      <div><b>2. Detectează</b>intrările (cifre folosite de formule) și rezultatele</div>
-      <div><b>3. Recalculează</b>cu un motor compatibil Excel, la fiecare tastă</div>
-      <div><b>4. Exportă</b>fișierul Excel cu valorile noi, formulele rămân</div>
-    </div>
+   </div>
+   <div class="poza" aria-hidden="true"><span class="sig" translate="no">ƒ</span><div class="mini-foaie"><div><span>Ore</span><b class="mod">40</b></div><div><span>Preț pe oră</span><b>25</b></div><div><span>Total <code translate="no">=B1*B2</code></span><b>1000</b></div></div></div>
   </div>
 </section>
 
@@ -189,13 +194,18 @@ main.wrap{padding-block:32px 56px}
 #v-acasa nav+section,#v-acasa section+section{margin-top:44px}
 .descarcari{margin-bottom:36px}.descarcari h2{font-size:clamp(24px,3.4vw,32px);font-weight:600}
 .pic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sea);color:var(--sky)}.pic .ic{width:24px;height:24px}
-.cuprins ol{list-style:none;counter-reset:c;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
-nav.cuprins{display:block;margin-inline:0;overflow:visible}.cuprins button{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);justify-content:flex-start;gap:12px;min-height:52px}
-.cuprins .ic{color:light-dark(#8a2b9e,var(--sky))}
-.pagina{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 48px;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
-.pagina>div{justify-items:start;display:grid;gap:10px;align-content:start}.pagina h3{font-size:24px}.pagina p{margin:0;color:var(--mute)}
-.pagina dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px 32px;margin:0;align-content:start}
-.pagina dt{font-weight:600}.pagina dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.meniu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;overflow:visible}
+.meniu a,.meniu button{display:grid;justify-items:start;align-content:start;gap:8px;padding:22px 20px;min-height:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;text-align:start;white-space:normal;font-weight:400;transition:transform .12s ease,border-color .2s ease}
+.meniu a:hover{transform:translateY(-2px)}.meniu a:hover,.meniu button:hover{border-color:var(--pink)}
+.meniu .pic{width:64px;height:64px;border-radius:18px;margin-bottom:6px}.meniu .pic .ic{width:32px;height:32px}
+.meniu b{font-size:19px;font-weight:600;line-height:1.2}.meniu small{font-size:14px;line-height:1.45;color:var(--mute)}
+.flux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 28px;margin-top:18px}
+.flux div{color:var(--mute);font-size:15px}.flux b{color:var(--ink);display:block;font-size:17px}
+.pagina{border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.pagina summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:56px}.pagina summary::-webkit-details-marker{display:none}
+.pagina summary b{flex:1;font-size:18px;font-weight:600}.pagina summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}.pagina[open] summary .ic:last-child{transform:rotate(180deg)}
+.pagina dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px 32px;margin:0;padding:6px 0 24px 33px}
+.pagina dt{font-weight:600}.pagina dd{margin:2px 0 0;color:var(--mute);font-size:15px}.pagina .txt{padding:0 0 20px 33px}.pagina .txt>:first-child{margin-top:0}
 #p-semne,#descarcari{scroll-margin-top:12px}
 .descarcari .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
 .semne{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin:18px 0 0}
@@ -205,43 +215,55 @@ nav.cuprins{display:block;margin-inline:0;overflow:visible}.cuprins button{width
 .semn b{font-variant-numeric:tabular-nums}.semn code{font-size:14px}
 .s-in{display:inline-block;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-weight:400}.s-in.mod{border-color:var(--pink)}
 .s-rez{font-size:28px;font-weight:300}.s-err{color:light-dark(#b3204a,#ff9db8)}.s-ok,.s-at,.s-x{font-size:24px;line-height:1}.s-ok{color:light-dark(#1d7a44,#6fdc9c)}.s-at{color:light-dark(#8f5a00,#ffcc66)}
+.qr{display:flex;align-items:center;gap:14px;margin-top:14px;color:var(--mute);font-size:14px}.qr img{border-radius:12px;background:#fff;padding:6px;flex:none}
 .disp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 36px;margin-top:20px}
 .disp h3{font-size:19px;margin-bottom:8px}.disp p{margin:0 0 12px;color:var(--mute)}.disp ol{margin:0 0 12px;padding-left:20px;color:var(--mute)}
 .sinc{margin-top:28px;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--sky) 22%,transparent)}
-@media(max-width:760px){.pagina{grid-template-columns:minmax(0,1fr)}.cuprins ol{grid-template-columns:repeat(2,minmax(0,1fr))}.cuprins button{padding:0 12px;gap:8px}}
+@media(max-width:960px){.meniu{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.meniu{gap:10px}.meniu a,.meniu button{padding:16px 14px}.meniu .pic{width:54px;height:54px}.meniu small{font-size:13px}.pagina dl,.pagina .txt{padding-left:0}}
 </style>
   <section class="view" id="v-acasa" hidden>
-    <nav class="cuprins" aria-labelledby="acCuprins"><h2 id="acCuprins">Cuprins</h2><ol><li><button data-sari="p-calcul"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>Calcul</span></button></li><li><button data-sari="p-rapoarte"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rapoarte</span></button></li><li><button data-sari="p-fisiere"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span>Fișiere</span></button></li><li><button data-sari="p-ai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span>Asistent AI</span></button></li><li><button data-sari="p-ghid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><span>Ghid</span></button></li><li><button data-sari="p-descarcari"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2M12 6v7m0 0-2.5-2.5M12 13l2.5-2.5"/></svg><span>Descărcări</span></button></li><li><button data-sari="p-despre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>Despre</span></button></li><li><button data-sari="p-semne"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M13 7h7M13 17h7"/></svg><span>Semne</span></button></li></ol></nav>
+    <nav class="meniu" aria-label="Meniu principal">
+      <a href="#calcul"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><b>Calcul</b><small>Schimbi cifrele din Excel și vezi imediat rezultatele.</small></a>
+      <a href="#rapoarte"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Rapoarte</b><small>Transformi un tabel, sau mai multe fișiere, într-un raport cu totaluri.</small></a>
+      <a href="#fisiere"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg></span><b>Fișiere</b><small>Regăsești fișierele cu care ai lucrat și le schimbi formatul.</small></a>
+      <a href="#ai"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><b>Asistent AI</b><small>Scrii în cuvinte ce vrei să calculezi și primești un model gata făcut.</small></a>
+      <a href="#ghid"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg></span><b>Ghid</b><small>Înveți din cazuri reale, pas cu pas.</small></a>
+      <a href="#descarcari"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2M12 6v7m0 0-2.5-2.5M12 13l2.5-2.5"/></svg></span><b>Descărcări</b><small>Pui ExcelCalc pe telefon și pe calculator.</small></a>
+      <a href="#despre"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span><b>Despre</b><small>Afli ce versiune ai și ce poate sau nu poate aplicația.</small></a>
+      <button data-sari="p-semne"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M13 7h7M13 17h7"/></svg></span><b>Semne</b><small>Ce înseamnă culorile și simbolurile din aplicație.</small></button>
+    </nav>
+    <section aria-labelledby="acPasi">
+      <h2 id="acPasi">Cum funcționează</h2>
+      <div class="flux">
+        <div><b>1. Citește</b>toate foile, formulele și numele definite</div>
+        <div><b>2. Detectează</b>intrările (cifre folosite de formule) și rezultatele</div>
+        <div><b>3. Recalculează</b>cu un motor compatibil Excel, la fiecare tastă</div>
+        <div><b>4. Exportă</b>fișierul Excel cu valorile noi, formulele rămân</div>
+      </div>
+    </section>
     <section aria-labelledby="acFunctii">
       <h2 id="acFunctii">Ce găsești pe fiecare pagină</h2>
-      <article class="pagina" id="p-calcul">
-        <div><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><h3>Calcul</h3><p>Schimbi cifrele din Excel și vezi imediat rezultatele.</p><a class="btn go" href="#calcul" aria-label="Deschide Calcul">Deschide</a></div>
+      <details class="pagina" id="p-calcul" open><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><b>Calcul</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Intrări</dt><dd>Cifrele pe care le folosesc formulele. Pe acestea le schimbi.</dd></div><div><dt>Rezultate</dt><dd>Formulele finale, recalculate la fiecare tastă.</dd></div><div><dt>Lista de formule</dt><dd>Adaugi sau corectezi o formulă, scrisă direct sau cerută în cuvinte.</dd></div><div><dt>Descărcare</dt><dd>Primești Excelul cu valorile noi și cu formulele păstrate.</dd></div></dl>
-      </article>
-      <article class="pagina" id="p-rapoarte">
-        <div><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Rapoarte</h3><p>Transformi un tabel, sau mai multe fișiere, într-un raport cu totaluri.</p><a class="btn go" href="#rapoarte" aria-label="Deschide Rapoarte">Deschide</a></div>
+      </details>
+      <details class="pagina" id="p-rapoarte"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Rapoarte</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Datele</dt><dd>Alegi fișierul și foaia sau combini toate fișierele deschise.</dd></div><div><dt>Reguli</dt><dd>Coloane calculate și filtre, scrise ca formule sau în cuvinte.</dd></div><div><dt>Organizare</dt><dd>Grupezi, aduni și sortezi, de exemplu pe luni sau pe conturi.</dd></div><div><dt>Raport</dt><dd>Îl verifici și îl descarci ca Excel, HTML sau imagine.</dd></div></dl>
-      </article>
-      <article class="pagina" id="p-fisiere">
-        <div><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg></span><h3>Fișiere</h3><p>Regăsești fișierele cu care ai lucrat și le schimbi formatul.</p><a class="btn go" href="#fisiere" aria-label="Deschide Fișiere">Deschide</a></div>
+      </details>
+      <details class="pagina" id="p-fisiere"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><b>Fișiere</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Istoric</dt><dd>Ce ai încărcat, modificat sau generat în aplicație.</dd></div><div><dt>Etichete</dt><dd>Le pui pe fișiere ca să le găsești mai târziu.</dd></div><div><dt>Convertor</dt><dd>Treci un fișier între XLSX, XLS, ODS, CSV, TXT, HTML și JSON.</dd></div></dl>
-      </article>
-      <article class="pagina" id="p-ai">
-        <div><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><h3>Asistent AI</h3><p>Scrii în cuvinte ce vrei să calculezi și primești un model gata făcut.</p><a class="btn go" href="#ai" aria-label="Deschide Asistent AI">Deschide</a></div>
+      </details>
+      <details class="pagina" id="p-ai"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><b>Asistent AI</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Modele gata făcute</dt><dd>Factură, salariu, impozit PFA, TVA, credit și altele. Merg fără AI și fără internet.</dd></div><div><dt>Model nou</dt><dd>Descrii calculul, iar aplicația construiește foile cu formule.</dd></div><div><dt>Întrebări</dt><dd>Întrebi despre fișierul deschis, dacă ai un AI disponibil.</dd></div><div><dt>Setări AI</dt><dd>Alegi un AI gratuit sau Claude ori GPT, cu cheia ta.</dd></div></dl>
-      </article>
-      <article class="pagina" id="p-ghid">
-        <div><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg></span><h3>Ghid</h3><p>Înveți din cazuri reale, pas cu pas.</p><a class="btn go" href="#ghid" aria-label="Deschide Ghid">Deschide</a></div>
+      </details>
+      <details class="pagina" id="p-ghid"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><b>Ghid</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Cazuri</dt><dd>Alegi situația ta și urmezi pașii cu pictograme.</dd></div><div><dt>Fișiere exemplu</dt><dd>Le descarci sau le deschizi direct în aplicație.</dd></div><div><dt>Cum scrii regulile</dt><dd>Tabel cu forma formulelor, în română și engleză.</dd></div></dl>
-      </article>
-      <article class="pagina" id="p-descarcari">
-        <div><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2M12 6v7m0 0-2.5-2.5M12 13l2.5-2.5"/></svg></span><h3>Descărcări</h3><p>Pui ExcelCalc pe telefon și pe calculator.</p><a class="btn go" href="#descarcari" aria-label="Deschide Descărcări">Deschide</a></div>
+      </details>
+      <details class="pagina" id="p-descarcari"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2M12 6v7m0 0-2.5-2.5M12 13l2.5-2.5"/></svg><b>Descărcări</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Android</dt><dd>Aplicația, ca fișier APK.</dd></div><div><dt>iPhone și iPad</dt><dd>Linkul și pașii pentru ecranul principal.</dd></div><div><dt>Calculator</dt><dd>Instalare din browser sau arhiva pentru lucru fără internet.</dd></div></dl>
-      </article>
-      <article class="pagina" id="p-despre">
-        <div><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span><h3>Despre</h3><p>Afli ce versiune ai și ce poate sau nu poate aplicația.</p><a class="btn go" href="#despre" aria-label="Deschide Despre">Deschide</a></div>
+      </details>
+      <details class="pagina" id="p-despre"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><b>Despre</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Versiune</dt><dd>Numărul versiunii și ce s-a schimbat.</dd></div><div><dt>Datele tale</dt><dd>Ce rămâne pe dispozitiv și ce primește un AI online.</dd></div><div><dt>Limite și licență</dt><dd>Ce nu știe să calculeze și când ai nevoie de altă licență.</dd></div></dl>
-      </article>
+      </details>
     </section>
     <section aria-labelledby="acSemne" id="p-semne">
       <h2 id="acSemne">Ce înseamnă semnele</h2>
@@ -325,14 +347,19 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
 </style>
 
 <style>
-.despre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.despre h3{font-size:18px;margin-bottom:8px}
-.despre p,.despre li{color:var(--mute);font-size:15px}
+.cap-despre{display:flex;align-items:center;gap:18px;margin-bottom:36px}.cap-despre .sig{width:72px;height:72px;border-radius:18px;background:var(--sea);color:var(--sky);display:grid;place-items:center;font-size:42px;font-weight:700;flex:none}
+.cap-despre h1{font-size:clamp(26px,4vw,38px);font-weight:600}.cap-despre p{margin:6px 0 0;color:var(--mute)}
+.despre{margin-top:44px;scroll-margin-top:12px}.despre h2{font-size:clamp(24px,3.4vw,32px);font-weight:600;margin-bottom:10px}
+.despre p,.despre li{color:var(--mute);font-size:15px;max-width:80ch}
 .btn.sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}
-.ce-nou h4{font-size:15px;margin:12px 0 2px;color:var(--ink)}.ce-nou h4 small{font-weight:400;color:var(--mute)}
+.ce-nou .v{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
+.ce-nou h4{font-size:18px;margin:0;color:var(--ink)}.ce-nou h4 small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.ce-nou>details>summary{cursor:pointer;font-weight:600;min-height:44px;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.ce-nou .v{grid-template-columns:minmax(0,1fr)}}
 .despre ul{padding-left:18px;margin:0}
 </style>
   <section class="view" id="v-despre" hidden>
+    <div class="cap-despre"><span class="sig" translate="no" aria-hidden="true">ƒ</span><div><h1>Despre ExcelCalc</h1><p>Versiunea <b id="versiune">__VERSIUNE__</b>, actualizată la <b>__DATA__</b>.</p></div></div>
     <section class="descarcari" id="descarcari" aria-labelledby="acDisp">
       <h2 id="acDisp">Descărcări</h2>
       <div class="disp">
@@ -341,23 +368,26 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
           <div class="gacts"><a class="btn go" id="apkDeschide" hidden href="intent://deschide#Intent;scheme=excelcalc;package=ro.excelcalc.app;S.browser_fallback_url=https%3A%2F%2Fgithub.com%2FVikthor-ASH%2Fexcelcalc%2Freleases%2Flatest%2Fdownload%2FExcelCalc.apk;end">Deschide aplicația</a><a class="btn sec2" id="apkDescarca" href="https://github.com/Vikthor-ASH/excelcalc/releases/latest/download/ExcelCalc.apk" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Descarcă APK-ul</a></div>
           <p style="margin-top:12px">E o versiune de probă: la următorul APK va trebui probabil reinstalată, iar asta șterge istoricul din ea.</p></div>
         <div id="acInAplicatie" hidden><h3>Android</h3><p>Folosești aplicația Android. Se actualizează singură când ai internet.</p></div>
-        <div><h3>iPhone și iPad</h3><ol><li>Deschide site-ul în Safari.</li><li>Apasă Share.</li><li>Alege Add to Home Screen.</li></ol>
-          <div class="gacts"><a class="btn sec2" href="https://vikthor-ash.github.io/excelcalc/" target="_blank" rel="noopener">Deschide site-ul</a></div></div>
+        <div><h3>iPhone și iPad</h3><p>Se instalează din Safari. Nu e încă în App Store.</p><ol><li>Deschide site-ul în Safari.</li><li>Apasă Share.</li><li>Alege Add to Home Screen.</li></ol>
+          <div class="gacts"><a class="btn sec2" href="https://vikthor-ash.github.io/excelcalc/" target="_blank" rel="noopener">Deschide site-ul</a></div><div class="qr online-only"><img src="icons/qr.png" alt="Cod QR pentru vikthor-ash.github.io/excelcalc" width="112" height="112"><span>De pe calculator, scanează codul cu camera telefonului.</span></div></div>
         <div><h3>Calculator</h3><p>În Chrome sau Edge, apasă iconița de instalare din bara de adrese. Fără internet deloc, folosește arhiva.</p>
           <div class="gacts"><a class="btn sec2 online-only" href="https://vikthor-ash.github.io/excelcalc/ExcelCalc-offline.zip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Descarcă arhiva</a></div></div>
       </div>
       <p class="sinc" id="acSinc">Calculele și versiunea sunt aceleași peste tot. Fișierele și istoricul rămân separate pe fiecare dispozitiv: sincronizarea nu este gata încă.</p>
     </section>
-    <div class="despre">
-      <div class="card"><h3>Cum decide ce e intrare</h3><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div>
-      <div class="card"><h3>Cum decide ce e rezultat</h3><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div>
-      <div class="card"><h3>Limite</h3><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div>
-      <div class="card"><h3>Versiune și actualizări</h3><p>Versiunea <b id="versiune">__VERSIUNE__</b>, actualizată la <b>__DATA__</b>.</p><p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p><p><a class="btn sec2 online-only" href="ExcelCalc-offline.zip" download>Descarcă versiunea offline (ZIP)</a></p></div>
-      <div class="card online-only"><h3>Deschide pe telefon</h3><p>Scanează codul cu camera telefonului, apoi alege „Adaugă pe ecranul principal”.</p><img src="icons/qr.png" alt="Cod QR pentru vikthor-ash.github.io/excelcalc" width="180" height="180" style="border-radius:12px;background:#fff;padding:6px"></div>
-      <div class="card"><h3>Datele tale</h3><p>Calculele rulează în browser, iar fișierul rămâne pe dispozitiv. Doar dacă întrebi un AI online (Claude sau GPT), acesta primește întrebarea ta și datele de care are nevoie: valori, formule sau câteva rânduri exemplu.</p></div>
-      <div class="card ce-nou"><h3>Ce e nou</h3>__ISTORIC__</div>
-      <div class="card"><h3>Licență</h3><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div>
-    </div>
+    <section class="despre" id="istoricVersiuni" aria-labelledby="dIst">
+      <h2 id="dIst">Istoricul versiunilor</h2>
+      <p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p>
+      <div class="ce-nou">__ISTORIC__</div>
+    </section>
+    <section class="despre" id="bineDeStiut" aria-labelledby="dBine">
+      <h2 id="dBine">Bine de știut</h2>
+      <details class="pagina"><summary><b>Cum decide ce e intrare</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div></details>
+      <details class="pagina"><summary><b>Cum decide ce e rezultat</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div></details>
+      <details class="pagina"><summary><b>Limite</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div></details>
+      <details class="pagina"><summary><b>Datele tale</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>Calculele rulează în browser, iar fișierul rămâne pe dispozitiv. Doar dacă întrebi un AI online (Claude sau GPT), acesta primește întrebarea ta și datele de care are nevoie: valori, formule sau câteva rânduri exemplu.</p></div></details>
+      <details class="pagina"><summary><b>Licență</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div></details>
+    </section>
   </section>
 
 <style>
@@ -755,7 +785,7 @@ const ruta = () => {
 addEventListener('hashchange', () => { ruta(); if (!['#formule', '#descarcari'].includes(location.hash)) scrollTo(0, 0); });
 // logo-ul duce mereu pe Acasa, sus, si cand esti deja acolo
 document.querySelector('.logo').addEventListener('click', () => { if (location.hash === '#acasa') { ruta(); scrollTo(0, 0); } });
-document.querySelector('.cuprins').addEventListener('click', e => { const b = e.target.closest('[data-sari]'); if (b) $(b.dataset.sari).scrollIntoView({ behavior: 'smooth' }); });
+document.querySelector('.meniu').addEventListener('click', e => { const b = e.target.closest('[data-sari]'); if (b) $(b.dataset.sari).scrollIntoView({ behavior: 'smooth' }); });
 
 let deschise = [], activ = -1, origIn = {};
 function deseneazaTaburi() {
