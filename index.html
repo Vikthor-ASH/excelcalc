@@ -191,6 +191,10 @@ main.wrap{padding-block:32px 56px}
 .fxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px) minmax(0,2.4fr) auto;gap:4px 12px;align-items:end}
 .fxg select,.fxg input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .fxg #fxFormula{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+#refFormule .check input,#tFormule input{width:22px;height:22px;accent-color:var(--pink)}
+#refFormule .sec2{background:color-mix(in srgb,var(--sky) 30%,transparent);color:var(--ink)}#refFormule .bara{margin-top:14px}#refIn{margin-top:18px}#refIn label.t{display:block;font-weight:600;font-size:14px;margin-bottom:6px}#refUnul{margin:14px 0 0}
+#refIn select{font:inherit;font-size:16px;flex:1;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.toate>.cauta{width:min(100% - 44px,340px)}
 .fxg label.t{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}
 .fxb .go{margin:0}
 @media(max-width:760px){.fxg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fxg .lat,.fxg .fxb{grid-column:1/-1}}
@@ -252,7 +256,7 @@ main.wrap{padding-block:32px 56px}
     <section aria-labelledby="acFunctii">
       <h2 id="acFunctii">Ce găsești pe fiecare pagină</h2>
       <details class="pagina" id="p-calcul" open><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><b>Calcul</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <dl><div><dt>Intrări</dt><dd>Cifrele pe care le folosesc formulele. Pe acestea le schimbi.</dd></div><div><dt>Rezultate</dt><dd>Formulele finale, recalculate la fiecare tastă.</dd></div><div><dt>Lista de formule</dt><dd>Adaugi sau corectezi o formulă, scrisă direct sau cerută în cuvinte.</dd></div><div><dt>Descărcare</dt><dd>Primești Excelul cu valorile noi și cu formulele păstrate.</dd></div></dl>
+        <dl><div><dt>Intrări</dt><dd>Cifrele pe care le folosesc formulele. Pe acestea le schimbi.</dd></div><div><dt>Rezultate</dt><dd>Formulele finale, recalculate la fiecare tastă.</dd></div><div><dt>Lista de formule</dt><dd>Adaugi sau corectezi o formulă, scrisă direct sau cerută în cuvinte.</dd></div><div><dt>Refolosire</dt><dd>Iei formulele într-un fișier nou sau în altul deschis.</dd></div><div><dt>Descărcare</dt><dd>Primești Excelul cu valorile noi și cu formulele păstrate.</dd></div></dl>
       </details>
       <details class="pagina" id="p-rapoarte"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Rapoarte</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Datele</dt><dd>Alegi fișierul și foaia sau combini toate fișierele deschise.</dd></div><div><dt>Reguli</dt><dd>Coloane calculate și filtre, scrise ca formule sau în cuvinte.</dd></div><div><dt>Organizare</dt><dd>Grupezi, aduni și sortezi, de exemplu pe luni sau pe conturi.</dd></div><div><dt>Raport</dt><dd>Îl verifici și îl descarci ca Excel, HTML sau imagine.</dd></div></dl>
@@ -261,7 +265,7 @@ main.wrap{padding-block:32px 56px}
         <dl><div><dt>Istoric</dt><dd>Ce ai încărcat, modificat sau generat în aplicație.</dd></div><div><dt>Etichete</dt><dd>Le pui pe fișiere ca să le găsești mai târziu.</dd></div><div><dt>Convertor</dt><dd>Treci un fișier între XLSX, XLS, ODS, CSV, TXT, HTML și JSON.</dd></div></dl>
       </details>
       <details class="pagina" id="p-ai"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><b>Asistent AI</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <dl><div><dt>Modele gata făcute</dt><dd>Factură, salariu, impozit PFA, TVA, credit și altele. Merg fără AI și fără internet.</dd></div><div><dt>Model nou</dt><dd>Descrii calculul, iar aplicația construiește foile cu formule.</dd></div><div><dt>Întrebări</dt><dd>Întrebi despre fișierul deschis, dacă ai un AI disponibil.</dd></div><div><dt>Setări AI</dt><dd>Alegi un AI gratuit sau Claude ori GPT, cu cheia ta.</dd></div></dl>
+        <dl><div><dt>Modele gata făcute</dt><dd>Factură, salariu, impozit PFA, TVA, credit și altele. Merg fără AI și fără internet.</dd></div><div><dt>Model nou</dt><dd>Descrii calculul sau scrii formulele pe linii și primești un fișier nou.</dd></div><div><dt>Întrebări</dt><dd>Întrebi despre fișierul deschis, dacă ai un AI disponibil.</dd></div><div><dt>Setări AI</dt><dd>Alegi un AI gratuit sau Claude ori GPT, cu cheia ta.</dd></div></dl>
       </details>
       <details class="pagina" id="p-ghid"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><b>Ghid</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <dl><div><dt>Cazuri</dt><dd>Alegi situația ta și urmezi pașii cu pictograme.</dd></div><div><dt>Fișiere exemplu</dt><dd>Le descarci sau le deschizi direct în aplicație.</dd></div><div><dt>Cum scrii regulile</dt><dd>Tabel cu forma formulelor, în română și engleză.</dd></div></dl>
@@ -337,9 +341,18 @@ main.wrap{padding-block:32px 56px}
         </div>
         <div class="stare" id="fxStare" role="status"></div>
       </div>
+      <div class="fx" id="refFormule">
+        <h3>Folosește formulele în alt fișier</h3>
+        <p class="sub">Bifează formulele din lista de mai jos. Fără nicio bifă, se iau toate. Se copiază și celulele de care depind, cu etichetele lor.</p>
+        <label class="check"><input type="checkbox" id="refGol"> Fișierul nou are intrările goale, fără cifrele de acum</label>
+        <div class="bara"><button class="go" id="refNou">Creează fișier nou</button><button class="sec2" id="refLista">Exportă lista formulelor</button></div>
+        <div id="refIn"><label class="t" for="refTinta">Sau adaugă-le într-un fișier deschis</label><div class="row"><select id="refTinta" translate="no"></select><button class="sec2" id="refAdauga">Adaugă</button></div></div>
+        <p class="sub" id="refUnul">Ca să le adaugi în alt fișier, deschide-l întâi și pe acela.</p>
+        <div class="stare" id="refStare" role="status"></div>
+      </div>
       <p class="sub">Rândurile roz sunt formule pe care motorul nu le poate calcula. Cu „Editează” încarci formula în formularul de mai sus.</p>
       <input class="cauta" id="cauta" type="search" placeholder="Caută celulă, nume sau funcție" aria-label="Caută formule">
-      <table class="stack"><thead><tr><th>Celulă</th><th>Etichetă</th><th>Formulă</th><th>Valoare</th><th>Depinde de</th><th></th></tr></thead><tbody id="tFormule" translate="no"></tbody></table>
+      <table class="stack"><thead><tr><th>Alege</th><th>Celulă</th><th>Etichetă</th><th>Formulă</th><th>Valoare</th><th>Depinde de</th><th></th></tr></thead><tbody id="tFormule" translate="no"></tbody></table>
     </details>
   </section>
 
@@ -367,7 +380,7 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
 .despre ul{padding-left:18px;margin:0}
 </style>
   <section class="view" id="v-despre" hidden>
-    <div class="cap-despre"><span class="sig" translate="no" aria-hidden="true">ƒ</span><div><h1>Despre ExcelCalc</h1><p>Versiunea <b id="versiune">1.9.4</b>, actualizată la <b>22.12.2026, 13:15</b>.</p></div></div>
+    <div class="cap-despre"><span class="sig" translate="no" aria-hidden="true">ƒ</span><div><h1>Despre ExcelCalc</h1><p>Versiunea <b id="versiune">1.10.0</b>, actualizată la <b>22.12.2026, 13:30</b>.</p></div></div>
     <section class="descarcari" id="descarcari" aria-labelledby="acDisp">
       <h2 id="acDisp">Descărcări</h2>
       <div class="disp">
@@ -386,7 +399,7 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
     <section class="despre" id="istoricVersiuni" aria-labelledby="dIst">
       <h2 id="dIst">Istoricul versiunilor</h2>
       <p>Site: <a href="https://vikthor-ash.github.io/excelcalc/">vikthor-ash.github.io/excelcalc</a>. Aplicația instalată se actualizează singură când o deschizi cu internet. Un ExcelCalc.html descărcat rămâne pe versiunea lui: compară numărul de mai sus și descarcă din nou dacă e mai vechi.</p>
-      <div class="ce-nou"><div class="v"><h4>1.9.4 <small>22.12.2026, 13:15</small></h4><ul><li>Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.</li></ul></div><div class="v"><h4>1.9.3 <small>22.12.2026, 13:00</small></h4><ul><li>Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.</li><li>Aplicația Android arată mesajele și în engleză, după limba telefonului.</li><li>În engleză sunt traduse și titlurile foilor de la Calcul și verificările din raport.</li></ul></div><div class="v"><h4>1.9.2 <small>22.12.2026, 12:45</small></h4><ul><li>Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.</li><li>Despre arată versiunea, descărcările și istoricul tuturor versiunilor.</li></ul></div><div class="v"><h4>1.9.1 <small>22.12.2026, 12:30</small></h4><ul><li>Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.</li><li>Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.</li><li>Un clic pe numele aplicației duce mereu pe Acasă.</li></ul></div><details><summary>Versiunile mai vechi</summary><div class="v"><h4>1.9.0 <small>22.12.2026, 12:15</small></h4><ul><li>Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.</li><li>Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator.</li></ul></div><div class="v"><h4>1.8.0 <small>22.12.2026, 11:30</small></h4><ul><li>Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.</li><li>Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău.</li></ul></div><div class="v"><h4>1.7.2 <small>22.12.2026, 11:00</small></h4><ul><li>O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.</li><li>Casetele de intrare arată zecimalele cu virgulă în română.</li></ul></div><div class="v"><h4>1.7.1 <small>22.12.2026, 10:40</small></h4><ul><li>Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.</li><li>Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.</li><li>Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.</li><li>Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.</li><li>Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.</li><li>Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.</li><li>Textul despre date spune clar ce primește un AI online.</li></ul></div><div class="v"><h4>1.7.0 <small>21.12.2026, 16:20</small></h4><ul><li>AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.</li><li>11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.</li><li>Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.</li><li>Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.</li></ul></div><div class="v"><h4>1.6.0 <small>21.12.2026, 15:35</small></h4><ul><li>Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.</li><li>Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.</li><li>Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).</li><li>ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).</li></ul></div><div class="v"><h4>1.5.1 <small>21.12.2026, 15:15</small></h4><ul><li>Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.</li><li>Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.</li><li>Mesaj „Se calculează raportul…” cât durează calculul.</li><li>Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.</li></ul></div><div class="v"><h4>1.5.0 <small>21.12.2026, 15:05</small></h4><ul><li>Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.</li><li>Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.</li><li>Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).</li><li>Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).</li><li>Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.</li><li>Asistentul înțelege „month from Date” și când coloana Month există deja.</li></ul></div><div class="v"><h4>1.4.0 <small>21.12.2026, 14:45</small></h4><ul><li>Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).</li><li>Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.</li><li>Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.</li><li>Răspunsurile AI vin în limba aleasă.</li><li>Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.</li></ul></div><div class="v"><h4>1.3.0 <small>21.12.2026, 14:20</small></h4><ul><li>Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.</li><li>Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.</li><li>Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).</li><li>Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.</li></ul></div><div class="v"><h4>1.2.0 <small>21.12.2026, 14:07</small></h4><ul><li>Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.</li><li>Cod QR pentru deschiderea rapidă de pe telefon.</li><li>README cu linkul și pașii de folosire la vedere.</li></ul></div><div class="v"><h4>1.1.0 <small>21.12.2026, 13:59</small></h4><ul><li>Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.</li><li>Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.</li></ul></div><div class="v"><h4>1.0.0 <small>21.12.2026, 13:51</small></h4><ul><li>Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.</li><li>Calcul cu formulele din Excel și editor de formule.</li><li>Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.</li><li>Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.</li></ul></div></details></div>
+      <div class="ce-nou"><div class="v"><h4>1.10.0 <small>22.12.2026, 13:30</small></h4><ul><li>La Calcul poți lua formulele alese într-un fișier nou sau în alt fișier deschis, cu tot de ce depind.</li><li>Lista formulelor se exportă ca Excel, cu fiecare formulă scrisă și cu etichete.</li><li>La Asistent AI poți face un fișier nou scriind formule pe linii, fără AI, sau pornind de la formulele fișierului deschis.</li></ul></div><div class="v"><h4>1.9.4 <small>22.12.2026, 13:15</small></h4><ul><li>Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.</li></ul></div><div class="v"><h4>1.9.3 <small>22.12.2026, 13:00</small></h4><ul><li>Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.</li><li>Aplicația Android arată mesajele și în engleză, după limba telefonului.</li><li>În engleză sunt traduse și titlurile foilor de la Calcul și verificările din raport.</li></ul></div><div class="v"><h4>1.9.2 <small>22.12.2026, 12:45</small></h4><ul><li>Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.</li><li>Despre arată versiunea, descărcările și istoricul tuturor versiunilor.</li></ul></div><details><summary>Versiunile mai vechi</summary><div class="v"><h4>1.9.1 <small>22.12.2026, 12:30</small></h4><ul><li>Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.</li><li>Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.</li><li>Un clic pe numele aplicației duce mereu pe Acasă.</li></ul></div><div class="v"><h4>1.9.0 <small>22.12.2026, 12:15</small></h4><ul><li>Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.</li><li>Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator.</li></ul></div><div class="v"><h4>1.8.0 <small>22.12.2026, 11:30</small></h4><ul><li>Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.</li><li>Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău.</li></ul></div><div class="v"><h4>1.7.2 <small>22.12.2026, 11:00</small></h4><ul><li>O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.</li><li>Casetele de intrare arată zecimalele cu virgulă în română.</li></ul></div><div class="v"><h4>1.7.1 <small>22.12.2026, 10:40</small></h4><ul><li>Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.</li><li>Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.</li><li>Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.</li><li>Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.</li><li>Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.</li><li>Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.</li><li>Textul despre date spune clar ce primește un AI online.</li></ul></div><div class="v"><h4>1.7.0 <small>21.12.2026, 16:20</small></h4><ul><li>AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.</li><li>11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.</li><li>Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.</li><li>Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.</li></ul></div><div class="v"><h4>1.6.0 <small>21.12.2026, 15:35</small></h4><ul><li>Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.</li><li>Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.</li><li>Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).</li><li>ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).</li></ul></div><div class="v"><h4>1.5.1 <small>21.12.2026, 15:15</small></h4><ul><li>Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.</li><li>Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.</li><li>Mesaj „Se calculează raportul…” cât durează calculul.</li><li>Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.</li></ul></div><div class="v"><h4>1.5.0 <small>21.12.2026, 15:05</small></h4><ul><li>Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.</li><li>Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.</li><li>Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).</li><li>Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).</li><li>Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.</li><li>Asistentul înțelege „month from Date” și când coloana Month există deja.</li></ul></div><div class="v"><h4>1.4.0 <small>21.12.2026, 14:45</small></h4><ul><li>Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).</li><li>Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.</li><li>Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.</li><li>Răspunsurile AI vin în limba aleasă.</li><li>Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.</li></ul></div><div class="v"><h4>1.3.0 <small>21.12.2026, 14:20</small></h4><ul><li>Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.</li><li>Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare &gt; 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.</li><li>Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).</li><li>Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.</li></ul></div><div class="v"><h4>1.2.0 <small>21.12.2026, 14:07</small></h4><ul><li>Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.</li><li>Cod QR pentru deschiderea rapidă de pe telefon.</li><li>README cu linkul și pașii de folosire la vedere.</li></ul></div><div class="v"><h4>1.1.0 <small>21.12.2026, 13:59</small></h4><ul><li>Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.</li><li>Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.</li></ul></div><div class="v"><h4>1.0.0 <small>21.12.2026, 13:51</small></h4><ul><li>Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.</li><li>Calcul cu formulele din Excel și editor de formule.</li><li>Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.</li><li>Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.</li></ul></div></details></div>
     </section>
     <section class="despre" id="bineDeStiut" aria-labelledby="dBine">
       <h2 id="dBine">Bine de știut</h2>
@@ -428,6 +441,10 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
           <label class="t">Modele gata făcute: instant, fără AI, merg oriunde</label>
           <div class="chips" id="sugestii"></div>
           <textarea id="cerere" placeholder="Ex.: balanță de verificare pentru 8 conturi, cu solduri inițiale, rulaje debit și credit și solduri finale, cu verificarea egalității totalurilor"></textarea>
+          <div class="row"><button class="sec" id="exLinii">Scrie formule pe linii</button></div>
+          <p class="sub" style="margin-top:8px">Cu o linie pentru fiecare calcul, ca „Total = Ore * Tarif”, fișierul se face fără AI și fără internet.</p>
+          <div id="blocFormule" hidden><label class="check"><input type="checkbox" id="cuFormule"> Pornește de la formulele din <span id="numeFormule" translate="no"></span></label>
+          <p class="sub">Un AI online primește atunci etichetele și formulele fișierului, fără valorile din celule.</p></div>
           <button class="go" id="genereaza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Generează modelul</button>
           <div class="stare" id="stareGen" role="status"></div>
           <div class="raspuns" id="notaModel"></div>
@@ -1771,6 +1788,22 @@ if (typeof module !== 'undefined') module.exports = { Numere };
 <script>/* i18n-en.js */
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  "Folosește formulele în alt fișier": "Use the formulas in another file",
+  "Bifează formulele din lista de mai jos. Fără nicio bifă, se iau toate. Se copiază și celulele de care depind, cu etichetele lor.": "Tick the formulas in the list below. With nothing ticked, all of them are used. The cells they depend on are copied too, with their labels.",
+  "Fișierul nou are intrările goale, fără cifrele de acum": "The new file has empty inputs, without the current numbers",
+  "Creează fișier nou": "Create new file",
+  "Exportă lista formulelor": "Export the formula list",
+  "Sau adaugă-le într-un fișier deschis": "Or add them to an open file",
+  "Adaugă": "Add",
+  "Ca să le adaugi în alt fișier, deschide-l întâi și pe acela.": "To add them to another file, open that file first.",
+  "Refolosire": "Reuse",
+  "Iei formulele într-un fișier nou sau în altul deschis.": "Take the formulas into a new file or another open one.",
+  "Descrii calculul sau scrii formulele pe linii și primești un fișier nou.": "Describe the calculation or write the formulas line by line, and get a new file.",
+  "Scrie formule pe linii": "Write formulas line by line",
+  "Cu o linie pentru fiecare calcul, ca „Total = Ore * Tarif”, fișierul se face fără AI și fără internet.": "With one line per calculation, like “Total = Hours * Rate”, the file is made without AI and without internet.",
+  "Pornește de la formulele din": "Start from the formulas in",
+  "Un AI online primește atunci etichetele și formulele fișierului, fără valorile din celule.": "An online AI then receives the file's labels and formulas, without the cell values.",
+  "Creat": "Created",
   "Politica de confidențialitate": "Privacy policy",
   "Meniu principal": "Main menu",
   "Ce înseamnă culorile și simbolurile din aplicație.": "What the colours and symbols in the app mean.",
@@ -2198,7 +2231,7 @@ window.I18N_EN_TIPARE = [
   [/^grupare după (.+)$/, (m, x) => x.replace(/^(.+?)( · totaluri: (.+?))?( · sortare după (.+?) (crescător|descrescător))?( · doar primele (\d+))?$/, (q, g, t1, t, s1, sc, sd, p1, p) => `grouped by ${g}${t1 ? ' · totals: ' + t.split(', ').map(_ag).join(', ') : ''}${s1 ? ` · sorted by ${_ag(sc)} ${sd === 'crescător' ? 'ascending' : 'descending'}` : ''}${p1 ? ` · top ${p}` : ''}`)],
   [/^totaluri: (.+)$/, (m, x) => 'totals: ' + x.split(', ').map(_ag).join(', ')]
 ];
-Object.assign(window.I18N_EN, {"Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.": "The Android app now has a fixed signature: later versions install over it without losing the history.", "Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.": "The privacy policy has its own page, linked from About, under Your data.", "Aplicația Android arată mesajele și în engleză, după limba telefonului.": "The Android app also shows its messages in English, following the phone's language.", "În engleză sunt traduse și titlurile foilor de la Calcul și verificările din raport.": "In English, the sheet titles on Calculate and the checks heading in the report are now translated too.", "Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.": "Home is now a proper start page: a picture, a menu with large icons and a description of each page.", "Despre arată versiunea, descărcările și istoricul tuturor versiunilor.": "About shows the version, the downloads and the history of all versions.", "Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.": "Home, Calculate and About now each have their own content. Home has a table of contents and describes what is on each page.", "Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.": "The links for Android, iPhone and computer are under About, in the Downloads section.", "Un clic pe numele aplicației duce mereu pe Acasă.": "Clicking the app name always takes you Home.", "Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.": "New Home page: what the app is, what each section does, the meaning of the signs, and buttons that open them.", "Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator.": "The Android app can be downloaded or opened straight from Home, which also has the steps for iPhone and computer.", "Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.": "Android app (test APK): opens an Excel file straight from the phone, saves to Downloads and can share the file. Works offline too.", "Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău.": "The installed app looks for a new version on its own and tells you when it is ready, without reloading over your work.", "O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.": "A value typed as “1.234” now means 1234 in Romanian, and the app says how it read it. For decimals use a comma: “4,975”. In English it is the other way round.", "Casetele de intrare arată zecimalele cu virgulă în română.": "Input boxes show decimals with a comma in Romanian.", "Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.": "Fixed: amounts in Romanian format are read correctly from CSV, TXT and HTML files. Before, “100,50” became 10,050 and “1.234,56” became 1.23.", "Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.": "Fixed: an input typed as “1.234,56” is now used in the calculation. Text that is not a number shows a message and keeps the previous value.", "Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.": "Reports also add up amounts written as text and say how many values could not be read. “1.234” is no longer guessed.", "Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.": "Filters no longer keep rows where the formula gives an error, and columns with the same name appear separately, for example “Valoare (2)”.", "Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.": "Text cells stay text, as in Excel: account “0401” no longer becomes 401 in calculations or in the exported file.", "Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.": "Minimum and Maximum also work on hundreds of thousands of rows. The exported Excel keeps the error type.", "Textul despre date spune clar ce primește un AI online.": "The text about data now says clearly what an online AI receives.", "AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.": "Free AI, with no key and no subscription: “Automatic, free” uses Chrome’s built-in AI if present, otherwise the in-browser model (Qwen2.5, downloaded once, then works offline), otherwise the ready-made models.", "11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.": "11 ready-made models, no AI, adapted from your words: invoice, trial balance, gross → net salary, sole trader tax, depreciation, budget, currency conversion, loan, VAT return, hourly billing, savings. They work instantly, on any device.", "Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.": "Claude and GPT stay optional, with each user’s own key; on the Claude link, the AI runs through the account of whoever uses it.", "Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.": "If the AI cannot build a model and a matching ready-made one exists, that one opens instead.", "Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.": "The full report is generated straight from the page: the “HTML report” button downloads a page with automatic checks, charts (as images), the result with subtotals, totals per file and the rules applied. It can be printed as PDF.", "Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.": "New “Image (PNG)” button: a picture of the report (title, key figures, chart), good for sending by phone or email.", "Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).": "Automatic checks in every report: all rows read, columns missing from some files, values written as text in number columns, rows removed by filters and the control total (sum of rows = report total).", "ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).": "ROUND, ROUNDUP and ROUNDDOWN now round exactly like Excel (e.g. ROUND(963.5*0.21,2) = 202.34; it used to give 202.33).", "Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.": "Much faster reports on many rows: rules over whole columns (e.g. SUM({Amount}) for shares) are calculated only once. 30 files × 1,000 rows: about 5 seconds instead of several minutes.", "Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.": "No more 40,000-row limit in the calculation engine: tested with 100 files and 100,000 rows.", "Mesaj „Se calculează raportul…” cât durează calculul.": "A “Calculating the report…” message while it works.", "Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.": "With many files open: a “Close the others” button, the active tab stays in view, and the report header shows “+ N more files” instead of the whole list.", "Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.": "The PDF tutorial was redone, in Romanian and in English, with new screenshots in the purple theme and a new page: “What you can ask the assistant”.", "Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.": "The example files now exist in both languages (Exemple/ and Examples/). The guide and “Try it now” use the ones in the chosen language.", "Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).": "Numbers and dates are shown by language (1.046,88 in Romanian, 1,046.88 in English).", "Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).": "Rules in Excel can also be written with English words (Calc, Filter, Group by, Totals, Sum, Count).", "Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.": "The offline package has both tutorials, both example sets, CITESTE-MA.txt and README.txt.", "Asistentul înțelege „month from Date” și când coloana Month există deja.": "The assistant understands “month from Date” even when a Month column already exists.", "Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).": "New “Velvet” theme, purple and lilac, as the default (the other themes are still in the Theme menu).", "Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.": "RO / EN switch in the header: the whole interface, guide, messages and version history switch to English. The choice is remembered.", "Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.": "The formula and rule assistant also understands requests in English (“VAT 21% for Amount”, “group by Partner, sum of Amount”), offline too.", "Răspunsurile AI vin în limba aleasă.": "AI answers come in the chosen language.", "Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.": "The Claude link is rebuilt from the same source as the website, so it has the same features and version.", "Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.": "Formula assistant in Calculate: write in words (“Total EUR = Total de plata / 4.97”, “in D12 put Subtotal * 19%”) or paste a formula from Excel. It picks the cell, checks the formula and shows the result before you apply it.", "Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare > 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.": "Rule assistant in Reports: one request per line (“VAT 21% for Amount and Cost”, “month from Date”, “only rows where Amount > 1000”, “group by Month, sum of Amount”). Each rule is checked on the first rows.", "Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).": "Pasted formulas are translated automatically: semicolons and decimal commas, function names from other languages, Excel addresses (E2 → [Amount], E:E → {Amount}).", "Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.": "Works offline. When the AI is available, “Ask the AI” handles complex requests and fixes its own errors.", "Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.": "Version history in the app (About), in the README and in the CHANGELOG.", "Cod QR pentru deschiderea rapidă de pe telefon.": "QR code to open the app quickly on a phone.", "README cu linkul și pașii de folosire la vedere.": "README with the link and usage steps up front.", "Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.": "The offline version (ZIP) downloads straight from the app, under About and Guide.", "Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.": "Source code and build script in the repository, so the website, the file and the ZIP are always the same version.", "Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.": "First published version: installable web app, works offline on phones and computers.", "Calcul cu formulele din Excel și editor de formule.": "Calculation with the formulas from Excel, plus a formula editor.", "Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.": "Rules and reports on one or more files, with rules loaded from Excel.", "Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.": "File history with tags, format converter, guide with examples, AI assistant, color themes."});
+Object.assign(window.I18N_EN, {"La Calcul poți lua formulele alese într-un fișier nou sau în alt fișier deschis, cu tot de ce depind.": "On Calculate you can take the formulas you pick into a new file or another open file, with everything they depend on.", "Lista formulelor se exportă ca Excel, cu fiecare formulă scrisă și cu etichete.": "The formula list can be exported to Excel, with each formula also written using labels.", "La Asistent AI poți face un fișier nou scriind formule pe linii, fără AI, sau pornind de la formulele fișierului deschis.": "In the AI assistant you can make a new file by writing formulas line by line, without AI, or by starting from the open file's formulas.", "Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.": "The Android app now has a fixed signature: later versions install over it without losing the history.", "Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.": "The privacy policy has its own page, linked from About, under Your data.", "Aplicația Android arată mesajele și în engleză, după limba telefonului.": "The Android app also shows its messages in English, following the phone's language.", "În engleză sunt traduse și titlurile foilor de la Calcul și verificările din raport.": "In English, the sheet titles on Calculate and the checks heading in the report are now translated too.", "Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.": "Home is now a proper start page: a picture, a menu with large icons and a description of each page.", "Despre arată versiunea, descărcările și istoricul tuturor versiunilor.": "About shows the version, the downloads and the history of all versions.", "Acasă, Calcul și Despre au acum fiecare conținutul ei. Acasă are un cuprins și descrie ce găsești pe fiecare pagină.": "Home, Calculate and About now each have their own content. Home has a table of contents and describes what is on each page.", "Linkurile pentru Android, iPhone și calculator sunt la Despre, în secțiunea Descărcări.": "The links for Android, iPhone and computer are under About, in the Downloads section.", "Un clic pe numele aplicației duce mereu pe Acasă.": "Clicking the app name always takes you Home.", "Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.": "New Home page: what the app is, what each section does, the meaning of the signs, and buttons that open them.", "Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator.": "The Android app can be downloaded or opened straight from Home, which also has the steps for iPhone and computer.", "Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.": "Android app (test APK): opens an Excel file straight from the phone, saves to Downloads and can share the file. Works offline too.", "Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău.": "The installed app looks for a new version on its own and tells you when it is ready, without reloading over your work.", "O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.": "A value typed as “1.234” now means 1234 in Romanian, and the app says how it read it. For decimals use a comma: “4,975”. In English it is the other way round.", "Casetele de intrare arată zecimalele cu virgulă în română.": "Input boxes show decimals with a comma in Romanian.", "Corectat: în fișierele CSV, TXT și HTML, sumele scrise românește se citesc corect. Înainte, „100,50” devenea 10.050, iar „1.234,56” devenea 1,23.": "Fixed: amounts in Romanian format are read correctly from CSV, TXT and HTML files. Before, “100,50” became 10,050 and “1.234,56” became 1.23.", "Corectat: o intrare tastată ca „1.234,56” intră în calcul. Un text care nu e număr dă un mesaj și lasă valoarea dinainte.": "Fixed: an input typed as “1.234,56” is now used in the calculation. Text that is not a number shows a message and keeps the previous value.", "Rapoartele adună și sumele scrise ca text și spun câte valori nu au putut fi citite. „1.234” nu se mai ghicește.": "Reports also add up amounts written as text and say how many values could not be read. “1.234” is no longer guessed.", "Filtrele nu mai păstrează rândurile unde formula dă eroare, iar coloanele cu același nume apar separat, de exemplu „Valoare (2)”.": "Filters no longer keep rows where the formula gives an error, and columns with the same name appear separately, for example “Valoare (2)”.", "Celulele text rămân text, ca în Excel: contul „0401” nu mai devine 401 în calcul sau în fișierul exportat.": "Text cells stay text, as in Excel: account “0401” no longer becomes 401 in calculations or in the exported file.", "Minim și Maxim merg și pe sute de mii de rânduri. Excelul exportat păstrează tipul erorii.": "Minimum and Maximum also work on hundreds of thousands of rows. The exported Excel keeps the error type.", "Textul despre date spune clar ce primește un AI online.": "The text about data now says clearly what an online AI receives.", "AI gratuit, fără cheie și fără abonament: „Automat, gratuit” folosește AI-ul din Chrome dacă există, altfel modelul din browser (Qwen2.5, descărcat o singură dată, apoi merge offline), altfel modelele gata făcute.": "Free AI, with no key and no subscription: “Automatic, free” uses Chrome’s built-in AI if present, otherwise the in-browser model (Qwen2.5, downloaded once, then works offline), otherwise the ready-made models.", "11 modele gata făcute, fără AI, adaptate din cuvinte: factură, balanță de verificare, salariu brut → net, impozit PFA, amortizare, buget, conversie valutară, credit, decont TVA, facturare pe ore, economii. Merg instant, pe orice dispozitiv.": "11 ready-made models, no AI, adapted from your words: invoice, trial balance, gross → net salary, sole trader tax, depreciation, budget, currency conversion, loan, VAT return, hourly billing, savings. They work instantly, on any device.", "Claude și GPT rămân opționale, cu cheia fiecăruia; pe linkul din Claude, AI-ul merge prin contul celui care îl folosește.": "Claude and GPT stay optional, with each user’s own key; on the Claude link, the AI runs through the account of whoever uses it.", "Dacă AI-ul nu reușește un model și există unul gata făcut potrivit, se deschide acela.": "If the AI cannot build a model and a matching ready-made one exists, that one opens instead.", "Raportul complet se generează direct din pagină: butonul „Raport HTML” descarcă o pagină cu verificări automate, grafice (ca imagini), rezultatul cu subtotaluri, totalurile pe fiecare fișier și regulile aplicate. Se poate tipări ca PDF.": "The full report is generated straight from the page: the “HTML report” button downloads a page with automatic checks, charts (as images), the result with subtotals, totals per file and the rules applied. It can be printed as PDF.", "Buton nou „Imagine (PNG)”: o poză a raportului (titlu, cifre cheie, grafic), bună de trimis pe telefon sau email.": "New “Image (PNG)” button: a picture of the report (title, key figures, chart), good for sending by phone or email.", "Verificări automate în fiecare raport: toate rândurile citite, coloane care lipsesc din unele fișiere, valori scrise ca text în coloane de cifre, rânduri scoase de filtre și totalul de control (suma rândurilor = totalul din raport).": "Automatic checks in every report: all rows read, columns missing from some files, values written as text in number columns, rows removed by filters and the control total (sum of rows = report total).", "ROUND, ROUNDUP și ROUNDDOWN rotunjesc acum exact ca Excel (ex. ROUND(963,5*0,21;2) = 202,34; înainte ieșea 202,33).": "ROUND, ROUNDUP and ROUNDDOWN now round exactly like Excel (e.g. ROUND(963.5*0.21,2) = 202.34; it used to give 202.33).", "Rapoarte mult mai rapide pe multe rânduri: regulile pe coloane întregi (ex. SUM({Valoare}) pentru ponderi) se calculează o singură dată. 30 de fișiere × 1.000 de rânduri: aproximativ 5 secunde, în loc de câteva minute.": "Much faster reports on many rows: rules over whole columns (e.g. SUM({Amount}) for shares) are calculated only once. 30 files × 1,000 rows: about 5 seconds instead of several minutes.", "Fără limita de 40.000 de rânduri a motorului de calcul: testat cu 100 de fișiere și 100.000 de rânduri.": "No more 40,000-row limit in the calculation engine: tested with 100 files and 100,000 rows.", "Mesaj „Se calculează raportul…” cât durează calculul.": "A “Calculating the report…” message while it works.", "Cu multe fișiere deschise: buton „Închide celelalte”, fila activă rămâne la vedere, iar antetul raportului arată „+ încă N fișiere” în loc de toată lista.": "With many files open: a “Close the others” button, the active tab stays in view, and the report header shows “+ N more files” instead of the whole list.", "Tutorialul PDF refăcut, în română și în engleză, cu capturi noi în tema mov și o pagină nouă: „Ce poți scrie asistentului”.": "The PDF tutorial was redone, in Romanian and in English, with new screenshots in the purple theme and a new page: “What you can ask the assistant”.", "Fișierele exemplu există acum în ambele limbi (Exemple/ și Examples/). Ghidul și „Încearcă acum” le folosesc pe cele din limba aleasă.": "The example files now exist in both languages (Exemple/ and Examples/). The guide and “Try it now” use the ones in the chosen language.", "Cifrele și datele se afișează după limbă (1.046,88 în română, 1,046.88 în engleză).": "Numbers and dates are shown by language (1.046,88 in Romanian, 1,046.88 in English).", "Regulile din Excel se pot scrie și cu cuvinte în engleză (Calc, Filter, Group by, Totals, Sum, Count).": "Rules in Excel can also be written with English words (Calc, Filter, Group by, Totals, Sum, Count).", "Pachetul offline are ambele tutoriale, ambele seturi de exemple, CITESTE-MA.txt și README.txt.": "The offline package has both tutorials, both example sets, CITESTE-MA.txt and README.txt.", "Asistentul înțelege „month from Date” și când coloana Month există deja.": "The assistant understands “month from Date” even when a Month column already exists.", "Temă nouă „Velvet”, mov și liliac, implicită (celelalte teme rămân în meniul Temă).": "New “Velvet” theme, purple and lilac, as the default (the other themes are still in the Theme menu).", "Comutator RO / EN în antet: toată interfața, ghidul, mesajele și istoricul versiunilor trec în engleză. Alegerea se păstrează.": "RO / EN switch in the header: the whole interface, guide, messages and version history switch to English. The choice is remembered.", "Asistentul de formule și reguli înțelege și cereri în engleză („VAT 21% for Amount”, „group by Partner, sum of Amount”), și offline.": "The formula and rule assistant also understands requests in English (“VAT 21% for Amount”, “group by Partner, sum of Amount”), offline too.", "Răspunsurile AI vin în limba aleasă.": "AI answers come in the chosen language.", "Linkul din Claude e reconstruit din aceeași sursă ca site-ul, deci are aceleași funcții și aceeași versiune.": "The Claude link is rebuilt from the same source as the website, so it has the same features and version.", "Asistent de formule în Calcul: scrii în cuvinte („Total EUR = Total de plata / 4,97”, „în D12 pune Subtotal * 19%”) sau lipești o formulă din Excel. Alege singur celula, verifică formula și arată rezultatul înainte să aplici.": "Formula assistant in Calculate: write in words (“Total EUR = Total de plata / 4.97”, “in D12 put Subtotal * 19%”) or paste a formula from Excel. It picks the cell, checks the formula and shows the result before you apply it.", "Asistent de reguli în Rapoarte: câte o cerere pe rând („TVA 21% pentru Valoare și Cost”, „luna din Data”, „doar rândurile unde Valoare > 1000”, „grupează pe Luna, suma Valoare”). Fiecare regulă e verificată pe primele rânduri.": "Rule assistant in Reports: one request per line (“VAT 21% for Amount and Cost”, “month from Date”, “only rows where Amount > 1000”, “group by Month, sum of Amount”). Each rule is checked on the first rows.", "Formulele lipite sunt traduse automat: „;” și virgula zecimală, numele de funcții din alte limbi, adresele din Excel (E2 → [Valoare], E:E → {Valoare}).": "Pasted formulas are translated automatically: semicolons and decimal commas, function names from other languages, Excel addresses (E2 → [Amount], E:E → {Amount}).", "Merge offline. Când AI-ul e disponibil, butonul „Întreabă AI-ul” rezolvă cererile complicate și își corectează singur erorile.": "Works offline. When the AI is available, “Ask the AI” handles complex requests and fixes its own errors.", "Istoricul versiunilor în aplicație (Despre), în README și în CHANGELOG.": "Version history in the app (About), in the README and in the CHANGELOG.", "Cod QR pentru deschiderea rapidă de pe telefon.": "QR code to open the app quickly on a phone.", "README cu linkul și pașii de folosire la vedere.": "README with the link and usage steps up front.", "Versiunea offline (ZIP) se descarcă direct din aplicație, de la Despre și Ghid.": "The offline version (ZIP) downloads straight from the app, under About and Guide.", "Codul sursă și scriptul de build în repository, ca site-ul, fișierul și ZIP-ul să fie mereu aceeași versiune.": "Source code and build script in the repository, so the website, the file and the ZIP are always the same version.", "Prima versiune publicată: aplicație web instalabilă, merge offline pe telefon și calculator.": "First published version: installable web app, works offline on phones and computers.", "Calcul cu formulele din Excel și editor de formule.": "Calculation with the formulas from Excel, plus a formula editor.", "Reguli și rapoarte pe unul sau mai multe fișiere, cu reguli încărcate din Excel.": "Rules and reports on one or more files, with rules loaded from Excel.", "Istoric de fișiere cu etichete, convertor între formate, ghid cu exemple, asistent AI, teme de culoare.": "File history with tags, format converter, guide with examples, AI assistant, color themes."});
 
 // la fel, pentru elemente cu marcaje (<b>, <small> ...)
 window.I18N_EN_TIPARE_HTML = [
@@ -2484,7 +2517,7 @@ const FORMATE = {
   json: { nume: 'JSON, toate foile', ext: 'json', text: true, mime: 'application/json', culoare: '#8a4fd1' }
 };
 const ACTIUNI = {
-  'Încărcat': '#3d8bfd', 'Modificat': '#ff5c8a', 'Convertit': '#f5a524', 'Generat AI': '#9b6bff', 'Raport': '#14b8a6'
+  'Încărcat': '#3d8bfd', 'Modificat': '#ff5c8a', 'Convertit': '#f5a524', 'Generat AI': '#9b6bff', 'Creat': '#e94fd4', 'Raport': '#14b8a6'
 };
 const extDin = nume => { const m = /\.([a-z0-9]+)$/i.exec(nume || ''); const e = m ? m[1].toLowerCase() : 'xlsx'; return e === 'xlsm' ? 'xlsx' : e; };
 const marime = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1).replace('.', ',') + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
@@ -3352,6 +3385,237 @@ const Asistent = (() => {
 if (typeof module !== 'undefined') module.exports = { Asistent };
 
 </script>
+<script>/* formule.js */
+// Formule refolosite: din celulele unui model -> noduri cu eticheta -> fisier nou sau alt fisier deschis.
+// Nod: { id, eticheta, nume, valoare } sau { id, eticheta, nume, parti: ['ROUND(', { ref: id }, '*2)'] }
+const Formule = (() => {
+  const en = () => typeof I18n !== 'undefined' && I18n.limba() === 'en';
+  const L = (ro, e) => en() ? e : ro;
+  const norm = s => Asistent.norm(s);
+  // functiile la care o zona se poate scrie celula cu celula
+  const LISTA = /^(SUM|AVERAGE|MIN|MAX|COUNT|PRODUCT)$/, POZITIE = /^(INDIRECT|OFFSET|ROW|ROWS|COLUMN|COLUMNS|ADDRESS|CELL|INDEX|FORMULATEXT|SUBTOTAL)$/;
+  const MAX_ZONA = 60;
+  const JETON = /"(?:[^"]|"")*"|((?:'(?:[^']|'')+'|[\p{L}_][\p{L}\d_.]*)!)?(\$?[A-Z]{1,3}\$?\d+)(?::(\$?[A-Z]{1,3}\$?\d+))?(?![\p{L}\d_.(])|\$?[A-Z]{1,3}:\$?[A-Z]{1,3}(?![\p{L}\d_(])|[\p{L}_][\p{L}\d_.]*|\d+(?:\.\d+)?(?:E[+-]?\d+)?|[\s\S]/giu;
+
+  function graf(m) {
+    const loc = k => { const i = k.lastIndexOf('!'), x = k.slice(i + 1).match(/^([A-Z]+)(\d+)$/); let c = 0; for (const ch of x[1]) c = c * 26 + ch.charCodeAt(0) - 64; return { sheet: m.hf.getSheetId(k.slice(0, i)), row: +x[2] - 1, col: c - 1 }; };
+    const cheie = (s, r, c) => `${m.hf.getSheetName(s)}!${Asistent.litera(c)}${r + 1}`;
+    const nume = new Map((m.nume || []).map(n => [n.nume.toLowerCase(), n])), numeLa = new Map((m.nume || []).filter(n => n.cheie).map(n => [n.cheie, n.nume]));
+    const val = k => m.hf.getCellValue(loc(k)), eF = k => m.hf.doesCellHaveFormula(loc(k));
+    // eticheta: textul din stanga; daca se repeta, si antetul coloanei; daca tot se repeta, si celula
+    const baza = new Map(), nr = {};
+    const text = (s, r, c) => { const v = m.hf.getCellValue({ sheet: s, row: r, col: c }); return typeof v === 'string' && v.trim() ? v.trim() : ''; };
+    for (const f of m.foi) {
+      const s = m.hf.getSheetId(f);
+      m.hf.getSheetValues(s).forEach((rand, r) => {
+        let st = '';
+        rand.forEach((v, c) => {
+          const form = m.hf.doesCellHaveFormula({ sheet: s, row: r, col: c });
+          if (!form && typeof v === 'string') { if (v.trim() && !numeLa.has(cheie(s, r, c))) { st = v.trim(); return; } }
+          if (v == null && !form) return;
+          let sus = ''; for (let q = r - 1; q >= 0 && !sus; q--) sus = text(s, q, c);
+          baza.set(cheie(s, r, c), { st, sus });
+        });
+      });
+    }
+    const et = new Map(), numara = () => { for (const k in nr) delete nr[k]; for (const e of et.values()) nr[norm(e)] = (nr[norm(e)] || 0) + 1; };
+    for (const [k, b] of baza) et.set(k, b.st || b.sus || k);
+    numara(); for (const [k, b] of baza) if (nr[norm(et.get(k))] > 1 && b.st && b.sus) et.set(k, `${b.st} · ${b.sus}`);
+    numara(); for (const k of baza.keys()) if (nr[norm(et.get(k))] > 1) et.set(k, `${et.get(k)} (${k.slice(k.lastIndexOf('!') + 1)})`);
+    numara(); for (const k of baza.keys()) if (nr[norm(et.get(k))] > 1) et.set(k, `${et.get(k)} (${k})`);
+
+    function parti(k) {
+      const foaie = k.slice(0, k.lastIndexOf('!')), T = [...m.hf.getCellFormula(loc(k)).slice(1).matchAll(JETON)], P = [], functii = [];
+      const nu = (ro, e) => { throw new Error(L(ro, e)); };
+      T.forEach((t, i) => {
+        const x = t[0], dupa = T[i + 1]?.[0], inainte = T.slice(0, i).reverse().find(q => q[0].trim())?.[0], urm = T.slice(i + 1).find(q => q[0].trim())?.[0];
+        if (x === '(') { functii.push(/^[\p{L}_][\p{L}\d_.]*$/u.test(inainte || '') ? inainte.toUpperCase() : ''); P.push(x); return; }
+        if (x === ')') { functii.pop(); P.push(x); return; }
+        if (t[2]) {
+          const f = t[1] ? t[1].slice(0, -1).replace(/^'|'$/g, '').replace(/''/g, "'") : foaie, a = t[2].replace(/\$/g, '').toUpperCase();
+          if (m.hf.getSheetId(f) === undefined) nu(`folosește foaia ${f}, care nu există`, `uses the sheet ${f}, which does not exist`);
+          if (!t[3]) { P.push({ ref: `${f}!${a}` }); return; }
+          const A = loc(`${f}!${a}`), B = loc(`${f}!${t[3].replace(/\$/g, '').toUpperCase()}`), n = (B.row - A.row + 1) * (B.col - A.col + 1);
+          if (!LISTA.test(functii.at(-1) || '') || !/^[(,]$/.test(inainte || '') || !/^[),]$/.test(urm || '')) nu(`caută în zona ${x}`, `looks up the range ${x}`);
+          if (n > MAX_ZONA) nu(`zona ${x} are ${n} celule; pentru tabele folosește Rapoarte`, `the range ${x} has ${n} cells; use Reports for tables`);
+          let pus = 0;
+          for (let r = A.row; r <= B.row; r++) for (let c = A.col; c <= B.col; c++) {
+            const q = cheie(A.sheet, r, c); if (!eF(q) && typeof val(q) !== 'number') continue;   // golurile si textele nu intra nici in SUM
+            if (pus++) P.push(','); P.push({ ref: q });
+          }
+          if (!pus) nu(`zona ${x} e goală`, `the range ${x} is empty`);
+          return;
+        }
+        if (/^\$?[A-Z]{1,3}:\$?[A-Z]{1,3}$/i.test(x)) nu(`folosește coloana întreagă ${x}`, `uses the whole column ${x}`);
+        if (/^[\p{L}_]/u.test(x)) {
+          if (dupa === '(') { if (POZITIE.test(x.toUpperCase())) nu(`${x.toUpperCase()} depinde de poziția în foaie`, `${x.toUpperCase()} depends on the position in the sheet`); }
+          else if (nume.has(x.toLowerCase())) { const n = nume.get(x.toLowerCase()); if (!n.cheie) nu(`numele ${n.nume} cuprinde mai multe celule`, `the name ${n.nume} covers several cells`); P.push({ ref: n.cheie }); return; }
+          else if (!/^(TRUE|FALSE)$/i.test(x)) nu(`nu recunosc „${x}”`, `“${x}” is not recognised`);
+        }
+        P.push(x);
+      });
+      return P;
+    }
+    const nod = k => {
+      const n = { id: k, eticheta: et.get(k) || k, nume: numeLa.get(k) || '' }, v = val(k);
+      if (!eF(k)) return { ...n, valoare: v ?? null };
+      if (v && typeof v === 'object') throw new Error(L(`${k} are eroarea ${v.value}`, `${k} has the error ${v.value}`));
+      return { ...n, parti: parti(k) };
+    };
+    return { nod, et, numeLa, eF };
+  }
+
+  // formulele cerute + tot de ce depind; ce nu se poate muta ajunge in erori
+  function aduna(m, chei) {
+    const g = graf(m), noduri = new Map(), erori = [];
+    function ia(k, drum, loc) {
+      if (noduri.has(k) || loc.has(k)) return;
+      if (drum.includes(k)) throw new Error(L('se referă la ea însăși', 'refers to itself'));
+      const n = g.nod(k);
+      for (const p of n.parti || []) if (p.ref) ia(p.ref, [...drum, k], loc);
+      loc.set(k, n);
+    }
+    for (const k of chei) {
+      const loc = new Map();
+      try { ia(k, [], loc); for (const [a, b] of loc) noduri.set(a, b); }
+      catch (e) { erori.push({ cheie: k, eticheta: g.et.get(k) || k, mesaj: e.message }); }
+    }
+    return { noduri: [...noduri.values()], erori };
+  }
+
+  const formula = (parti, adr) => '=' + parti.map(p => p.ref ? adr(p.ref) : p).join('');
+  // noduri -> model nou in forma folosita de deschideModel: intrarile sus, formulele sub ele
+  function fisierNou(noduri, titlu, optiuni = {}) {
+    const ord = [...noduri.filter(n => !n.parti), ...noduri.filter(n => n.parti)], rand = new Map(ord.map((n, i) => [n.id, i + 1]));
+    const foaie = L('Calcul', 'Calculation'), celule = [], vazute = new Set(), nume = [];
+    for (const n of ord) {
+      const r = rand.get(n.id);
+      celule.push(['A' + r, n.eticheta]);
+      if (n.parti) celule.push(['B' + r, formula(n.parti, id => 'B' + rand.get(id))]);
+      else if (!optiuni.gol && n.valoare !== null) celule.push(['B' + r, n.valoare]);
+      if (n.nume && !vazute.has(n.nume.toLowerCase())) { vazute.add(n.nume.toLowerCase()); nume.push({ nume: n.nume, ref: `${foaie}!$B$${r}` }); }
+    }
+    return { titlu, foi: [{ nume: foaie, celule }], nume };
+  }
+
+  // ce se scrie in fisierul tinta: lista pentru scrieCelule, intr-o foaie separata
+  function pentruFisier(sursa, chei, tinta) {
+    const { noduri, erori } = aduna(sursa, chei), g = graf(tinta), index = new Map();
+    const pune = (e, k) => { const x = norm(e); if (!index.has(x)) index.set(x, new Set()); index.get(x).add(k); };
+    for (const [k, e] of g.et) { pune(e, k); pune(e.replace(/ (?:· .*|\([^)]*\))$/, ''), k); }
+    for (const [k, n] of g.numeLa) pune(n, k);
+    const legate = new Map(), neclare = new Set(), existente = [];
+    for (const n of noduri) for (const e of [n.nume, n.eticheta].filter(Boolean)) {
+      const x = index.get(norm(e)); if (!x) continue;
+      if (x.size === 1) { legate.set(n.id, [...x][0]); neclare.delete(n.id); break; }
+      neclare.add(n.id);
+    }
+    const dupaId = new Map(noduri.map(n => [n.id, n])), deScris = new Map(), foaie = L('Formule', 'Formulas');
+    function cere(id) {
+      if (legate.has(id) || deScris.has(id)) return;
+      const n = dupaId.get(id);
+      if (neclare.has(id)) throw new Error(L(`„${n.eticheta}” apare de mai multe ori în fișierul ales`, `“${n.eticheta}” appears more than once in the chosen file`));
+      for (const p of n.parti || []) if (p.ref) cere(p.ref);
+      deScris.set(id, n);
+    }
+    for (const k of chei) {
+      if (!dupaId.has(k)) continue;
+      if (legate.has(k)) { existente.push({ eticheta: dupaId.get(k).eticheta, cheie: legate.get(k) }); continue; }
+      const inainte = new Map(deScris);
+      try { cere(k); } catch (e) { deScris.clear(); for (const [a, b] of inainte) deScris.set(a, b); erori.push({ cheie: k, eticheta: dupaId.get(k).eticheta, mesaj: e.message }); }
+    }
+    const start = tinta.foi.includes(foaie) ? tinta.hf.getSheetValues(tinta.hf.getSheetId(foaie)).length : 0;
+    const ord = [...deScris.values()].filter(n => !n.parti).concat([...deScris.values()].filter(n => n.parti)), rand = new Map(ord.map((n, i) => [n.id, start + i + 1]));
+    const adr = id => { if (rand.has(id)) return 'B' + rand.get(id); const k = legate.get(id), i = k.lastIndexOf('!'); return k.slice(0, i) === foaie ? k.slice(i + 1) : `'${k.slice(0, i).replace(/'/g, "''")}'!${k.slice(i + 1)}`; };
+    const lista = ord.flatMap(n => [{ foaie, cel: 'A' + rand.get(n.id), val: n.eticheta }, n.parti ? { foaie, cel: 'B' + rand.get(n.id), text: formula(n.parti, adr) } : { foaie, cel: 'B' + rand.get(n.id), val: n.valoare }]);
+    return { lista, foaie, adaugate: ord.filter(n => n.parti).length, intrari: ord.filter(n => !n.parti).map(n => n.eticheta), legate: [...new Set([...deScris.values()].flatMap(n => n.parti || []).filter(p => p.ref && legate.has(p.ref)).map(p => dupaId.get(p.ref).eticheta))], existente, erori };
+  }
+
+  // formula scrisa cu etichete, pentru lista exportata si pentru AI
+  function lista(m) {
+    const g = graf(m);
+    return m.formuleCurente().map(f => {
+      let cu = '', motiv = '';
+      try { cu = formula(g.nod(f.cheie).parti, id => `[${g.et.get(id) || id}]`); } catch (e) { motiv = e.message; }
+      return { cheie: f.cheie, eticheta: g.et.get(f.cheie) || f.cheie, nume: f.nume, formula: f.formula, cuEtichete: cu, motiv, valoare: f.valoare, eroare: f.eroare };
+    });
+  }
+
+  // „Pret = 25” / „Total = Ore * Pret” pe linii -> noduri; null daca textul nu e scris asa
+  function dinText(text, sursa) {
+    const linii = String(text).split(/\n+/).map(s => s.trim()).filter(Boolean).map(l => l.match(/^([\p{L}_][^=<>]{0,59}?)\s*=\s*(.+)$/u));
+    if (!linii.length || linii.some(x => !x)) return null;
+    const harta = new Map(), erori = [], note = [], noduri = [], g = sursa && graf(sursa), dinSursa = new Set();
+    if (g) for (const [k, e] of g.et) harta.set(norm(e), { eticheta: e, id: k });
+    if (g) for (const [k, n] of g.numeLa) harta.set(norm(n), { eticheta: n, id: k });
+    linii.forEach((x, i) => {
+      const k = norm(x[1]);
+      if (harta.get(k)?.linie) erori.push(L(`„${x[1]}” e scris de două ori`, `“${x[1]}” is written twice`));
+      harta.set(k, { eticheta: x[1].trim(), id: 'linia' + i, linie: true });
+    });
+    linii.forEach((x, i) => {
+      const n = { id: 'linia' + i, eticheta: x[1].trim(), nume: '' }, t = Numere.tastat(x[2], en());
+      if (t.v !== null) { if (t.mii) note.push(L(`Am citit „${x[2]}” ca ${t.v}.`, `Read “${x[2]}” as ${t.v}.`)); noduri.push({ ...n, valoare: t.v }); return; }
+      let f = x[2].replace(/^=/, '');
+      for (const e of [...harta.values()].map(h => h.eticheta).sort((a, b) => b.length - a.length))
+        f = f.split(/("(?:[^"]|"")*"|\[[^\]]*\])/).map((b, j) => j % 2 ? b : b.replace(new RegExp(`(?<![\\p{L}\\d_])${e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\d_(])`, 'giu'), `[${e}]`)).join('');
+      f = f.split(/("(?:[^"]|"")*"|\[[^\]]*\])/).map((b, j) => j % 2 ? b : b.replace(/(^|\s)(?:ori|x|times)(?=\s)/gi, '$1*').replace(/(^|\s)plus(?=\s)/gi, '$1+').replace(/(^|\s)minus(?=\s)/gi, '$1-').replace(/împărțit la|impartit la|divided by/gi, '/')).join('');
+      if (!en()) { let d = 0; f = [...f].map((ch, j, a) => { if (ch === '(') d++; if (ch === ')') d--; return ch === ',' && !d && /\d/.test(a[j - 1] || '') && /\d/.test(a[j + 1] || '') ? '.' : ch; }).join(''); }
+      f = Asistent.curata(f).formula.replace(/(\d+(?:\.\d+)?)\s*%/g, (m, q) => String(+(q / 100).toPrecision(12)));
+      const parti = f.split(/("(?:[^"]|"")*"|\[[^\]]*\])/).filter(Boolean).map(b => {
+        if (b[0] === '"') return b;
+        if (b[0] === '[') { const h = harta.get(norm(b.slice(1, -1))); if (!h) { erori.push(L(`„${n.eticheta}”: nu știu ce e „${b.slice(1, -1)}”`, `“${n.eticheta}”: “${b.slice(1, -1)}” is unknown`)); return b; } if (!h.linie) dinSursa.add(h.id); return { ref: h.id }; }
+        for (const w of b.matchAll(/[\p{L}_][\p{L}\d_.]*(?:\s+[\p{L}_][\p{L}\d_.]*)*(?!\s*\()/gu)) {
+          if (/^\s*\(/.test(b.slice(w.index + w[0].length)) || /[\p{L}\d_]/u.test(b[w.index + w[0].length] || '') || /^(TRUE|FALSE)$/i.test(w[0])) continue;
+          erori.push(L(`„${n.eticheta}”: nu știu ce e „${w[0]}”. Adaugă o linie „${w[0]} = …”`, `“${n.eticheta}”: “${w[0]}” is unknown. Add a line “${w[0]} = …”`));
+        }
+        return b;
+      });
+      noduri.push({ ...n, parti });
+    });
+    if (dinSursa.size) { const a = aduna(sursa, [...dinSursa]); noduri.unshift(...a.noduri); erori.push(...a.erori.map(e => `${e.eticheta}: ${e.mesaj}`)); }
+    return { noduri, erori: [...new Set(erori)], note };
+  }
+
+  return { aduna, fisierNou, pentruFisier, lista, dinText };
+})();
+if (typeof window !== 'undefined') window.Formule = Formule;
+if (typeof module !== 'undefined') module.exports = { Formule };
+
+</script>
+<script>/* formule-ui.js */
+// Formule refolosite in Asistent AI: comun pentru site (ai.js) si pentru varianta din Claude (claude/ai-claude.js).
+const FormuleUI = (() => {
+  const $ = id => document.getElementById(id);
+  const L = (ro, en) => typeof I18n !== 'undefined' && I18n.limba() === 'en' ? en : ro;
+  const titluLiber = t => { const d = window.ExcelCalc.deschise().map(x => x.nume); let n = t, i = 2; while (d.includes(n + '.xlsx')) n = `${t}-${i++}`; return n; };
+  const sursa = () => $('cuFormule').checked ? window.ExcelCalc.model() : null;
+  // formule scrise pe linii -> fisier nou, fara AI; { gata } daca s-a deschis, { erori } daca lipseste ceva, null daca e o descriere
+  function dinLinii(cerere) {
+    const x = Formule.dinText(cerere, sursa());
+    if (!x || x.erori.length) return x && { erori: x.erori.slice(0, 4).join('. ') + '.' };
+    window.AI.deschide({ ...Formule.fisierNou(x.noduri, titluLiber(L('formule-noi', 'new-formulas'))), nota: x.note.join(' ') }, 'Creat');
+    return { gata: [L('Gata: fișier nou, deschis la Calcul.', 'Done: a new file, open under Calculate.'), ...x.note].join(' ') };
+  }
+  // ce primeste AI-ul cand porneste de la fisierul deschis: etichete si formule, fara valorile din celule
+  const pentruAI = cerere => !sursa() ? cerere : cerere + '\n\nPornește de la formulele de mai jos, din fișierul deschis. Între paranteze drepte sunt etichete de celule; în modelul nou folosește adrese de celule. Păstrează logica lor și schimbă doar ce cere utilizatorul.\n'
+    + Formule.lista(sursa()).slice(0, 200).map(x => `${x.eticheta}: ${x.cuEtichete || x.formula}`).join('\n');
+  const faraAI = () => L('Pentru o descriere în cuvinte e nevoie de un AI (Setări AI). Fără AI, scrie câte o linie pentru fiecare calcul: „Rest = Total - Avans”.', 'A description in words needs an AI (AI settings). Without AI, write one line per calculation: “Balance = Total - Advance”.');
+
+  $('exLinii').addEventListener('click', () => {
+    $('cerere').value = L('Ore = 40\nTarif = 25\nSubtotal = Ore * Tarif\nReducere = Subtotal * 10%\nTotal = Subtotal - Reducere', 'Hours = 40\nRate = 25\nSubtotal = Hours * Rate\nDiscount = Subtotal * 10%\nTotal = Subtotal - Discount');
+    $('cerere').focus();
+  });
+  function arataSursa() {
+    const m = window.ExcelCalc?.model(), are = !!m && m.formule.length > 0;
+    $('blocFormule').hidden = !are; if (!are) $('cuFormule').checked = false;
+    $('numeFormule').textContent = are ? window.ExcelCalc.numeFisier() : '';
+  }
+  new MutationObserver(arataSursa).observe($('numeFisier'), { childList: true, characterData: true, subtree: true });
+  return { sursa, dinLinii, pentruAI, faraAI };
+})();
+
+</script>
 <script>/* sabloane.js */
 // Generator de modele fara AI: modele contabile gata facute, adaptate din cererea scrisa in cuvinte
 // (numar de linii, conturi, luni, cote). Merge oriunde, instant, fara internet si fara cheie.
@@ -3896,15 +4160,21 @@ function deschideModel(j, actiune) {
   window.ExcelCalc.incarca(wb, nume);
   try { window.Istoric?.adauga({ nume, actiune, bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
   location.hash = 'calcul';
-  $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
+  $('notaModel').textContent = actiune === 'Creat' ? '' : (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
 }
 const listaSabloane = () => typeof Sabloane === 'undefined' ? '' : Sabloane.lista().map(x => x.titlu).join(', ');
 
 async function genereazaModel(cerere, doarSablon) {
   $('genereaza').disabled = true; $('notaModel').textContent = '';
-  const f = furnizor(), s = typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
+  // cu formulele fisierului deschis, un model gata facut nu mai raspunde cererii
+  const sursa = !doarSablon && FormuleUI.sursa();
+  const f = furnizor(), s = !sursa && typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
   try {
+    const x = doarSablon ? null : FormuleUI.dinLinii(cerere);
+    if (x?.gata) { $('stareGen').textContent = x.gata; return; }
     const ai = doarSablon ? null : await rezolva();
+    if (!ai && (x || sursa)) { $('stareGen').textContent = x ? x.erori : FormuleUI.faraAI(); return; }
+    if (sursa) cerere = FormuleUI.pentruAI(cerere);
     // fara AI, sau in modul automat cand exista un model gata facut: modelul gata facut (instant, fara greseli de AI)
     if (s && (doarSablon || !ai || f === 'auto' || f === 'sabloane')) {
       deschideModel(s, 'Încărcat');
@@ -3949,7 +4219,7 @@ $('intreaba').addEventListener('click', async () => {
   finally { $('intreaba').disabled = false; }
 });
 
-window.AI = { disponibil: () => { const f = furnizor(); if (CU_CHEIE(f)) return !!$('cheie').value.trim() && !!$('modelAI').value; if (f === 'chrome') return stare.chrome !== 'unavailable'; if (f === 'local') return stare.webgpu; if (f === 'sabloane') return false; return stare.chrome === 'available' || stare.local; }, motiv, intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
+window.AI = { deschide: deschideModel, disponibil: () => { const f = furnizor(); if (CU_CHEIE(f)) return !!$('cheie').value.trim() && !!$('modelAI').value; if (f === 'chrome') return stare.chrome !== 'unavailable'; if (f === 'local') return stare.webgpu; if (f === 'sabloane') return false; return stare.chrome === 'available' || stare.local; }, motiv, intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
 function deseneazaSugestii() {
   $('sugestii').innerHTML = typeof Sabloane === 'undefined' ? SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('')
     : Sabloane.lista().map(x => `<button data-s="${x.id}" title="${x.exemplu.replace(/"/g, '&quot;')}">${x.titlu}</button>`).join('');
@@ -5197,8 +5467,9 @@ function deseneazaFormule() {
   const filtrate = cur.filter(f => !q || [f.cheie, f.nume, f.eticheta, f.formula].join(' ').toLowerCase().includes(q));
   const nErori = cur.filter(f => f.eroare).length;
   $('nrFormule').textContent = `${cur.length} ${cur.length === 1 ? 'formulă' : 'formule'}`;
-  $('tFormule').innerHTML = filtrate.map(f => `<tr class="${f.eroare ? 'err' : ''}"><td>${esc(f.cheie)}</td><td>${esc(f.nume || f.eticheta)}</td><td><code>${esc(f.formula)}</code></td>
+  $('tFormule').innerHTML = filtrate.map(f => `<tr class="${f.eroare ? 'err' : ''}"><td><input type="checkbox" data-al="${esc(f.cheie)}" aria-label="${esc(f.cheie)}"${alese().has(f.cheie) ? ' checked' : ''}></td><td>${esc(f.cheie)}</td><td>${esc(f.nume || f.eticheta)}</td><td><code>${esc(f.formula)}</code></td>
     <td class="num">${f.eroare ? esc(f.valoare + ' ' + f.eroare) : esc(fmt(f.valoare))}</td><td class="dep">${esc(f.depinde.join(', '))}</td><td><button class="mic" data-ed="${esc(f.cheie)}">Editează</button></td></tr>`).join('');
+  deseneazaRefolosire();
   const fs = $('fxFoaie'), sel = fs.value;
   fs.innerHTML = model.foi.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
   $('alerte').innerHTML = nErori ? `<div class="alerta"><b>${nErori} ${nErori === 1 ? 'formulă nu poate' : 'formule nu pot'} fi calculate.</b> Le găsești marcate la <a href="#formule">lista de formule</a>, mai jos.</div>` : '';
@@ -5261,14 +5532,63 @@ $('tFormule').addEventListener('click', e => {
   $('fxFoaie').value = k.slice(0, i); $('fxCelula').value = k.slice(i + 1); $('fxFormula').value = f ? f.formula : '';
   $('fx').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('fxFormula').focus();
 });
+// ---- formulele alese, refolosite in alt fisier
+const alese = () => deschise[activ].alese ||= new Set();
+const xlsxMime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const cheiAlese = () => { const toate = model.formule.map(f => f.cheie), a = toate.filter(k => alese().has(k)); return a.length ? a : toate; };
+function deseneazaRefolosire() {
+  const altele = deschise.map((d, i) => [d.nume, i]).filter(([, i]) => i !== activ), sel = $('refTinta').value;
+  $('refIn').hidden = !altele.length; $('refUnul').hidden = !!altele.length;
+  $('refTinta').innerHTML = altele.map(([n, i]) => `<option value="${i}"${String(i) === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+}
+// ce nu s-a putut muta, cu motivul
+const nemutate = er => !er.length ? '' : (inEn() ? ` Not copied: ` : ` Nu am copiat: `) + er.slice(0, 5).map(e => `${e.eticheta} (${e.mesaj})`).join('; ') + (er.length > 5 ? (inEn() ? ` and ${er.length - 5} more.` : ` și încă ${er.length - 5}.`) : '.');
+const nrFormule = n => inEn() ? `${n} formula${n === 1 ? '' : 's'}` : n === 1 ? 'o formulă' : `${n} ${n % 100 > 0 && n % 100 < 20 ? '' : 'de '}formule`;
+const numeLiber = n => { const are = x => deschise.some(d => d.nume === x + '.xlsx'); let x = n, i = 2; while (are(x)) x = `${n}-${i++}`; return x; };
+const faraExt = n => n.replace(/\.(xlsx|xlsm|xls|ods|csv)$/i, '');
+$('tFormule').addEventListener('change', e => { const k = e.target.dataset?.al; if (k) e.target.checked ? alese().add(k) : alese().delete(k); });
+$('refNou').addEventListener('click', () => {
+  const { noduri, erori } = Formule.aduna(model, cheiAlese()), n = noduri.filter(x => x.parti).length;
+  if (!n) { $('refStare').textContent = (inEn() ? 'No formula could be copied.' : 'Nicio formulă nu a putut fi copiată.') + nemutate(erori); return; }
+  $('refStare').textContent = '';
+  // ai.js curata numele la fel; aici se cauta unul liber, ca un fisier deschis sa nu fie inlocuit
+  const titlu = numeLiber((faraExt(numeFis) + (inEn() ? '-formulas' : '-formule')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-'));
+  window.AI.deschide(Formule.fisierNou(noduri, titlu, { gol: $('refGol').checked }), 'Creat');
+  scrollTo(0, 0);
+  $('msg').textContent = (inEn() ? `New file with ${nrFormule(n)}. Download it to keep it.` : `Fișier nou cu ${nrFormule(n)}. Descarcă-l ca să îl păstrezi.`) + nemutate(erori);
+});
+$('refAdauga').addEventListener('click', () => {
+  const i = Number($('refTinta').value), t = deschise[i]; if (!t) return;
+  const p = Formule.pentruFisier(model, cheiAlese(), t.model);
+  const ex = p.existente.length ? (inEn() ? ` Already there, left unchanged: ` : ` Existau deja și au rămas neschimbate: `) + p.existente.slice(0, 5).map(x => `${x.eticheta} (${x.cheie})`).join(', ') + (p.existente.length > 5 ? '…' : '.') : '';
+  if (!p.adaugate) { $('refStare').textContent = (inEn() ? 'Nothing was added.' : 'Nu am adăugat nimic.') + ex + nemutate(p.erori); return; }
+  $('refStare').textContent = '';
+  activeaza(i); scrieCelule(p.lista); scrollTo(0, 0);
+  $('msg').textContent = (inEn() ? `Added ${nrFormule(p.adaugate)} to ${t.nume}, on the ${p.foaie} sheet.` : `Am adăugat ${nrFormule(p.adaugate)} în ${t.nume}, în foaia ${p.foaie}.`)
+    + (p.legate.length ? (inEn() ? ` Linked to its cells: ` : ` Folosesc celulele lui: `) + p.legate.join(', ') + '.' : '')
+    + (p.intrari.length ? (inEn() ? ` Inputs copied with their values, check them: ` : ` Intrări copiate cu valorile lor, de verificat: `) + p.intrari.join(', ') + '.' : '') + ex + nemutate(p.erori);
+});
+$('refLista').addEventListener('click', async () => {
+  const chei = new Set(cheiAlese()), en = inEn();
+  const r = [en ? ['Cell', 'Label', 'Name', 'Formula', 'Formula with labels', 'Value', 'Note'] : ['Celula', 'Eticheta', 'Nume', 'Formula', 'Formula cu etichete', 'Valoare', 'Observație'],
+    ...Formule.lista(model).filter(f => chei.has(f.cheie)).map(f => [f.cheie, f.eticheta, f.nume, f.formula, f.cuEtichete, f.valoare ?? '', f.motiv ? (en ? 'Cannot be copied: ' : 'Nu se poate muta: ') + f.motiv : ''])];
+  const ws = XLSX.utils.aoa_to_sheet(r), wb = XLSX.utils.book_new(); ws['!cols'] = [16, 28, 16, 40, 48, 14, 40].map(wch => ({ wch }));
+  XLSX.utils.book_append_sheet(wb, ws, en ? 'Formulas' : 'Formule');
+  const nume = faraExt(numeFis) + (en ? '-formula-list.xlsx' : '-lista-formule.xlsx'), bytes = new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }));
+  try { await descarcaFisier(nume, bytes, xlsxMime); } catch (e) { $('refStare').textContent = e.message; return; }
+  window.Istoric?.adauga({ nume, actiune: 'Creat', bytes });
+  $('refStare').textContent = en ? 'The list was downloaded and added to the history.' : 'Lista a fost descărcată și pusă în istoric.';
+});
 function scrieCelule(lista) {
-  // lista: [{ foaie, cel, text }] -> scrie in workbook si recalculeaza, pastrand intrarile modificate
+  // lista: [{ foaie, cel, text }] -> scrie in workbook si recalculeaza, pastrand intrarile modificate; val = valoare gata citita, in foaie noua daca lipseste
   const wb = XLSX.read(model.exporta(), { type: 'array', cellFormula: true, sheetStubs: true });
-  for (const { foaie, cel, text } of lista) {
+  for (const { foaie, cel, text, val } of lista) {
+    if (!wb.Sheets[foaie] && val !== undefined) XLSX.utils.book_append_sheet(wb, {}, foaie);
     const ws = wb.Sheets[foaie];
     if (!ws) throw new Error(`Foaia ${foaie} nu există.`);
     const txt = String(text ?? '').trim();
-    if (!txt) delete ws[cel];
+    if (val !== undefined) { if (val === null) delete ws[cel]; else ws[cel] = typeof val === 'number' ? { t: 'n', v: val } : typeof val === 'boolean' ? { t: 'b', v: val } : { t: 's', v: String(val) }; }
+    else if (!txt) delete ws[cel];
     else if (txt[0] === '=') ws[cel] = { t: 'n', v: 0, f: txt.slice(1) };
     else { const n = Numere.tastat(txt, inEn()).v; ws[cel] = n !== null ? { t: 'n', v: n } : { t: 's', v: txt }; }
     const r = XLSX.utils.decode_range(ws['!ref'] || 'A1'), a = XLSX.utils.decode_cell(cel);

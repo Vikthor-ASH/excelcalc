@@ -155,6 +155,53 @@ def s_formula(r, b):
     ctx.close()
 
 
+@scenariu('Formule refolosite', 'Formulele facturii exemplu ajung într-un fișier nou și într-un alt fișier deschis, iar un fișier nou se scrie pe linii, fără AI.')
+def s_refolosite(r, b):
+    ctx, pg = pagina(b, viewport={'width': 1200, 'height': 900})
+    d = tempfile.mkdtemp(); f = os.path.join(d, 'oferta.xlsx'); wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Oferta'
+    for i, x in enumerate([('Subtotal', 1000), ('Avans', 50), ('Dublu', '=B1*2')], 1): ws.cell(i, 1, x[0]); ws.cell(i, 2, x[1])
+    wb.save(f)
+    val = lambda: {x['nume'] or x['eticheta']: x['valoare'] for x in pg.evaluate('ExcelCalc.model().formuleCurente()')}
+    pg.click('#exemplu'); pg.wait_for_timeout(500); vechi = val()
+    pg.evaluate("document.getElementById('detFormule').open = true")
+    verifica(r, 'Cu un singur fișier deschis, spune cum adaugi altul', pg.is_visible('#refUnul') and not pg.is_visible('#refIn'))
+    with pg.expect_download() as x: pg.click('#refLista')
+    p = os.path.join(d, 'lista.xlsx'); x.value.save_as(p); L = [[c.value for c in q] for q in openpyxl.load_workbook(p).active.iter_rows()]
+    verifica(r, f'Lista exportată are {len(L) - 1} formule, scrise și cu etichete', len(L) - 1 == len(vechi) and any('[' in str(q[4]) for q in L[1:]))
+    r['capturi'].append(('Refolosirea formulelor', jpg(pg, '#refFormule')))
+    pg.click('#refNou'); pg.wait_for_timeout(700); nou = val()
+    verifica(r, f'Fișierul nou are aceleași rezultate (total {nou.get("TotalPlata")})', nou.get('TotalPlata') == vechi['TotalPlata'] == 5203 and sorted(map(str, nou.values())) == sorted(map(str, vechi.values())) and pg.evaluate('ExcelCalc.numeFisier()') == 'factura-exemplu-formule.xlsx')
+    with pg.expect_download() as x: pg.click('#descarca')
+    p = os.path.join(d, 'nou.xlsx'); x.value.save_as(p); q = openpyxl.load_workbook(p).active
+    verifica(r, 'Fișierul nou descărcat conține formule, nu doar cifre', sum(str(c.value).startswith('=') for z in q.iter_rows() for c in z) == len(vechi))
+    incarca(pg, [f]); pg.evaluate('ExcelCalc.activeaza(0)'); pg.wait_for_timeout(200); pg.evaluate("document.getElementById('detFormule').open = true")
+    pg.locator('#tFormule tr', has_text='TVA').locator('input[data-al]').first.check(); pg.fill('#cauta', 'zzz'); pg.fill('#cauta', '')
+    verifica(r, 'Bifa rămâne după căutare', pg.locator('#tFormule input:checked').count() == 1)
+    pg.select_option('#refTinta', label='oferta.xlsx'); pg.click('#refAdauga'); pg.wait_for_timeout(600)
+    msg = pg.inner_text('#msg'); of = val()
+    verifica(r, f'În oferta.xlsx, TVA se leagă de subtotalul ei: {of.get("TVA")} (așteptat 210)', pg.evaluate('ExcelCalc.numeFisier()') == 'oferta.xlsx' and 210 in of.values() and of.get('Dublu') == 2000)
+    verifica(r, f'Spune ce intrare a copiat: „{msg}”', 'Subtotal' in msg and 'de verificat' in msg)
+    pg.evaluate("location.hash = 'ai'"); pg.wait_for_timeout(300)
+    pg.select_option('#furnizor', 'sabloane'); pg.fill('#cerere', 'Ore = 40\nTotal = Ore * Tarif'); pg.click('#genereaza'); pg.wait_for_timeout(500)
+    verifica(r, 'Un nume necunoscut e anunțat', 'Tarif' in pg.inner_text('#stareGen') and pg.is_visible('#v-ai'))
+    r['capturi'].append(('Asistent AI', jpg(pg, '#v-ai .card')))
+    pg.click('#exLinii'); pg.click('#genereaza'); pg.wait_for_timeout(600)
+    verifica(r, f'Fișier nou din linii: total {val().get("Total")} (așteptat 900)', pg.is_visible('#v-calcul') and val().get('Total') == 900)
+    pg.evaluate("location.hash = 'ai'"); pg.wait_for_timeout(300); pg.check('#cuFormule'); pg.fill('#cerere', 'Rest = Total - 100'); pg.click('#genereaza'); pg.wait_for_timeout(600)
+    verifica(r, f'Pornind de la fișierul deschis: rest {val().get("Rest")} (așteptat 800)', val().get('Rest') == 800)
+    # ce primeste AI-ul: etichete si formule, fara valorile din celule
+    pg.evaluate("ExcelCalc.activeaza(0); location.hash = 'ai'"); pg.wait_for_timeout(300)
+    trimis = []
+    def raspuns(route):
+        trimis.append(route.request.post_data or ''); route.fulfill(status=200, headers={'access-control-allow-origin': '*'}, content_type='application/json', body=json.dumps({'content': [{'type': 'text', 'text': json.dumps({'titlu': 'x', 'foi': [{'nume': 'A', 'celule': [['A1', 'a'], ['B1', 2], ['A2', 'b'], ['B2', '=B1*3']]}]})}]}))
+    pg.route('https://api.anthropic.com/v1/messages', raspuns)
+    pg.select_option('#furnizor', 'anthropic'); pg.fill('#cheie', 'test'); pg.check('#cuFormule'); pg.fill('#cerere', 'Adaugă o reducere'); pg.click('#genereaza'); pg.wait_for_timeout(900)
+    m = json.loads(trimis[0])['messages'][0]['content'] if trimis else ''
+    verifica(r, 'AI-ul primește formulele cu etichete, fără valorile din celule', '[Subtotal' in m and 'Adaugă o reducere' in m and not any(v in m for v in ('5203', '4300', '1200')))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+
+
 def s_multe(n_fis, fisiere, b):
     @scenariu(f'{n_fis} fișiere × 1.000 de rânduri, cu logica de calcul încărcată din Excel',
               f'Se încarcă {n_fis} fișiere deodată, apoi regulile din reguli-exemplu.xlsx (lună, tip, TVA, total cu TVA, pondere din total, filtru, grupare pe lună și tip). Sumele din raport se compară cu un calcul făcut separat, direct din fișierele Excel.')
@@ -438,6 +485,7 @@ def main():
         b = p.chromium.launch(executable_path=CHROME)
         s_calcul(b)
         s_formula(b)
+        s_refolosite(b)
         s_multe(30, fis[:30], b)
         if not mic:
             s_multe(100, fis[:100], b)

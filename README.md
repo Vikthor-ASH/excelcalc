@@ -17,9 +17,11 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.9.4**, actualizată la 22.12.2026, 13:15.
+**Versiunea curentă: 1.10.0**, actualizată la 22.12.2026, 13:30.
 
-- Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.
+- La Calcul poți lua formulele alese într-un fișier nou sau în alt fișier deschis, cu tot de ce depind.
+- Lista formulelor se exportă ca Excel, cu fiecare formulă scrisă și cu etichete.
+- La Asistent AI poți face un fișier nou scriind formule pe linii, fără AI, sau pornind de la formulele fișierului deschis.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->

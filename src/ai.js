@@ -236,15 +236,21 @@ function deschideModel(j, actiune) {
   window.ExcelCalc.incarca(wb, nume);
   try { window.Istoric?.adauga({ nume, actiune, bytes: new Uint8Array(window.ExcelCalc.model().exporta()) }); } catch {}
   location.hash = 'calcul';
-  $('notaModel').textContent = (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
+  $('notaModel').textContent = actiune === 'Creat' ? '' : (j.titlu ? j.titlu + '\n\n' : '') + (j.nota || '');
 }
 const listaSabloane = () => typeof Sabloane === 'undefined' ? '' : Sabloane.lista().map(x => x.titlu).join(', ');
 
 async function genereazaModel(cerere, doarSablon) {
   $('genereaza').disabled = true; $('notaModel').textContent = '';
-  const f = furnizor(), s = typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
+  // cu formulele fisierului deschis, un model gata facut nu mai raspunde cererii
+  const sursa = !doarSablon && FormuleUI.sursa();
+  const f = furnizor(), s = !sursa && typeof Sabloane !== 'undefined' ? Sabloane.genereaza(cerere) : null;
   try {
+    const x = doarSablon ? null : FormuleUI.dinLinii(cerere);
+    if (x?.gata) { $('stareGen').textContent = x.gata; return; }
     const ai = doarSablon ? null : await rezolva();
+    if (!ai && (x || sursa)) { $('stareGen').textContent = x ? x.erori : FormuleUI.faraAI(); return; }
+    if (sursa) cerere = FormuleUI.pentruAI(cerere);
     // fara AI, sau in modul automat cand exista un model gata facut: modelul gata facut (instant, fara greseli de AI)
     if (s && (doarSablon || !ai || f === 'auto' || f === 'sabloane')) {
       deschideModel(s, 'Încărcat');
@@ -289,7 +295,7 @@ $('intreaba').addEventListener('click', async () => {
   finally { $('intreaba').disabled = false; }
 });
 
-window.AI = { disponibil: () => { const f = furnizor(); if (CU_CHEIE(f)) return !!$('cheie').value.trim() && !!$('modelAI').value; if (f === 'chrome') return stare.chrome !== 'unavailable'; if (f === 'local') return stare.webgpu; if (f === 'sabloane') return false; return stare.chrome === 'available' || stare.local; }, motiv, intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
+window.AI = { deschide: deschideModel, disponibil: () => { const f = furnizor(); if (CU_CHEIE(f)) return !!$('cheie').value.trim() && !!$('modelAI').value; if (f === 'chrome') return stare.chrome !== 'unavailable'; if (f === 'local') return stare.webgpu; if (f === 'sabloane') return false; return stare.chrome === 'available' || stare.local; }, motiv, intreaba: async (s, m, json) => { const t = await intreabaAI(s, m, json ? 8000 : 3000); return json ? extrageJSON(t) : t; } };
 function deseneazaSugestii() {
   $('sugestii').innerHTML = typeof Sabloane === 'undefined' ? SUGESTII.map((s, i) => `<button data-i="${i}">${s[0]}</button>`).join('')
     : Sabloane.lista().map(x => `<button data-s="${x.id}" title="${x.exemplu.replace(/"/g, '&quot;')}">${x.titlu}</button>`).join('');

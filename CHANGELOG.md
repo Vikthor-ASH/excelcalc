@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.10.0 · 22.12.2026, 13:30
+
+- La Calcul poți lua formulele alese într-un fișier nou sau în alt fișier deschis, cu tot de ce depind.
+- Lista formulelor se exportă ca Excel, cu fiecare formulă scrisă și cu etichete.
+- La Asistent AI poți face un fișier nou scriind formule pe linii, fără AI, sau pornind de la formulele fișierului deschis.
+
 ## 1.9.4 · 22.12.2026, 13:15
 
 - Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.
