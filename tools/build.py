@@ -93,6 +93,7 @@ def main():
     for f in os.listdir(os.path.join(SRC, 'vendor')):
         shutil.copy(os.path.join(SRC, 'vendor', f), os.path.join(ROOT, 'lib', f.replace('web-llm.js', 'web-llm.js')))
     shutil.copytree(os.path.join(SRC, 'icons'), os.path.join(ROOT, 'icons'))
+    shutil.copy(os.path.join(SRC, 'confidentialitate.html'), os.path.join(ROOT, 'confidentialitate.html'))
     shutil.copy(os.path.join(SRC, 'tutorial', PDF), os.path.join(ROOT, PDF))
 
     manifest = {"name": "ExcelCalc", "short_name": "ExcelCalc",

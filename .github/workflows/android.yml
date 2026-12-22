@@ -18,7 +18,17 @@ jobs:
         with:
           gradle-version: 8.13
       - name: Construiește APK-ul
-        run: gradle -p android assembleRelease --no-daemon
+        run: gradle -p android assembleRelease bundleRelease --no-daemon
+      - name: Verifică pachetul pentru Google Play
+        run: |
+          python3 - <<'PY'
+          import json, zipfile
+          z = zipfile.ZipFile('android/app/build/outputs/bundle/release/app-release.aab'); n = z.namelist()
+          assert 'base/manifest/AndroidManifest.xml' in n and 'base/assets/index.html' in n, n
+          m = z.read('base/manifest/AndroidManifest.xml'); v = json.load(open('src/versiuni.json'))[0]['versiune']
+          assert b'ro.excelcalc.app' in m and v.encode() in m and b'debuggable' not in m
+          print('AAB bun, versiunea', v)
+          PY
       - uses: actions/upload-artifact@v5
         with:
           name: ExcelCalc-android-proba

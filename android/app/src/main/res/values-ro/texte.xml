@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_nedeschis">Linkul nu poate fi deschis.</string>
+    <string name="fisier_mare">Fișierul e prea mare (peste 50 MB).</string>
+    <string name="fisier_necitit">Fișierul nu a putut fi citit.</string>
+    <string name="salvat">Salvat în Descărcări/ExcelCalc</string>
+    <string name="trimite">Trimite</string>
+    <string name="deschide">Deschide</string>
+    <string name="gata">Gata</string>
+    <string name="nicio_aplicatie">Nicio aplicație nu poate deschide fișierul.</string>
+</resources>

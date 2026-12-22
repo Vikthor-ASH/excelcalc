@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.9.3 · 22.12.2026, 13:00
+
+- Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.
+- Aplicația Android arată mesajele și în engleză, după limba telefonului.
+- În engleză sunt traduse și titlurile foilor de la Calcul și verificările din raport.
+
 ## 1.9.2 · 22.12.2026, 12:45
 
 - Acasă e acum o pagină de prezentare: imagine, meniu cu pictograme mari și descrierea fiecărei pagini.

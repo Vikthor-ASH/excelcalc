@@ -180,7 +180,7 @@ function continutRaport(u, cuComentariu) {
     <h2 class="rp-t">${esc(cfg.titlu || 'Raport')}</h2>
     <p class="rp-m">Generat la ${esc(u.cand.toLocaleString(window.LOC ? LOC() : 'ro-RO'))} din ${esc(u.fisier)}, ${u.s.combinat ? 'foile' : 'foaia'} ${esc(u.foaie)}</p>
     <div class="rp-k">${kpi.slice(0, 6).map(([e, v]) => `<div><span>${esc(e)}</span><b>${esc(fmt(v))}</b></div>`).join('')}</div>
-    ${typeof RaportHtml !== 'undefined' ? `<div class="rp-v" translate="no"><h3>Verificări automate</h3><ul>${RaportHtml.verificari(u, cfg).map(x => `<li class="${x.s}">${esc(x.t)}</li>`).join('')}</ul></div>` : ''}
+    ${typeof RaportHtml !== 'undefined' ? `<div class="rp-v"><h3>Verificări automate</h3><ul translate="no">${RaportHtml.verificari(u, cfg).map(x => `<li class="${x.s}">${esc(x.t)}</li>`).join('')}</ul></div>` : ''}
     ${res.erori.length && typeof RaportHtml === 'undefined' ? `<div class="alerta"><b>Probleme la reguli:</b><ul>${res.erori.map(e => `<li><b>${esc(e.regula)}</b>: ${esc(e.mesaj)}</li>`).join('')}</ul></div>` : ''}
     ${cuComentariu && comentariu ? `<div class="rp-c"><h3>Comentariu</h3><p>${esc(comentariu)}</p></div>` : ''}
     ${bare.length ? `<h3>${esc(out.eticheteGrafic)} pe ${esc(out.coloane[0])}</h3><div class="rp-g" translate="no">${bare.map(g => `<div class="rb"><span class="be">${esc(g.eticheta)}</span><span class="bt"><i style="width:${(Math.abs(g.valoare) / max * 100).toFixed(1)}%"></i></span><span class="bv">${esc(fmt(g.valoare))}</span></div>`).join('')}</div>` : ''}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_nedeschis">The link cannot be opened.</string>
+    <string name="fisier_mare">The file is too large (over 50 MB).</string>
+    <string name="fisier_necitit">The file could not be read.</string>
+    <string name="salvat">Saved to Downloads/ExcelCalc</string>
+    <string name="trimite">Share</string>
+    <string name="deschide">Open</string>
+    <string name="gata">Done</string>
+    <string name="nicio_aplicatie">No app can open this file.</string>
+</resources>

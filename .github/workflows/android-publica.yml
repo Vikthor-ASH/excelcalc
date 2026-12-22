@@ -32,5 +32,15 @@ jobs:
             NOTA="Se instalează peste versiunea anterioară semnată cu aceeași cheie."
           fi
           gradle -p android assembleRelease --no-daemon
+          if [ -n "$CHEIE" ]; then
+            gradle -p android bundleRelease --no-daemon
+            cp android/app/build/outputs/bundle/release/app-release.aab "ExcelCalc-$V.aab"
+          fi
           cp android/app/build/outputs/apk/release/app-release.apk ExcelCalc.apk
           gh release create "android-v$V" ExcelCalc.apk --target "$GITHUB_SHA" --latest --title "ExcelCalc pentru Android $V" --notes "$NOTA Android 10 sau mai nou."
+      # pachetul pentru Google Play exista doar cand exista cheia fixa
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ExcelCalc-Google-Play
+          path: ExcelCalc-*.aab
+          if-no-files-found: ignore

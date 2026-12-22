@@ -1,5 +1,6 @@
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  "Politica de confidențialitate": "Privacy policy",
   "Meniu principal": "Main menu",
   "Ce înseamnă culorile și simbolurile din aplicație.": "What the colours and symbols in the app mean.",
   "Cum funcționează": "How it works",
