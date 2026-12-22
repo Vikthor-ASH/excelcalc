@@ -17,9 +17,11 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.10.1**, actualizată la 22.12.2026, 14:00.
+**Versiunea curentă: 1.11.0**, actualizată la 22.12.2026, 14:30.
 
-- ExcelCalc e gratuit și cu cod deschis, sub licența GPLv3. Detaliile sunt la Despre, în Licență.
+- Notițe pe orice pagină: click dreapta pe un loc sau butonul „Notițe”, apoi scrii ce ai observat. Captura se atașează singură, cu cifrele ascunse.
+- Problemele notate se descarcă într-un raport de depanare sau se deschid ca raportare pe GitHub.
+- La Despre scrie cum raportezi o problemă.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
