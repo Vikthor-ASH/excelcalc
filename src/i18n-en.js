@@ -68,7 +68,7 @@ window.I18N_EN = {
   "Aplicația deschide un Excel direct din telefon și salvează în Descărcări. Android 10 sau mai nou.": "The app opens an Excel file straight from the phone and saves to Downloads. Android 10 or newer.",
   "Deschide aplicația": "Open the app",
   "Descarcă APK-ul": "Download the APK",
-  "E o versiune de probă: la următorul APK va trebui probabil reinstalată, iar asta șterge istoricul din ea.": "This is a test version: the next APK will probably need a reinstall, which deletes the history in it.",
+  "Dacă ai varianta de probă (1.9.3 sau mai veche), dezinstaleaz-o întâi. Istoricul din ea se pierde.": "If you have the trial version (1.9.3 or older), uninstall it first. The history in it will be lost.",
   "Folosești aplicația Android. Se actualizează singură când ai internet.": "You are using the Android app. It updates itself when you are online.",
   "iPhone și iPad": "iPhone and iPad",
   "Deschide site-ul în Safari.": "Open the site in Safari.",
