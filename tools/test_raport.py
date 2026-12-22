@@ -262,18 +262,27 @@ def s_acasa(r, b):
     ctx, pg = pagina(b, viewport={'width': 1280, 'height': 860})
     verifica(r, 'Aplicația pornește pe Acasă', pg.is_visible('#v-acasa') and pg.is_visible('#gol'))
     r['capturi'].append(('Legenda', jpg(pg, '#v-acasa')))
-    gresite = []
-    for v in ['calcul', 'rapoarte', 'fisiere', 'ai', 'ghid', 'despre']:
-        pg.click('.logo'); pg.wait_for_timeout(100); pg.click(f'#v-acasa a[href="#{v}"]'); pg.wait_for_timeout(150)
-        if pg.is_visible('#v-acasa') or not pg.is_visible('#gol' if v == 'calcul' else f'#v-{v}'): gresite.append(v)
-    verifica(r, 'Fiecare buton deschide secțiunea lui' + (f'; greșite: {gresite}' if gresite else ''), not gresite)
-    pg.click('.logo'); pg.wait_for_timeout(150); verifica(r, 'Pe calculator apare doar descărcarea APK-ului', pg.is_visible('#apkDescarca') and not pg.is_visible('#apkDeschide'))
+    gresite, texte = [], {}
+    for v in ['calcul', 'rapoarte', 'fisiere', 'ai', 'ghid', 'descarcari', 'despre']:
+        pg.click('.logo'); pg.wait_for_timeout(150)
+        if not pg.is_visible('#v-acasa'): gresite.append('logo după ' + v)
+        texte['acasa'] = pg.inner_text('body')
+        pg.click(f'#p-{v} a[href="#{v}"]'); pg.wait_for_timeout(200); texte[v] = pg.inner_text('body')
+        ce = {'calcul': '#calculGol', 'descarcari': '#descarcari'}.get(v, f'#v-{v}')
+        if pg.is_visible('#v-acasa') or pg.is_visible('#gol') or not pg.is_visible(ce): gresite.append(v)
+    verifica(r, 'Logo-ul duce pe Acasă și fiecare buton deschide pagina lui' + (f'; greșite: {gresite}' if gresite else ''), not gresite)
+    verifica(r, 'Acasă, Calcul și Despre au conținut diferit', len({texte['acasa'], texte['calcul'], texte['despre']}) == 3)
+    verifica(r, 'La Despre sunt descărcarea APK-ului și linkul pentru iPhone', pg.is_visible('#apkDescarca') and pg.is_visible('#descarcari a[href="https://vikthor-ash.github.io/excelcalc/"]') and not pg.is_visible('#apkDeschide'))
+    pg.click('.logo'); pg.wait_for_timeout(150); pg.evaluate('scrollTo(0, 2000)'); pg.click('.cuprins [data-sari=p-ghid]', force=True); pg.wait_for_timeout(900)
+    verifica(r, 'Cuprinsul duce la descrierea paginii', abs(pg.evaluate("document.getElementById('p-ghid').getBoundingClientRect().top")) < 60)
+    pg.evaluate("document.querySelector('.logo').click()"); pg.wait_for_timeout(200); verifica(r, 'Logo-ul duce sus și când ești deja pe Acasă', pg.evaluate('scrollY') == 0)
     f = os.path.join(tempfile.mkdtemp(), 'a.xlsx'); wb = openpyxl.Workbook(); wb.active['A1'] = 5; wb.active['A2'] = '=A1*2'; wb.save(f)
     incarca(pg, [f]); verifica(r, 'Un fișier încărcat din Acasă deschide Calcul', pg.is_visible('#v-calcul'))
     verifica(r, 'Fără erori în pagină', not pg.erori); ctx.close()
     ctx, pg = pagina(b, viewport={'width': 390, 'height': 780}, user_agent='Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/140 Mobile')
+    pg.evaluate("location.hash = 'descarcari'"); pg.wait_for_timeout(300)
     verifica(r, 'Pe un telefon Android apare și „Deschide aplicația”', pg.is_visible('#apkDeschide'))
-    r['capturi'].append(('Pe telefon', jpg(pg, '#v-acasa'))); ctx.close()
+    r['capturi'].append(('Pe telefon', jpg(pg, '#descarcari'))); ctx.close()
 
 
 @scenariu('Raport HTML și imagine, generate din pagină', 'Butoanele „Raport HTML” și „Imagine (PNG)” din Rapoarte: raportul descărcat trebuie să conțină verificările, graficul, rezultatul și detaliile pe fișiere.')
