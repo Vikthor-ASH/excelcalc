@@ -385,7 +385,7 @@ tr.err td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
       <details class="pagina"><summary><b>Cum decide ce e intrare</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>O celulă fără formulă, folosită de cel puțin o formulă, care conține un număr sau are un nume definit (Formulas → Name Manager). Eticheta e textul din stânga celulei, plus antetul coloanei când rândul are mai multe intrări.</p></div></details>
       <details class="pagina"><summary><b>Cum decide ce e rezultat</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>O formulă pe care n-o mai folosește nicio altă formulă, sau o formulă care are nume definit. Pune nume celulelor importante (TotalPlata, CotaTVA) și apar clar, indiferent de unde se află.</p></div></details>
       <details class="pagina"><summary><b>Limite</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><ul><li>Motorul (HyperFormula) știe aproape 400 de funcții Excel. Ce nu știe apare în roz, în lista de formule de la Calcul.</li><li>Macro-urile VBA, legăturile către alte fișiere și array-urile dinamice nu sunt suportate.</li><li>Fișierul exportat păstrează formulele, dar nu și formatarea avansată.</li></ul></div></details>
-      <details class="pagina"><summary><b>Datele tale</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>Calculele rulează în browser, iar fișierul rămâne pe dispozitiv. Doar dacă întrebi un AI online (Claude sau GPT), acesta primește întrebarea ta și datele de care are nevoie: valori, formule sau câteva rânduri exemplu.</p></div></details>
+      <details class="pagina"><summary><b>Datele tale</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>Calculele rulează în browser, iar fișierul rămâne pe dispozitiv. Doar dacă întrebi un AI online (Claude sau GPT), acesta primește întrebarea ta și datele de care are nevoie: valori, formule sau câteva rânduri exemplu.</p><p><a href="https://vikthor-ash.github.io/excelcalc/confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a></p></div></details>
       <details class="pagina"><summary><b>Licență</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="txt"><p>HyperFormula e folosit sub licența GPLv3, potrivită pentru uz personal. Dacă vinzi aplicația sau o dai clienților, îți trebuie licența comercială HyperFormula sau un alt motor de calcul.</p></div></details>
     </section>
   </section>
@@ -834,7 +834,7 @@ function deseneazaIntrari() {
   let foaie = '', h = '';
   l.forEach((i, n) => {
     const f = i.cheie.slice(0, i.cheie.lastIndexOf('!'));
-    if (f !== foaie) { foaie = f; h += `<div class="foaie">Foaia ${esc(f)}</div>`; }
+    if (f !== foaie) { foaie = f; h += `<div class="foaie">${inEn() ? 'Sheet' : 'Foaia'} ${esc(f)}</div>`; }
     h += `<div class="in"><label for="in${n}">${esc(i.nume || i.eticheta || i.cheie)}<small>${esc(i.cheie)}${i.nume && i.eticheta ? ' · ' + esc(i.eticheta) : ''}</small></label>
       <input id="in${n}" inputmode="decimal" data-k="${esc(i.cheie)}" data-o="${esc(Numere.afisat(origIn[i.cheie] ?? i.valoare, inEn()))}" value="${esc(Numere.afisat(i.valoare, inEn()))}"${String(origIn[i.cheie] ?? i.valoare) !== String(i.valoare) ? ' class="mod"' : ''}></div>`;
   });
