@@ -4,13 +4,17 @@ set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p rezultate
 PACHET=ro.excelcalc.app
 ecran() { adb exec-out screencap -p > "rezultate/$1.png"; }
+esec() { # starea telefonului, in jurnal, ca sa se vada cauza
+  ecran esec; echo "--- pe ecran"; adb shell cat /sdcard/e.xml | grep -oP 'text="\K[^"]+' | head -40 || true
+  echo "--- jurnal"; adb logcat -d | grep -iE "excelcalc|chromium|AndroidRuntime|SecurityException|FileNotFound|ANR" | tail -50 || true; exit 1
+}
 asteapta() { # text, secunde
   for _ in $(seq "$2"); do
     adb shell uiautomator dump /sdcard/e.xml >/dev/null 2>&1 || true
     if adb shell cat /sdcard/e.xml 2>/dev/null | grep -qF "$1"; then echo "OK   $1"; return; fi
     sleep 1
   done
-  ecran esec; adb logcat -d | grep -iE "excelcalc|chromium|AndroidRuntime" | tail -60 > rezultate/jurnal.txt; echo "PICA nu apare: $1"; exit 1
+  echo "PICA nu apare: $1"; esec
 }
 apasa() { # text (expresie regulata); deruleaza pana se vede
   local x a b c d h; h=$(adb shell wm size | grep -oP 'x\K\d+' | tail -1)
@@ -22,7 +26,7 @@ apasa() { # text (expresie regulata); deruleaza pana se vede
     fi
     adb shell input swipe 160 $((h * 7 / 10)) 160 $((h * 4 / 10)) 400; sleep 1
   done
-  ecran esec; echo "PICA nu gasesc butonul: $1"; exit 1
+  echo "PICA nu gasesc butonul: $1"; esec
 }
 adb shell svc wifi disable; adb shell svc data disable; sleep 3
 adb install -r app/build/outputs/apk/release/app-release.apk
@@ -36,6 +40,7 @@ for _ in $(seq 20); do
   ID=$(adb shell content query --uri content://media/external/file --projection _id:_display_name | grep factura-exemplu.xlsx | grep -oP '_id=\K\d+' | head -1 || true)
   [ -n "$ID" ] && break; sleep 1
 done
+echo "Fisierul are ID-ul: ${ID:?nu e in MediaStore}"
 adb shell am start -a android.intent.action.VIEW -d "content://media/external/file/$ID" -t application/vnd.openxmlformats-officedocument.spreadsheetml.sheet --grant-read-uri-permission -n $PACHET/.MainActivity
 asteapta "factura-exemplu.xlsx" 40; ecran 2-fisier-deschis
 
