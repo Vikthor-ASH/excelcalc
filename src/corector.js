@@ -67,7 +67,7 @@ const Corector = (() => {
           // corect si asa; il propunem doar intr-un text scris fara nicio diacritica
           return faraDiacritice && vari.length ? { tip: 'diacritice', sugestii: [...vari, w], sigur: false } : null;
         }
-        if (vari.length) return { tip: 'diacritice', sugestii: vari, sigur: vari.length === 1 && !corect(en, w) };
+        if (vari.length) return { tip: 'diacritice', sugestii: vari, sigur: vari.length === 1 };
         if (corect(en, w)) return null;
       } else if (corect(prim, w) || corect(alt, w)) return null;
       // greseala de scriere

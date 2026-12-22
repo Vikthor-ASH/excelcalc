@@ -40,7 +40,7 @@ test('SEC-602 aplica doar schimbarile alese, de la coada la cap', () => {
   assert.equal(Corector.aplica(t, s.slice(0, 1)), 'Preț si plata');
 });
 test('FR-601 "in" propune "în"; nume proprii necunoscute nu sunt marcate', () => {
-  assert.equal(gaseste('scadenta in 30 de zile', 'in').sugestii[0], 'în');
+  const i = gaseste('scadenta in 30 de zile', 'in'); assert.deepEqual([i.sugestii[0], i.sigur], ['în', true]);
   assert.equal(gaseste('Dedeman Cluj', 'Dedeman'), undefined);
   assert.equal(gaseste('o sa trimit', 'trimit'), undefined);
 });
