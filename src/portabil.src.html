@@ -773,6 +773,12 @@ $('copiaza').addEventListener('click', async () => {
 });
 
 function descarcaFisier(nume, bytes, mime) {
+  if (window.ExcelCalcAndroid) { // aplicatia Android: fisierul se salveaza in Descarcari
+    let s = ''; const b = new Uint8Array(bytes);
+    for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
+    if (!window.ExcelCalcAndroid.salveaza(nume, btoa(s), mime || 'application/octet-stream')) throw new Error(I18n.limba() === 'en' ? 'The file could not be saved on the phone.' : 'Fișierul nu a putut fi salvat pe telefon.');
+    return;
+  }
   const blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = nume;
@@ -782,7 +788,7 @@ function descarcaFisier(nume, bytes, mime) {
 $('descarca').addEventListener('click', () => {
   const data = new Uint8Array(model.exporta());
   const nume = numeFis.replace(/\.(xlsx|xlsm|xls|ods|csv)$/i, '') + '-recalculat.xlsx';
-  descarcaFisier(nume, data, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  try { descarcaFisier(nume, data, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); } catch (e) { $('msg').textContent = e.message; return; }
   window.Istoric?.adauga({ nume, actiune: 'Modificat', bytes: data });
   $('msg').textContent = 'Fișierul a fost descărcat și pus în istoric.';
 });
@@ -861,7 +867,14 @@ $('exemplu').addEventListener('click', () => window.Ghid.deschide('factura'));
 ruta();
 addEventListener('excelcalc:limba', () => { if (model) { deseneazaIntrari(); deseneazaIesiri(); deseneazaFormule(); } });
 
-window.ExcelCalc = { incarca, scrieCelule: l => scrieCelule(l), activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m) };
+window.ExcelCalc = { incarca, scrieCelule: l => scrieCelule(l), activeaza: i => activeaza(i), deschise: () => deschise.map(d => ({ nume: d.nume, model: d.model })), activ: () => activ, model: () => model, numeFisier: () => numeFis, descarca: async (n, b, m) => descarcaFisier(n, b, m), dinTelefon };
+// un Excel deschis din telefon cu ExcelCalc („Deschide cu” sau „Trimite”)
+async function dinTelefon() {
+  const t = window.ExcelCalcAndroid?.fisier(); if (!t) return;
+  const f = JSON.parse(t);
+  await incarcaMai([new File([Uint8Array.from(atob(f.date), c => c.charCodeAt(0))], f.nume)]);
+}
+addEventListener('load', dinTelefon);
 }
 </script>
 

@@ -55,7 +55,19 @@ def pwa(html):
             '<meta name="apple-mobile-web-app-title" content="ExcelCalc">\n')
     html = html.replace('<title>ExcelCalc</title>', '<title>ExcelCalc</title>\n' + head, 1)
     reg = ("<script>\nif ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) "
-           "addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));\n</script>\n")
+           "addEventListener('load', async () => {\n"
+           "  const avea = !!navigator.serviceWorker.controller;\n"
+           "  const r = await navigator.serviceWorker.register('sw.js').catch(() => null); if (!r) return;\n"
+           "  // versiunea noua se cauta la revenirea in aplicatie si la 15 minute; pagina nu se reincarca fara acord\n"
+           "  const cauta = () => { if (!document.hidden) r.update().catch(() => {}); };\n"
+           "  document.addEventListener('visibilitychange', cauta); setInterval(cauta, 15 * 60000);\n"
+           "  navigator.serviceWorker.addEventListener('controllerchange', () => {\n"
+           "    if (!avea || document.getElementById('versiuneNoua')) return;\n"
+           "    const en = I18n.limba() === 'en', d = document.createElement('div'), b = document.createElement('button');\n"
+           "    d.id = 'versiuneNoua'; d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:#2a0a40;color:#fff;box-shadow:0 6px 24px #0006';\n"
+           "    d.append(en ? 'A new version is ready. Download open work first.' : 'E gata o versiune nouă. Descarcă întâi lucrul deschis.');\n"
+           "    b.textContent = en ? 'Update' : 'Actualizează'; b.className = 'btn'; b.onclick = () => location.reload(); d.append(b); document.body.append(d);\n"
+           "  });\n});\n</script>\n")
     i = html.rfind('</body>')
     return html[:i] + reg + html[i:]
 

@@ -18,6 +18,7 @@ Aplicație web care recalculează fișiere Excel și face rapoarte contabile. Ru
 - Se modifică doar `src/` și `tools/`. `index.html`, `ExcelCalc.html`, `sw.js`, `CHANGELOG.md`, `Exemple/` și ZIP-ul sunt generate.
 - `src/numere.js` e singurul loc care transformă text în număr și care citește fișierele încărcate.
 - `src/core.js` (calcul) și `src/reguli.js` (reguli, grupări, totaluri) nu ating pagina. Interfața le cheamă și afișează rezultatul.
+- `android/` e doar învelișul pentru telefon: arată site-ul și face legătura cu fișierele. Calculele nu se scriu acolo.
 - Un text nou din interfață are și traducere în `src/i18n-en.js`.
 
 ## Niciodată

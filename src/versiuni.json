@@ -1,5 +1,17 @@
 [
  {
+  "versiune": "1.8.0",
+  "data": "2026-12-22 11:30",
+  "schimbari": [
+   "Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.",
+   "Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău."
+  ],
+  "en": [
+   "Android app (test APK): opens an Excel file straight from the phone, saves to Downloads and can share the file. Works offline too.",
+   "The installed app looks for a new version on its own and tells you when it is ready, without reloading over your work."
+  ]
+ },
+ {
   "versiune": "1.7.2",
   "data": "2026-12-22 11:00",
   "schimbari": [
