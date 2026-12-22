@@ -1,0 +1,29 @@
+name: Verificare
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Teste rapide
+        run: node --test "teste/unit/*.test.js"
+      - name: Fișierele construite sunt la zi
+        run: |
+          python tools/build.py
+          git diff --exit-code --stat -- . ':!ExcelCalc-offline.zip'
+      - name: Teste în browser
+        run: |
+          pip install playwright openpyxl
+          python tools/test_raport.py --mic
