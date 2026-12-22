@@ -17,13 +17,11 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.12.0**, actualizată la 22.12.2026, 20:10.
+**Versiunea curentă: 1.12.1**, actualizată la 22.12.2026, 21:00.
 
-- Victor, asistentul virtual animat, e în aplicație: butonul rotund din dreapta jos, deasupra butonului Notițe, pe orice pagină.
-- Răspunde despre fișierul deschis (rezultate, intrări, formule explicate, verificări) și face acțiuni cerute în cuvinte sau la microfon: deschide exemple și modele gata făcute, schimbă o valoare (cu „Anulează”), pregătește formule și reguli de raport prin asistenții existenți, generează și descarcă rapoarte, schimbă pagina și limba.
-- Caută în program: „găsește Dedeman” arată rândurile din fișierele deschise, cu totaluri; „unde e convertorul?” te duce la locul lui; caută și în istoric și în notițe.
-- „Ce știe asistentul” (cartea din panou): scrii ce te interesează și întrebări cu răspunsuri, sau spui „ține minte că …”. Răspunde din ele și fără AI. Rămân pe dispozitiv.
-- Fără AI merge pentru aceste cereri; cu AI pornit răspunde și la alte întrebări. La fiecare răspuns AI spune unde a mers cererea și ce s-a trimis; cu AI-ul de pe dispozitiv nu se trimite nimic.
+- Vocea asistentului: româna se citește doar cu o voce românească. Dacă dispozitivul nu are una, Victor răspunde în scris și spune cum se adaugă, în loc să citească stâlcit cu o voce englezească.
+- Alege singur cea mai naturală voce de pe dispozitiv (în Microsoft Edge: „Emil” sau „Alina”), iar cu vocea pornită poți alege altă voce și viteza, cu buton „Ascultă”.
+- Citește pe propoziții și sare peste formulele dintre paranteze, ca să sune mai firesc.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->
