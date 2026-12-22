@@ -1,5 +1,10 @@
 # Istoricul versiunilor
 
+## 1.8.0 · 22.12.2026, 11:30
+
+- Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.
+- Aplicația instalată caută singură versiunea nouă și te anunță când e gata, fără să reîncarce peste lucrul tău.
+
 ## 1.7.2 · 22.12.2026, 11:00
 
 - O valoare tastată ca „1.234” înseamnă acum 1234 în română, iar aplicația spune cum a citit-o. Pentru zecimale, folosește virgula: „4,975”. În engleză este invers.
