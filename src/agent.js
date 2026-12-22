@@ -380,6 +380,19 @@ const Agent = (() => {
   }
 
   // ---------------------------------------------------------------- intentii (fara AI)
+  // „corecteaza: text” -> varianta cu corecturile sigure aplicate, plus cuvintele de ales
+  async function corecteazaText(t) {
+    const text = t.replace(/^\s*(corectează-mi|corecteaza-mi|corectează textul|corecteaza textul|verifică textul|verifica textul|corectează|corecteaza|correct|proofread|fix the text|check the text)\s*(textul|text|this|asta)?\s*[:\-–]?\s*/i, '').replace(/^[„"“]|[”"]$/g, '');
+    if (!/\p{L}{2}/u.test(text)) return { t: L('Scrie textul după „corectează:”, de exemplu: corectează: am primit plata si o sa trimit factura maine', 'Write the text after “correct:”, for example: correct: I recieve the invoice tomorow') };
+    if (!window.CorectorUI) return null;
+    let p; try { [p] = await CorectorUI.verifica([text]); } catch { return { t: L('Nu am putut încărca dicționarele (prima dată e nevoie de internet).', 'I could not load the dictionaries (the internet is needed the first time).') }; }
+    if (!p.length) return { t: L('Nu am găsit greșeli.', 'I found no mistakes.') };
+    const sigur = p.filter(x => x.sigur && x.sugestii.length), deAles = p.filter(x => !(x.sigur && x.sugestii.length));
+    const nou = Corector.aplica(text, sigur.map(x => ({ start: x.start, end: x.end, inlocuire: x.sugestii[0] })));
+    const linii = [L('Varianta corectată:', 'Corrected:'), nou];
+    if (deAles.length) linii.push('', L('De ales (corecte în mai multe feluri sau fără propunere sigură):', 'Your choice (several correct forms, or no certain suggestion):'), ...deAles.map(x => `• ${x.cuvant} → ${x.sugestii.length ? x.sugestii.join(' / ') : L('nicio propunere', 'no suggestion')}`));
+    return { t: linii.join('\n'), fara: true, act: [{ t: L('Copiază varianta', 'Copy the text'), sec: true, f: async () => { try { await navigator.clipboard.writeText(nou); return L('Am copiat.', 'Copied.'); } catch { return L('Nu am putut copia; selectează textul de mai sus.', 'I could not copy; select the text above.'); } } }] };
+  }
   const INTENTII = [
     { re: /^(tine minte|retine|noteaza|remember|note)\b/, f: tineMinte },
     { re: /\b(ce stii despre mine|what do you know about me|ce ti-am spus)\b/, f: () => { const o = stie(); return o.text || o.qa.length ? { t: (o.text || '') + (o.qa.length ? (o.text ? '\n' : '') + o.qa.map(x => `• ${x.q.split('\n')[0]} → ${x.a}`).join('\n') : ''), act: [{ t: L('Modifică', 'Edit'), sec: true, f: () => { arataStie(true); return null; } }] } : { t: L('Încă nu mi-ai spus nimic. Apasă cartea de sus sau scrie „ține minte că …”.', "You haven't told me anything yet. Press the book icon at the top or write “remember that …”."), act: [{ t: L('Scrie acum', 'Write now'), f: () => { arataStie(true); return null; } }] }; } },
@@ -390,6 +403,14 @@ const Agent = (() => {
     { re: /\b(romana|romaneste|romanian)\b/, f: () => { I18n.seteaza('ro'); return { t: 'Am trecut pe română.' }; } },
     { re: /\b(factura exemplu|exemplu|example|sample|demo)\b/, cere: /\b(deschide|incarca|arata|da-mi|open|load|show|try|incearca)\b/, f: () => { Ghid.deschide('factura'); return { t: L('Am deschis factura exemplu la Calcul. Schimbă o cifră și vezi cum se recalculează.', 'I opened the sample invoice under Calculate. Change a number and watch it recalculate.') }; } },
     { re: /\b(genereaza|generate|refa|run)\b.*\b(raport|raportul|report)\b|\bfa raportul\b/, f: genereazaRaport },
+    { re: /\b(opreste|dezactiveaza|inchide|turn off|disable|switch off)\b.*\b(corector|corectura|checker|spell)/, f: () => { try { localStorage.setItem('excelcalc.corector.oprit', '1'); } catch {} return { t: L('Am oprit corectorul din câmpurile de text. „Verifică textele din fișier” merge în continuare.', 'I turned the checker off in text fields. “Check the file’s texts” still works.') }; } },
+    { re: /\b(porneste|activeaza|turn on|enable|switch on)\b.*\b(corector|corectura|checker|spell)/, f: () => { try { localStorage.setItem('excelcalc.corector.oprit', '0'); } catch {} return { t: L('Am pornit corectorul: când scrii într-un câmp, apare jos în dreapta numărul de sugestii.', 'The checker is on: when you type in a field, the number of suggestions appears at its bottom right.') }; } },
+    { re: /\b(diacritic\w*|corecteaza|corectura|greseli|spell\w*|typos?|proofread)\b/, cere: /\b(fisier\w*|file|excel|celul\w*|etichet\w*|labels?|cells?|tabel\w*)\b/, f: () => {
+      if (!window.CorectorUI) return null;
+      if (!(window.ExcelCalc && ExcelCalc.model())) return faraFisier();
+      CorectorUI.verificaFisier(); return { t: L('Am deschis verificarea textelor din fișier. Bifează ce vrei corectat și apasă Aplică; originalul de pe disc nu se schimbă.', 'I opened the check of the file’s texts. Tick what to correct and press Apply; the original on disk does not change.') };
+    } },
+    { re: /^(corecteaza|corecteaza-mi|corecteaza textul|verifica textul|correct|proofread|fix the text|check the text)\b/, f: corecteazaText },
     { re: /\b(verifica|check|e corect|probleme|erori|errors|correct)\b/, f: verifica },
     { re: /\b(descarca|download|salveaza|save|exporta|export)\b/, f: descarca },
     { re: /\b(pune|seteaza|schimba|modifica|set|change)\b.+\b(la|pe|in|cu|to|=)\s*(-?\d[\d.,]*)\s*%?\s*$/, f: seteazaValoare },
