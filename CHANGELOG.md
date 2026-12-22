@@ -1,5 +1,10 @@
 # Istoricul versiunilor
 
+## 1.9.0 · 22.12.2026, 12:15
+
+- Pagină nouă, Acasă: prezentarea aplicației, ce face fiecare secțiune, legenda semnelor și butoane care le deschid.
+- Aplicația Android se descarcă sau se deschide direct din Acasă. Tot acolo sunt pașii pentru iPhone și calculator.
+
 ## 1.8.0 · 22.12.2026, 11:30
 
 - Aplicație Android (APK de probă): deschide un Excel direct din telefon, salvează în Descărcări și poate trimite fișierul. Merge și fără internet.
