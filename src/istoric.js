@@ -299,7 +299,7 @@ deseneaza();
 
 const gata = porneste();
 // contul Claude, pentru alte date ale aceluiasi utilizator (notite)
-window.Istoric = { adauga, nor: async nume => { await gata; return mod === 'cont' ? { col: db.doc(`data/users/${uid}/${nume}`).collection('lista'), assets } : null; } };
+window.Istoric = { adauga, lista: () => intrari.map(e => ({ id: e.id, nume: e.nume, format: e.format, actiune: e.actiune, data: e.data, etichete: (e.etichete || []).slice() })), nor: async nume => { await gata; return mod === 'cont' ? { col: db.doc(`data/users/${uid}/${nume}`).collection('lista'), assets } : null; } };
 (async () => {
   await gata;
   $('undeIst').textContent = mod === 'cont' ? 'Istoricul e salvat în contul tău Claude: îl vezi pe telefon și pe PC. E privat, doar tu îl vezi.'
