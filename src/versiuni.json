@@ -1,5 +1,15 @@
 [
  {
+  "versiune": "1.9.4",
+  "data": "2026-12-22 13:15",
+  "schimbari": [
+   "Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul."
+  ],
+  "en": [
+   "The Android app now has a fixed signature: later versions install over it without losing the history."
+  ]
+ },
+ {
   "versiune": "1.9.3",
   "data": "2026-12-22 13:00",
   "schimbari": [

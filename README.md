@@ -17,11 +17,9 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.9.3**, actualizată la 22.12.2026, 13:00.
+**Versiunea curentă: 1.9.4**, actualizată la 22.12.2026, 13:15.
 
-- Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.
-- Aplicația Android arată mesajele și în engleză, după limba telefonului.
-- În engleză sunt traduse și titlurile foilor de la Calcul și verificările din raport.
+- Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->

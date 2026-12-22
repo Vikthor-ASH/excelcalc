@@ -1,5 +1,9 @@
 # Istoricul versiunilor
 
+## 1.9.4 · 22.12.2026, 13:15
+
+- Aplicația Android are acum semnătură fixă: versiunile următoare se instalează peste ea, fără să piardă istoricul.
+
 ## 1.9.3 · 22.12.2026, 13:00
 
 - Politica de confidențialitate are pagina ei, cu link la Despre, în Datele tale.
