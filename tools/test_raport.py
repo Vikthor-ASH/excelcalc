@@ -625,6 +625,31 @@ def s_corector(r, b):
         srv.shutdown()
 
 
+@scenariu('Tema de Crăciun', 'Pe 24 decembrie pornește singură, cu decorațiuni; alegerea omului se păstrează; după 7 ianuarie revine tema de dinainte.')
+def s_craciun(r, b):
+    ziua = lambda a, l, z: "const D=Date; Date = class extends D { constructor(...a){ super(...(a.length?a:[%d,%d,%d,12])); } static now(){ return new D(%d,%d,%d,12).getTime(); } };" % (a, l, z, a, l, z)
+    ctx = b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx.add_init_script("localStorage.setItem('excelcalc.limba','ro');" + ziua(2026, 11, 24))
+    pg = ctx.new_page(); pg.erori = []; pg.on('pageerror', lambda e: pg.erori.append(str(e)))
+    pg.goto(APP + '#acasa'); pg.wait_for_timeout(900)
+    verifica(r, 'Pe 24 decembrie, tema „Crăciun” pornește singură (AT-701)', pg.evaluate('document.documentElement.dataset.sezon') == 'craciun')
+    verifica(r, 'Urarea „Crăciun fericit!” apare în bara de sus', 'Crăciun fericit' in pg.inner_text('#crUrare'))
+    pg.click('#agBtn'); pg.wait_for_timeout(500)
+    verifica(r, 'Avatarul are căciulă și agentul urează „Crăciun fericit!”', pg.is_visible('#agAv .av-caciula') and 'Crăciun fericit' in pg.inner_text('#agMsgs'))
+    r['capturi'].append(('Tema de Crăciun', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1280, 'height': 800})))
+    pg.click('#agX'); pg.click('#tema summary'); pg.uncheck('#crZapada'); pg.reload(); pg.wait_for_timeout(600)
+    verifica(r, 'Debifat „Ninsoare”, fulgii rămân opriți după reîncărcare (AT-704)', pg.evaluate('document.documentElement.dataset.zapada') == 'nu' and not pg.is_visible('.cr-zapada'))
+    pg.click('#tema summary'); pg.click('#palete button[data-n="Velvet"]'); pg.reload(); pg.wait_for_timeout(600)
+    verifica(r, 'Aleasă „Velvet” în sezon, rămâne „Velvet” după reîncărcare (AT-702)', pg.evaluate('document.documentElement.dataset.sezon') == '' and not pg.is_visible('#crUrare'))
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+    ctx = b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx.add_init_script("localStorage.setItem('excelcalc.tema.v','2');localStorage.setItem('excelcalc.tema', JSON.stringify({nume:'Ocean',sea:'#0a2540',sky:'#8fd3ff',pink:'#ff5c8a'}));" + ziua(2027, 0, 10))
+    pg = ctx.new_page(); pg.goto(APP + '#acasa'); pg.wait_for_timeout(700)
+    verifica(r, 'Pe 10 ianuarie, cu „Ocean” salvat dinainte: „Ocean”, fără decorațiuni (AT-703)', pg.evaluate('document.documentElement.dataset.sezon') == '' and pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--sea').trim()") == '#0a2540')
+    ctx.close()
+
+
 def main():
     mic = '--mic' in sys.argv
     t0 = time.time()
@@ -647,6 +672,7 @@ def main():
         s_lipsa(b, fis)
         s_romaneste(b)
         s_acasa(b)
+        s_craciun(b)
         s_html(b, fis)
         s_en(b)
         s_telefon(b)
