@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.14.0 · 24.12.2026, 14:00
+
+- Tema de Crăciun: verde de brad, auriu și roșu, cu ninsoare în bara de sus, ghirlandă de luminițe, căciulă pe logo și pe avatarul lui Victor și o urare de sărbători.
+- Între 1 decembrie și 7 ianuarie pornește singură. Dacă alegi altă temă, rămâne alegerea ta; după 7 ianuarie revine tema pe care o aveai.
+- Ninsoarea se oprește din „Temă”, iar urarea se ascunde cu ×. Calculele și fișierele nu se schimbă.
+
 ## 1.13.0 · 22.12.2026, 22:00
 
 - Corector de scriere în română și engleză, fără internet după prima folosire: când scrii într-un câmp, apare jos în dreapta numărul de sugestii (diacritice lipsă, ș și ț cu sedilă, greșeli de scriere).

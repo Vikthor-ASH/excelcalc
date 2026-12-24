@@ -17,13 +17,11 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.13.0**, actualizată la 22.12.2026, 22:00.
+**Versiunea curentă: 1.14.0**, actualizată la 24.12.2026, 14:00.
 
-- Corector de scriere în română și engleză, fără internet după prima folosire: când scrii într-un câmp, apare jos în dreapta numărul de sugestii (diacritice lipsă, ș și ț cu sedilă, greșeli de scriere).
-- Nu schimbă nimic singur: cele sigure („si” → „și”) sunt bifate, iar unde un cuvânt e corect în mai multe feluri („plata” sau „plată”) alegi tu. După Aplică ai „Anulează”.
-- La Calcul, „Verifică textele din fișier” găsește greșelile din etichete și celule, cu foaia și celula. Corectura intră în fișierul deschis (rezultatele rămân aceleași) și în regulile de raport care foloseau vechile nume; originalul de pe disc nu se schimbă.
-- Sugestii cât scrii o formulă sau o cerere: funcții Excel cu explicații („SU” → SUM, SUMIF…), etichetele din fișier după „[”, și butonul „Prompturi”, cu cereri gata scrise și cele salvate de tine (se exportă și se importă).
-- Asistentul înțelege „corectează: …”, „verifică textele din fișier” și „oprește/pornește corectorul”. Textul verificat nu pleacă de pe dispozitiv; de pe internet vin doar dicționarele (aprox. 2,8 MB, o singură dată).
+- Tema de Crăciun: verde de brad, auriu și roșu, cu ninsoare în bara de sus, ghirlandă de luminițe, căciulă pe logo și pe avatarul lui Victor și o urare de sărbători.
+- Între 1 decembrie și 7 ianuarie pornește singură. Dacă alegi altă temă, rămâne alegerea ta; după 7 ianuarie revine tema pe care o aveai.
+- Ninsoarea se oprește din „Temă”, iar urarea se ascunde cu ×. Calculele și fișierele nu se schimbă.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->

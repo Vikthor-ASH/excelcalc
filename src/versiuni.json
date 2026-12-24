@@ -1,5 +1,19 @@
 [
  {
+  "versiune": "1.14.0",
+  "data": "2026-12-24 14:00",
+  "schimbari": [
+   "Tema de Crăciun: verde de brad, auriu și roșu, cu ninsoare în bara de sus, ghirlandă de luminițe, căciulă pe logo și pe avatarul lui Victor și o urare de sărbători.",
+   "Între 1 decembrie și 7 ianuarie pornește singură. Dacă alegi altă temă, rămâne alegerea ta; după 7 ianuarie revine tema pe care o aveai.",
+   "Ninsoarea se oprește din „Temă”, iar urarea se ascunde cu ×. Calculele și fișierele nu se schimbă."
+  ],
+  "en": [
+   "Christmas theme: fir green, gold and red, with snow in the top bar, a string of lights, a Santa hat on the logo and on Victor’s avatar, and a holiday greeting.",
+   "Between 1 December and 7 January it turns on by itself. If you pick another theme, your choice stays; after 7 January your previous theme comes back.",
+   "Snow can be turned off under “Theme”, and the greeting hidden with ×. Calculations and files do not change."
+  ]
+ },
+ {
   "versiune": "1.13.0",
   "data": "2026-12-22 22:00",
   "schimbari": [
