@@ -625,30 +625,68 @@ def s_corector(r, b):
         srv.shutdown()
 
 
-@scenariu('Tema de Crăciun', 'Pe 24 decembrie pornește singură, cu decorațiuni; alegerea omului se păstrează; după 7 ianuarie revine tema de dinainte.')
+@scenariu('Temele de Crăciun și de Anul Nou', 'Pornesc singure în perioada lor, cu decorațiuni care dispar de peste tot când alegi altă temă; după 7 ianuarie revine tema de dinainte.')
 def s_craciun(r, b):
+    # pe un server local: la fisierele deschise direct, Chromium poate pierde ce s-a scris in localStorage la o reincarcare rapida
+    class Liniste(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Liniste, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        _craciun(r, b, f'http://127.0.0.1:{srv.server_address[1]}/ExcelCalc.html')
+    finally:
+        srv.shutdown()
+
+
+def _craciun(r, b, U):
     ziua = lambda a, l, z: "const D=Date; Date = class extends D { constructor(...a){ super(...(a.length?a:[%d,%d,%d,12])); } static now(){ return new D(%d,%d,%d,12).getTime(); } };" % (a, l, z, a, l, z)
+    btn = "decodeURIComponent(document.querySelector('#agBtn img').src)"
+    def reincarca(pg):
+        pg.reload(); pg.wait_for_function("document.readyState === 'complete' && !!document.getElementById('sbUrare') && !!document.querySelector('#agBtn img')"); pg.wait_for_timeout(300)
     ctx = b.new_context(viewport={'width': 1280, 'height': 800})
     ctx.add_init_script("localStorage.setItem('excelcalc.limba','ro');" + ziua(2026, 11, 24))
     pg = ctx.new_page(); pg.erori = []; pg.on('pageerror', lambda e: pg.erori.append(str(e)))
-    pg.goto(APP + '#acasa'); pg.wait_for_timeout(900)
+    pg.goto(U + '#acasa'); pg.wait_for_timeout(900)
     verifica(r, 'Pe 24 decembrie, tema „Crăciun” pornește singură (AT-701)', pg.evaluate('document.documentElement.dataset.sezon') == 'craciun')
-    verifica(r, 'Urarea „Crăciun fericit!” apare în bara de sus', 'Crăciun fericit' in pg.inner_text('#crUrare'))
+    verifica(r, 'Urarea „Crăciun fericit!” apare în bara de sus', 'Crăciun fericit' in pg.inner_text('#sbUrare'))
+    verifica(r, 'Butonul agentului are căciulă, nu pălărie de petrecere', 'av-caciula' in pg.evaluate(btn) and 'av-petrecere' not in pg.evaluate(btn))
     pg.click('#agBtn'); pg.wait_for_timeout(500)
     verifica(r, 'Avatarul are căciulă și agentul urează „Crăciun fericit!”', pg.is_visible('#agAv .av-caciula') and 'Crăciun fericit' in pg.inner_text('#agMsgs'))
     r['capturi'].append(('Tema de Crăciun', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1280, 'height': 800})))
-    pg.click('#agX'); pg.click('#tema summary'); pg.uncheck('#crZapada'); pg.reload(); pg.wait_for_timeout(600)
-    verifica(r, 'Debifat „Ninsoare”, fulgii rămân opriți după reîncărcare (AT-704)', pg.evaluate('document.documentElement.dataset.zapada') == 'nu' and not pg.is_visible('.cr-zapada'))
-    pg.click('#tema summary'); pg.click('#palete button[data-n="Velvet"]'); pg.reload(); pg.wait_for_timeout(600)
-    verifica(r, 'Aleasă „Velvet” în sezon, rămâne „Velvet” după reîncărcare (AT-702)', pg.evaluate('document.documentElement.dataset.sezon') == '' and not pg.is_visible('#crUrare'))
+    pg.click('#agX'); pg.click('#tema summary'); pg.uncheck('#sbAnim'); reincarca(pg)
+    verifica(r, 'Debifat „Ninsoare”, fulgii rămân opriți după reîncărcare (AT-704)', pg.evaluate('document.documentElement.dataset.zapada') == 'nu' and not pg.is_visible('.sb-cade'))
+    pg.click('#tema summary'); pg.click('#palete button[data-n="Velvet"]'); pg.wait_for_timeout(300)
+    logo = pg.evaluate("getComputedStyle(document.querySelector('.logo i'), '::after').content")
+    verifica(r, 'Aleasă „Velvet”, fără reîncărcare: căciula dispare de pe avatar, de pe butonul lui și de pe logo, urarea dispare (AT-705)',
+             'av-caciula' not in pg.evaluate(btn) and not pg.is_visible('#sbUrare') and logo == 'none' and pg.evaluate("getComputedStyle(document.querySelector('#agAv .av-caciula')).display") == 'none')
+    reincarca(pg)
+    verifica(r, '„Velvet” rămâne după reîncărcare (AT-702)', pg.evaluate('document.documentElement.dataset.sezon') == '')
+    verifica(r, 'Fără erori în pagină', not pg.erori)
+    ctx.close()
+    # 30 decembrie, cu Velvet ales de Craciun: perioada de Anul Nou e alta, deci porneste tema ei
+    ctx = b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx.add_init_script("localStorage.setItem('excelcalc.limba','ro');localStorage.setItem('excelcalc.tema.v','2');localStorage.setItem('excelcalc.tema.aleasaIn','craciun-2026');localStorage.setItem('excelcalc.tema', JSON.stringify({nume:'Velvet',sea:'#2a0a40',sky:'#cfa8ff',pink:'#e94fd4'}));" + ziua(2026, 11, 30))
+    pg = ctx.new_page(); pg.erori = []; pg.on('pageerror', lambda e: pg.erori.append(str(e)))
+    pg.goto(U + '#acasa'); pg.wait_for_function("!!document.querySelector('#agBtn img')"); pg.wait_for_timeout(400)
+    verifica(r, 'Pe 30 decembrie pornește singură tema „Anul Nou”, cu urarea „La mulți ani, 2027!” (AT-706)', pg.evaluate('document.documentElement.dataset.sezon') == 'anulnou' and 'La mulți ani, 2027' in pg.inner_text('#sbUrare'))
+    verifica(r, 'Butonul și avatarul au pălărie de petrecere, fără căciulă; în panou scrie „Confetti”', 'av-petrecere' in pg.evaluate(btn) and 'av-caciula' not in pg.evaluate(btn) and pg.is_visible('.ag-btn') and 'Confetti' in pg.text_content('#sbAnimRand'))
+    pg.click('#agBtn'); pg.wait_for_timeout(500)
+    verifica(r, 'Agentul urează „La mulți ani!”', pg.is_visible('#agAv .av-petrecere') and not pg.is_visible('#agAv .av-caciula') and 'La mulți ani' in pg.inner_text('#agMsgs'))
+    pg.click('#agX'); pg.click('#tema summary'); pg.check('#sbAnim'); pg.wait_for_timeout(300)
+    r['capturi'].append(('Tema de Anul Nou', jpg(pg, clip={'x': 0, 'y': 0, 'width': 1280, 'height': 800})))
     verifica(r, 'Fără erori în pagină', not pg.erori)
     ctx.close()
     ctx = b.new_context(viewport={'width': 1280, 'height': 800})
-    ctx.add_init_script("localStorage.setItem('excelcalc.tema.v','2');localStorage.setItem('excelcalc.tema', JSON.stringify({nume:'Ocean',sea:'#0a2540',sky:'#8fd3ff',pink:'#ff5c8a'}));" + ziua(2027, 0, 10))
-    pg = ctx.new_page(); pg.goto(APP + '#acasa'); pg.wait_for_timeout(700)
-    verifica(r, 'Pe 10 ianuarie, cu „Ocean” salvat dinainte: „Ocean”, fără decorațiuni (AT-703)', pg.evaluate('document.documentElement.dataset.sezon') == '' and pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--sea').trim()") == '#0a2540')
+    ctx.add_init_script("localStorage.setItem('excelcalc.limba','ro');localStorage.setItem('excelcalc.tema.v','2');localStorage.setItem('excelcalc.tema', JSON.stringify({nume:'Ocean',sea:'#0a2540',sky:'#8fd3ff',pink:'#ff5c8a'}));" + ziua(2027, 0, 5))
+    pg = ctx.new_page(); pg.goto(U + '#acasa'); pg.wait_for_timeout(700)
+    verifica(r, 'Pe 5 ianuarie: tot „Anul Nou”, urarea pentru 2027', pg.evaluate('document.documentElement.dataset.sezon') == 'anulnou' and 'La mulți ani, 2027' in pg.inner_text('#sbUrare'))
     ctx.close()
-
+    ctx = b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx.add_init_script("localStorage.setItem('excelcalc.tema.v','2');localStorage.setItem('excelcalc.tema', JSON.stringify({nume:'Ocean',sea:'#0a2540',sky:'#8fd3ff',pink:'#ff5c8a'}));" + ziua(2027, 0, 10))
+    pg = ctx.new_page(); pg.goto(U + '#acasa'); pg.wait_for_timeout(700)
+    verifica(r, 'Pe 10 ianuarie, cu „Ocean” salvat dinainte: „Ocean”, fără decorațiuni și fără pălărie pe buton (AT-703)', pg.evaluate('document.documentElement.dataset.sezon') == '' and pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--sea').trim()") == '#0a2540' and 'av-caciula' not in pg.evaluate(btn) and 'av-petrecere' not in pg.evaluate(btn))
+    ctx.close()
 
 def main():
     mic = '--mic' in sys.argv
