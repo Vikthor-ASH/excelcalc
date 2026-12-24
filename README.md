@@ -17,11 +17,11 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.14.0**, actualizată la 24.12.2026, 14:00.
+**Versiunea curentă: 1.15.0**, actualizată la 24.12.2026, 17:00.
 
-- Tema de Crăciun: verde de brad, auriu și roșu, cu ninsoare în bara de sus, ghirlandă de luminițe, căciulă pe logo și pe avatarul lui Victor și o urare de sărbători.
-- Între 1 decembrie și 7 ianuarie pornește singură. Dacă alegi altă temă, rămâne alegerea ta; după 7 ianuarie revine tema pe care o aveai.
-- Ninsoarea se oprește din „Temă”, iar urarea se ascunde cu ×. Calculele și fișierele nu se schimbă.
+- Tema de Anul Nou: bleumarin de miezul nopții, auriu și albastru, cu confetti, beteală aurie și argintie, pălărie de petrecere pe logo și pe avatarul lui Victor și urarea „La mulți ani!” cu anul nou.
+- Pornește singură între 28 decembrie și 7 ianuarie; tema de Crăciun rămâne pentru 1–27 decembrie. După 7 ianuarie revine tema ta.
+- Când alegi altă temă, căciula sau pălăria dispar imediat de peste tot, inclusiv de pe butonul rotund al asistentului.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->

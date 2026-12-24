@@ -1,5 +1,11 @@
 # Istoricul versiunilor
 
+## 1.15.0 · 24.12.2026, 17:00
+
+- Tema de Anul Nou: bleumarin de miezul nopții, auriu și albastru, cu confetti, beteală aurie și argintie, pălărie de petrecere pe logo și pe avatarul lui Victor și urarea „La mulți ani!” cu anul nou.
+- Pornește singură între 28 decembrie și 7 ianuarie; tema de Crăciun rămâne pentru 1–27 decembrie. După 7 ianuarie revine tema ta.
+- Când alegi altă temă, căciula sau pălăria dispar imediat de peste tot, inclusiv de pe butonul rotund al asistentului.
+
 ## 1.14.0 · 24.12.2026, 14:00
 
 - Tema de Crăciun: verde de brad, auriu și roșu, cu ninsoare în bara de sus, ghirlandă de luminițe, căciulă pe logo și pe avatarul lui Victor și o urare de sărbători.
