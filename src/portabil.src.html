@@ -1091,8 +1091,12 @@ if (window.claude) $('acSinc').textContent = 'În Claude, istoricul e salvat în
 const PALETE = [
   ['Velvet', '#2a0a40', '#cfa8ff', '#e94fd4'], ['Ocean', '#0a2540', '#8fd3ff', '#ff5c8a'], ['Smarald', '#0b3b2e', '#7ee0b5', '#ffab3d'],
   ['Violet', '#2a1650', '#c4a8ff', '#ff6b9d'], ['Apus', '#4a1621', '#ffb199', '#ffc93d'],
-  ['Grafit', '#1d1f24', '#b8c4d6', '#3d9bff'], ['Cobalt', '#0f2d8a', '#9db8ff', '#ffd23f']
+  ['Grafit', '#1d1f24', '#b8c4d6', '#3d9bff'], ['Cobalt', '#0f2d8a', '#9db8ff', '#ffd23f'],
+  ['Crăciun', '#123b2a', '#f4d58d', '#e2363c']
 ];
+// 1 decembrie - 7 ianuarie: tema de Craciun porneste singura, daca omul nu si-a ales alta in sezonul asta
+const SEZON = (d => d.getMonth() === 11 ? d.getFullYear() : (d.getMonth() === 0 && d.getDate() <= 7 ? d.getFullYear() - 1 : 0))(new Date());
+const alegeIn = () => { if (SEZON) try { localStorage.setItem('excelcalc.tema.aleasaIn', String(SEZON)); } catch {} };
 const root = document.documentElement, $ = id => document.getElementById(id);
 const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rgb2hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
@@ -1101,11 +1105,12 @@ const lum = h => { const [r, g, b] = hex2rgb(h).map(v => { v /= 255; return v <=
 function inchide(h) { let c = hex2rgb(h); while (lum(rgb2hex(c)) > .12) c = c.map(v => v * .9); return rgb2hex(c); }
 function deschide(h) { const c = hex2rgb(h); return rgb2hex(c.map(v => v + (255 - v) * .6)); }
 
-function aplica(t) {
+function aplica(t, salveaza = true) {
+  root.dataset.sezon = t.nume === 'Crăciun' ? 'craciun' : '';
   root.style.setProperty('--sea', t.sea); root.style.setProperty('--sky', t.sky); root.style.setProperty('--pink', t.pink);
   document.querySelectorAll('#palete button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === t.nume)));
   $('culoare').value = t.sea;
-  try { localStorage.setItem('excelcalc.tema', JSON.stringify(t)); } catch {}
+  if (salveaza) try { localStorage.setItem('excelcalc.tema', JSON.stringify(t)); } catch {}
 }
 
 $('palete').innerHTML = PALETE.map(([n, a, b, c]) =>
@@ -1113,17 +1118,20 @@ $('palete').innerHTML = PALETE.map(([n, a, b, c]) =>
 $('palete').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const [nume, sea, sky, pink] = PALETE.find(p => p[0] === b.dataset.n);
-  aplica({ nume, sea, sky, pink });
+  alegeIn(); aplica({ nume, sea, sky, pink });
 });
 $('culoare').addEventListener('input', e => {
   const sea = inchide(e.target.value);
-  aplica({ nume: 'propriu', sea, sky: deschide(e.target.value), pink: getComputedStyle(root).getPropertyValue('--pink').trim() || '#ff5c8a' });
+  alegeIn(); aplica({ nume: 'propriu', sea, sky: deschide(e.target.value), pink: getComputedStyle(root).getPropertyValue('--pink').trim() || '#ff5c8a' });
 });
 document.addEventListener('click', e => { const d = $('tema'); if (d.open && !d.contains(e.target)) d.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('tema').open = false; });
 
 let t = null; try { t = JSON.parse(localStorage.getItem('excelcalc.tema')); if (localStorage.getItem('excelcalc.tema.v') !== '2') { t = null; localStorage.setItem('excelcalc.tema.v', '2'); } } catch {}
-aplica(t && t.sea ? t : { nume: 'Velvet', sea: '#2a0a40', sky: '#cfa8ff', pink: '#e94fd4' });
+let aleasa = null; try { aleasa = localStorage.getItem('excelcalc.tema.aleasaIn'); } catch {}
+// in sezon, fara alegere facuta acum: Craciun, fara sa stearga tema salvata (revine dupa 7 ianuarie)
+if (SEZON && aleasa !== String(SEZON)) { const c = PALETE.find(p => p[0] === 'Crăciun'); aplica({ nume: c[0], sea: c[1], sky: c[2], pink: c[3] }, false); }
+else aplica(t && t.sea ? t : { nume: 'Velvet', sea: '#2a0a40', sky: '#cfa8ff', pink: '#e94fd4' });
 }
 </script>
 <script>if (!/^https?:$/.test(location.protocol)) document.querySelectorAll('.online-only').forEach(a => a.hidden = true);</script>
@@ -1153,6 +1161,12 @@ aplica(t && t.sea ? t : { nume: 'Velvet', sea: '#2a0a40', sky: '#cfa8ff', pink: 
 </style>
 <div id="aiProgres" class="aiprog" hidden role="status"><span>Se pregătește modelul…</span><progress max="1" value="0"></progress></div>
 <script src="notite.js"></script>
+<script src="craciun.js"></script>
+<script src="vendor/nspell.js"></script>
+<script src="corector.js"></script>
+<script src="corector-ui.js"></script>
+<script src="sugestii.js"></script>
+<script src="sugestii-ui.js"></script>
 <script src="voce.js"></script>
 <script src="agent.js"></script>
 </body>

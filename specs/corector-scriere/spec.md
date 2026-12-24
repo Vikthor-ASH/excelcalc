@@ -1,5 +1,5 @@
 # Corector de scriere, sugestii de formule și prompturi, voce naturală
-Stare: ciornă, de verificat de Victor   Data: 22.12.2026
+Stare: verificată (PR #15), implementată fără FR-612 și FR-613   Data: 22.12.2026
 
 ## Problema
 Textele scrise în aplicație și cele din fișiere au des greșeli și lipsesc diacriticele (în factura exemplu: „Total de plata”, „Pret unitar”, „Consultanta”). Utilizatorul vrea ca aplicația să le găsească și să propună corectura, în română și în engleză, peste tot. Vrea și sugestii cât scrie: formule, etichete din fișier și cereri gata scrise (prompturi). Vocea asistentului sună robotic. Corectura 1.12.1 (ramura `fix/vocea`) a rezolvat citirea românei cu o voce englezească, dar vocile de sistem rămân robotice pe multe dispozitive.
@@ -49,6 +49,9 @@ Corectură fără acordul utilizatorului. Schimbarea numerelor, a formulelor sau
 - Fără context, harta de diacritice nu poate ști „fata” sau „fată”. De aceea omul alege (FR-602). Cu AI-ul de pe dispozitiv pornit, s-ar putea propune varianta din context, tot ca propunere.
 - Licența datelor vocii „mihai” trebuie verificată în fișierul ei MODEL_CARD înainte de lansare.
 
-## Întrebări deschise
-1. Corecturile din fișiere ajung doar în fișierul descărcat (propunerea de acum) sau și în istoricul din aplicație?
-2. Vocea naturală (63 MB pentru română, cât una pentru engleză) intră acum sau într-o versiune separată, după corector?
+## Decizii
+1. Corecturile din fișiere intră în fișierul deschis în aplicație și ajung pe disc doar prin descărcare; istoricul primește fișierul la descărcare, ca până acum. Originalul nu se schimbă.
+2. Vocea naturală (FR-612, FR-613) vine într-o versiune separată, după corector.
+3. Un cuvânt cu o singură formă corectă cu diacritice e bifat din start („si” → „și”, „in” → „în”); unul corect în mai multe feluri rămâne nebifat (FR-602).
+4. Numele proprii necunoscute (ex. „Dedeman”) nu sunt marcate decât dacă dicționarul are un cuvânt la o literă distanță.
+5. Corectura textelor din rapoartele generate (FR-608) nu e încă făcută; titlurile și numele de grupuri vin din fișier și din reguli, care se verifică.

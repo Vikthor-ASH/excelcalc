@@ -564,7 +564,23 @@ function incarcaExemplu() {
 $('rExemplu').addEventListener('click', incarcaExemplu);
 $('rExemplu2').addEventListener('click', incarcaExemplu);
 
-window.Rapoarte = { ultim: () => ultim, cfg: () => cfg, aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
+// cand se corecteaza textul unui antet de coloana, regulile care il folosesc trec pe numele nou; intoarce cate locuri s-au schimbat
+function redenumesteColoane(harta) {
+  let n = 0;
+  const vechi = Object.keys(harta).filter(k => harta[k] !== k);
+  if (!vechi.length) return 0;
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const inParanteze = new RegExp('\\[(' + vechi.map(esc).join('|') + ')\\]', 'g');
+  const umbla = o => {
+    if (Array.isArray(o)) { o.forEach((v, i) => { if (typeof v === 'string') { const r = schimba(v); if (r !== v) { o[i] = r; n++; } } else if (v && typeof v === 'object') umbla(v); }); return; }
+    for (const k in o) { const v = o[k]; if (typeof v === 'string') { const r = schimba(v); if (r !== v) { o[k] = r; n++; } } else if (v && typeof v === 'object') umbla(v); }
+  };
+  const schimba = v => Object.prototype.hasOwnProperty.call(harta, v) ? harta[v] : v.replace(inParanteze, (m, x) => '[' + harta[x] + ']');
+  umbla(cfg);
+  if (n) { pastreaza(); deseneaza(); }
+  return n;
+}
+window.Rapoarte = { redenumesteColoane, ultim: () => ultim, cfg: () => cfg, aplicaSet: o => aplicaSet(o), reguliDinExcel: b => reguliDinExcel(b), combina: (v, doar) => { cfg.combina = !!v; cfg.foaie = ''; cfg.antet = 0; if (doar) { cfg.selectie = {}; for (const d of window.ExcelCalc.deschise()) cfg.selectie[d.nume] = { inclus: doar.includes(d.nume), foaie: '' }; } deseneaza(); } };
 addEventListener('hashchange', () => { if (location.hash === '#rapoarte') deseneaza(); });
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', deseneaza); else deseneaza();
 (async () => {

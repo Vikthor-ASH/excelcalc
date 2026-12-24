@@ -17,11 +17,11 @@
 <p align="center"><img src="src/icons/qr.png" width="160" alt="Cod QR: vikthor-ash.github.io/excelcalc"><br><sub>Scanează cu telefonul ca s-o deschizi</sub></p>
 
 <!-- VERSIUNE -->
-**Versiunea curentă: 1.12.1**, actualizată la 22.12.2026, 21:00.
+**Versiunea curentă: 1.14.0**, actualizată la 24.12.2026, 14:00.
 
-- Vocea asistentului: româna se citește doar cu o voce românească. Dacă dispozitivul nu are una, Victor răspunde în scris și spune cum se adaugă, în loc să citească stâlcit cu o voce englezească.
-- Alege singur cea mai naturală voce de pe dispozitiv (în Microsoft Edge: „Emil” sau „Alina”), iar cu vocea pornită poți alege altă voce și viteza, cu buton „Ascultă”.
-- Citește pe propoziții și sare peste formulele dintre paranteze, ca să sune mai firesc.
+- Tema de Crăciun: verde de brad, auriu și roșu, cu ninsoare în bara de sus, ghirlandă de luminițe, căciulă pe logo și pe avatarul lui Victor și o urare de sărbători.
+- Între 1 decembrie și 7 ianuarie pornește singură. Dacă alegi altă temă, rămâne alegerea ta; după 7 ianuarie revine tema pe care o aveai.
+- Ninsoarea se oprește din „Temă”, iar urarea se ascunde cu ×. Calculele și fișierele nu se schimbă.
 
 Toate versiunile: [CHANGELOG.md](CHANGELOG.md)
 <!-- /VERSIUNE -->

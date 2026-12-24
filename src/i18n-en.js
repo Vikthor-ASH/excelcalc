@@ -1,5 +1,6 @@
 // Traducerea in engleza a interfetei. Cheile sunt textele din romana (spatii normalizate).
 window.I18N_EN = {
+  "Crăciun": "Christmas",
   "Raportează o problemă": "Report a problem",
   "Dă click dreapta pe locul cu problema. Pe telefon, apasă butonul „Notițe” din colț, apoi locul.": "Right-click the place with the problem. On a phone, tap the “Notes” button in the corner, then the place.",
   "Alege „Raportează o problemă” și scrie ce ai făcut, ce te așteptai și ce s-a întâmplat. Captura se atașează singură, cu cifrele ascunse.": "Choose “Report a problem” and write what you did, what you expected and what happened. The screenshot is attached by itself, with the numbers hidden.",

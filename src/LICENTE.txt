@@ -10,4 +10,7 @@ Biblioteci incluse / Bundled libraries
 - HyperFormula, (C) HANDSONCODE sp. z o. o., GPLv3: https://github.com/handsontable/hyperformula
 - SheetJS Community Edition, (C) SheetJS LLC, Apache License 2.0: https://sheetjs.com
 - WebLLM, (C) MLC, Apache License 2.0: https://github.com/mlc-ai/web-llm
+- nspell, (C) Titus Wormer, MIT: https://github.com/wooorm/nspell
+- Dictionar romanesc Hunspell / Romanian dictionary, (C) Rospell Team, GPL-2.0 sau LGPL-2.1 sau MPL-1.1 (folosit sub LGPL-2.1): https://rospell.sourceforge.net
+- Dictionar englezesc Hunspell / English dictionary, SCOWL, (C) Kevin Atkinson si altii, licente MIT si BSD: http://wordlist.aspell.net
 Textul licentei Apache 2.0 / Apache 2.0 text: https://www.apache.org/licenses/LICENSE-2.0
